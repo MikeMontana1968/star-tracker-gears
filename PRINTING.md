@@ -368,9 +368,9 @@ square one clears it by 7.6 and the AS5600 bracket by 13.
 | File | Qty | What |
 |---|---|---|
 | `pcb_box.stl` | 1 | 165 x 110 x 37.6 box for the 150 x 100 board (28 above the board: tallest part measured 25.4). Small end against the motor tube's -X face. Its two full-height ears hug the tube's sides, gusseted to the end wall at the foot and mid-height. Glue, and/or an M3x8 through each ear into the tube wall (drill the tube 2.5). The end wall's opening lines up with the tube's tab notch. Board drops onto four pinned standoffs and four snap hooks catch it. Print open side up |
-| `pcb_lid.stl` | 1 | **Clear-top lid frame (2026-11-28).** 1/2" footing all round; the outer 4.5 mm is a full-height retaining wall, and the panel overlaps the seat by 7.7 mm. Seat is 3.2 below the top, so the panel's top is flush with the old lid top, which sits flush with the plate's underside. Exported top-down; **sliced with support** (the seat overhangs 3.2 mm off the bed; `cura_slice.py` PER_PART) |
-| clear panel | 1 | **OPTIX 0.118" (1/8", 3.0 mm) clear acrylic** (Home Depot, e.g. 24 x 48 sheet). Cut **155 x 100**, both far-end corners clipped 45 deg, 9.5 mm legs: `out/docs/pcb_lid_panel_template.svg` is a 1:1 template. Score and snap. Bed it on a thin bead of clear silicone round the seat: that seals the top |
-| `pcb_lid_gps_carriers.stl` | 1 | GPS antenna cup + module cradle, each with a 1 mm top plate. Glue (clear epoxy or VHB) to the panel's underside: line them up with the frame on, from the drawing positions (`pcbview`) |
+| `pcb_lid.stl` | 1 | **Clear-top lid frame, panel held from underneath (2026-11-28).** 1.6 top flange with a 1/2" footing round the opening; the panel bears up against its underside and overlaps it by 7.7 mm. The outer 4.5 mm runs down to the rim and retains the panel's edges. The tube end (under the plate) is solid and wider, clear of the lid leaves. Top is flush with the old lid top, which sits flush with the plate's underside. Contact label recessed in the top bands. Exported top-down, **no support needed** |
+| clear panel | 1 | **OPTIX 0.118" (1/8", 3.0 mm) clear acrylic** (Home Depot, e.g. 24 x 48 sheet). Cut **145 x 100**, both far-end corners clipped 45 deg, 11.5 mm legs: `out/docs/pcb_lid_panel_template.svg` is a 1:1 template. Score and snap. Run a bead of clear silicone round the footing's underside and press the panel up into the frame: that holds it and seals the top. It hangs 1.2 below the rim, 1.4 clear of the tallest part on the board |
+| `pcb_lid_gps_carriers.stl` | 1 | GPS antenna cup + module cradle, each with a 1 mm top plate. Glue (clear epoxy or VHB) to the panel's underside, in the positions shown by `part="pcbview"` |
 
 - **Lid screws:** 2 x M3x12 socket caps at the far end, down into the corner posts.
   The tube-end corners are under the plate, so there the lid has two leaves
@@ -380,8 +380,7 @@ square one clears it by 7.6 and the AS5600 bracket by 13.
 - **Openings:** -Y wall, J1 12 V wires and the J2 camera USB-A (sized for the
   plug's moulding). +Y wall, J3 camera 5 V wires, plus notches at the rim for the
   J7 encoder and J8 home cables. Lid: the whole top is the clear panel, so the
-  OLED (and everything else) shows through. The contact label that was recessed
-  in the old solid top has no face left: put a paper label under the panel.
+  OLED (and everything else) shows through.
 - **GPS:** inside, on the panel's underside (the glued-on carriers), past the plate's edge. The aluminium
   plate would block it anywhere under the plate. It is NOT over the power section
   (parts up to 25.4). The patch antenna snaps face-up into a pocket over the

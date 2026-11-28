@@ -1296,75 +1296,64 @@ module pcb_box() {
     }
 }
 
-// ---- clear-top lid (2026-11-28) -------------------------------------
-//  The whole top is a clear acrylic panel; the printed lid is a frame.
-//    footing  pl_foot (1/2") wide all round. The panel rests on its seat and
-//             overlaps it by pl_foot - pl_wall - pl_clr = 7.7 mm (> the 1/4"
-//             asked for). The seat is pl_pocket below the frame top, so the
-//             panel's top is flush with the old lid top: the tube end is under
-//             the aluminium plate and nothing may stand proud there.
-//    wall     the outer pl_wall of the footing runs full height (pb_lid) and
-//             retains the panel. At the far end two corner fills carry the
-//             lid screws' counterbores, so the panel's two far corners are
-//             clipped at 45 deg (score and snap, like the edges).
-//    seat     only pb_lid - pl_pocket thick above the rim, so inside the box
-//             walls it is thickened downward by pl_hang (clear of the tube-end
-//             wall pads, the motor-tab opening and the +Y cable notches).
-//    panel    OPTIX 0.118" (1/8", 3.0 mm) clear acrylic, Home Depot; 155 x 100
-//             with the two far corners clipped 9.5 mm. Bed it on a thin bead of
-//             clear silicone round the seat: that seals the top.
-//    GPS      the antenna cup and module cradle hung from the old solid lid; now
-//             two small carriers with a 1 mm top plate, glued to the panel's
-//             underside in the same plan positions.
-//  Printed top-down like the old lid, WITH SUPPORT (cura_slice.py PER_PART):
-//  the seat is an overhang 3 mm off the bed. The silicone bed hides the
-//  support marks. The contact label is gone from the top (no flat printed
-//  face left to recess it into): a paper label under the panel shows through.
+// ---- clear-top lid, panel UNDER the frame (2026-11-28) ---------------
+//  The whole top is a clear acrylic panel held from underneath:
+//    flange   pl_flange thick, the frame's top face (flush with the old lid
+//             top, which sits flush with the plate's underside). A pl_foot
+//             (1/2") footing all round the opening; the panel bears up against
+//             its underside and overlaps it by pl_foot - pl_in = 7.7 mm
+//             (> 1/4"). At the tube end (under the plate, not seen) the
+//             footing is wider, so the panel stops short of the lid leaves.
+//    wall     the frame's outer pl_wall runs from the rim up to the flange and
+//             retains the panel's edges. Both far corners are solid down to the
+//             rim (lid-screw counterbores, bosses), so the panel's far corners
+//             are clipped 45 deg.
+//    panel    OPTIX 0.118" (1/8", 3.0 mm) clear acrylic, Home Depot: 145 x 100,
+//             far corners clipped 11.5 mm. Silicone it to the flange's
+//             underside: a bead round the footing seals the top. It hangs
+//             pl_t + pl_bed - (pb_lid - pl_flange) below the rim, inside the
+//             box walls: 1.4 mm clear of the tallest part measured (25.4).
+//    GPS      antenna cup + module cradle: carriers with a 1 mm top plate,
+//             glued to the panel's underside in the same plan positions.
+//  Printed top-down with no support: the flange's top is the bed face (the
+//  contact label is recessed into it again), the panel seat faces up.
 pl_t      = 3.0;     // panel thickness: 0.118" OPTIX. 0.093" (2.4) is also stocked
-pl_pocket = pl_t + 0.2;   // seat depth: panel + a thin silicone bed
-pl_foot   = 12.7;    // 1/2" footing round the top
+pl_bed    = 0.2;     // silicone between panel and flange
+pl_flange = 1.6;     // top flange thickness (8 layers)
+pl_foot   = 12.7;    // 1/2" footing round the opening
 pl_wall   = 4.5;     // retaining wall, from the outer edge
 pl_clr    = 0.5;     // panel to wall, each side
-pl_hang   = 1.6;     // seat thickening below the rim, inside the walls
-pl_clip   = 19.5;    // panel corner clip at the far end: x + y = this (frame coords)
-pl_fill   = 19.0;    // frame corner fill: x + y <= this
+pl_in     = pl_wall + pl_clr;                             // panel edge from the outer edge (5)
+pl_tube   = pb_L - (pb_wall + 12) - 0.5;                  // panel's tube-end edge: clear of the leaves
+pl_clip   = 21.5;    // panel far-corner clip: x + y = this (clears the bosses, 20.6)
+pl_lbl_sz = 5.0;     // label, one line per long footing band, kept off the plate
+pl_lbl_x  = 68;      // label centre: the plate covers the tube end past x ~117
 pl_carrier = 1.0;    // GPS carrier top plate
-pl_in     = pl_wall + pl_clr;                             // panel edge from the outer edge
-pl_panel  = [pb_L - 2*pl_in, pb_W - 2*pl_in];             // 155 x 100
+pl_panel  = [pl_tube - pl_in, pb_W - 2*pl_in];            // 145 x 100
+pl_open   = [pl_foot, pl_foot, pl_tube - (pl_foot - pl_in), pb_W - pl_foot];   // x0 y0 x1 y1
+function pl_pz() = pb_H + pb_lid - pl_flange - pl_bed - pl_t;   // panel underside
 pl_scr    = [for (y = [pb_wall, pb_W - pb_wall - pb_post]) [pb_wall + pb_post/2, y + pb_post/2]];
 
 module pl_outline() offset(r = pb_ro) offset(delta = -pb_ro) square([pb_L, pb_W]);
-// far-end corner triangles x + y <= c, both far corners
 module pl_corners(c) for (m = [0, 1]) translate([0, m ? pb_W : 0]) mirror([0, m, 0])
     polygon([[-1, -1], [c + 1, -1], [-1, c + 1]]);
-module pl_opening() translate([pl_foot, pl_foot]) square([pb_L - 2*pl_foot, pb_W - 2*pl_foot]);
+module pl_opening() translate([pl_open[0], pl_open[1]]) square([pl_open[2] - pl_open[0], pl_open[3] - pl_open[1]]);
+module pcb_lid_panel_2d() difference() {        // the acrylic, frame coords (1:1 template)
+    translate([pl_in, pl_in]) square(pl_panel);
+    pl_corners(pl_clip);
+}
 
 module pcb_lid() {                              // the frame, in box coordinates
-    z0 = pb_H;                                  // rim = frame underside
-    zs = z0 + pb_lid - pl_pocket;               // seat
-    hb = pb_wall + pb_pad + 0.3;                // hang band starts here (clear of the pads)
+    z0 = pb_H;                                  // rim
+    zt = pb_H + pb_lid;                         // top
     difference() {
         union() {
-            // wall band, full height, plus the far corner fills
-            translate([0, 0, z0]) linear_extrude(pb_lid) difference() {
+            // top flange
+            translate([0, 0, zt - pl_flange]) linear_extrude(pl_flange) difference() { pl_outline(); pl_opening(); }
+            // wall: everything outside the panel pocket, rim to flange
+            translate([0, 0, z0]) linear_extrude(pb_lid - pl_flange + 0.01) difference() {
                 pl_outline();
-                difference() {
-                    offset(delta = -pl_wall) pl_outline();
-                    pl_corners(pl_fill);
-                }
-            }
-            // seat ring, rim up to the seat
-            translate([0, 0, z0]) linear_extrude(zs - z0) difference() { pl_outline(); pl_opening(); }
-            // seat thickening below the rim
-            difference() {
-                translate([0, 0, z0 - pl_hang]) linear_extrude(pl_hang + 0.01) difference() {
-                    translate([hb, hb]) square([pb_L - 2*hb, pb_W - 2*hb]);
-                    pl_opening();
-                }
-                // motor-tab opening at the tube end
-                translate([pb_L - pl_foot - 1, pb_W/2 - ms_slot_w/2 - 1.5, z0 - pl_hang - 1]) cube([pl_foot + 2, ms_slot_w + 3, pl_hang + 2]);
-                // J7 / J8 cable notches in the +Y wall
-                for (x = [23, 60.5]) translate([pb_b([x, 0])[0] - 6, pb_W - pl_foot - 1, z0 - pl_hang - 1]) cube([12, pl_foot + 2, pl_hang + 2]);
+                offset(delta = pl_clr) pcb_lid_panel_2d();
             }
             // locating lip, along the side walls and the far end (not the tube end:
             // the tab opening and the leaves are there)
@@ -1383,28 +1372,26 @@ module pcb_lid() {                              // the frame, in box coordinates
                                        s ? pb_W - pb_wall - pb_pad - 0.2 - pb_leaf[1] : pb_wall + pb_pad + 0.2,
                                        z0 - pb_leaf[2]]) cube([pb_leaf[0], pb_leaf[1], pb_leaf[2] + 0.01]);
         }
-        // far screws: counterbore 0.2 below flush in the corner fills, clearance through
+        // far screws: counterbore 0.2 below flush, clearance through
         for (p = pl_scr) translate([p[0], p[1], 0]) {
-            translate([0,0,z0 + pb_lid - pb_cb_h]) cylinder(d = pb_cb_d, h = pb_cb_h + 1, $fn = 32);
+            translate([0,0,zt - pb_cb_h]) cylinder(d = pb_cb_d, h = pb_cb_h + 1, $fn = 32);
             translate([0,0,z0 - pb_boss - 1]) cylinder(d = 3.4, h = pb_boss + pb_lid + 2, $fn = 24);
         }
         // leaf pilots, in line with the side-wall holes
         for (s = [0, 1]) translate([pb_L - pb_wall - 7, s ? pb_W - pb_wall - pb_pad - 0.2 : pb_wall + pb_pad + 0.2, z0 - pb_leaf[2]/2])
             rotate([s ? 90 : -90, 0, 0]) translate([0,0,-0.01]) cylinder(d = 2.6, h = pb_leaf[1] - 1, $fn = 24);
+        // contact label, recessed into the top, one line in each long footing band
+        for (i = [0 : len(pb_label) - 1])
+            translate([pl_lbl_x, i ? pb_W - pl_foot/2 : pl_foot/2, zt - pb_lbl_dep])
+                linear_extrude(pb_lbl_dep + 1)
+                    text(pb_label[i], size = pl_lbl_sz, font = pb_lbl_fnt, halign = "center", valign = "center");
     }
 }
-
-module pcb_lid_panel_2d() {                     // the acrylic, frame coords (1:1 template)
-    difference() {
-        translate([pl_in, pl_in]) square(pl_panel);
-        pl_corners(pl_clip);
-    }
-}
-module pcb_lid_panel() translate([0, 0, pb_H + pb_lid - pl_pocket + 0.2]) linear_extrude(pl_t) pcb_lid_panel_2d();
+module pcb_lid_panel() translate([0, 0, pl_pz()]) linear_extrude(pl_t) pcb_lid_panel_2d();
 
 // GPS carriers, box coordinates: top plate against the panel underside
 module pcb_lid_gps() {
-    zt = pb_H + pb_lid - pl_pocket + 0.2;       // panel underside
+    zt = pl_pz();                               // panel underside
     z0 = zt - pl_carrier;                       // plays the old lid underside
     // antenna cup: patch face-up against the plate, two snap nubs
     translate(pb_b([pb_ant[0], pb_ant[1]])) {
@@ -1562,7 +1549,7 @@ else if (part == "standbase")      motor_stand_base();
 else if (part == "stand")          { motor_stand_base(); translate([0,0,ms_base_t]) motor_stand_tube(); }
 else if (part == "pcbbox")         pcb_box();
 else if (part == "pcblid")         translate([0, pb_W, pb_H + pb_lid]) rotate([180,0,0]) pcb_lid();   // top on the bed
-else if (part == "pcblidgps")      translate([0, pb_W, pb_H + pb_lid - pl_pocket + 0.2]) rotate([180,0,0]) pcb_lid_gps();   // plates on the bed
+else if (part == "pcblidgps")      translate([0, pb_W, pl_pz()]) rotate([180,0,0]) pcb_lid_gps();   // plates on the bed
 else if (part == "pcblidpanel")    pcb_lid_panel_2d();                                       // 2D: 1:1 cutting template
 else if (part == "pcbview")        pcb_box_view();
 else if (part == "bearinggauge")   bearing_gauge();
