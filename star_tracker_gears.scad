@@ -1305,11 +1305,10 @@ module pcb_box() {
 //             (> 1/4"). At the tube end (under the plate, not seen) the
 //             footing is wider, so the panel stops short of the lid leaves.
 //    wall     the frame's outer pl_wall runs from the rim up to the flange and
-//             retains the panel's edges. Both far corners are solid down to the
-//             rim (lid-screw counterbores, bosses), so the panel's far corners
-//             are clipped 45 deg.
-//    panel    OPTIX 0.118" (1/8", 3.0 mm) clear acrylic, Home Depot: 145 x 100,
-//             far corners clipped 11.5 mm. Silicone it to the flange's
+//             retains the panel's edges. The far-end footing is wider (pl_far)
+//             so the panel clears the lid-screw bosses: a plain rectangle.
+//    panel    OPTIX 0.118" (1/8", 3.0 mm) clear acrylic, Home Depot: 139 x 100,
+//             a plain rectangle. Silicone it to the flange's
 //             underside: a bead round the footing seals the top. It hangs
 //             pl_t + pl_bed - (pb_lid - pl_flange) below the rim, inside the
 //             box walls: 1.4 mm clear of the tallest part measured (25.4).
@@ -1325,23 +1324,18 @@ pl_wall   = 4.5;     // retaining wall, from the outer edge
 pl_clr    = 0.5;     // panel to wall, each side
 pl_in     = pl_wall + pl_clr;                             // panel edge from the outer edge (5)
 pl_tube   = pb_L - (pb_wall + 12) - 0.5;                  // panel's tube-end edge: clear of the leaves
-pl_clip   = 21.5;    // panel far-corner clip: x + y = this (clears the bosses, 20.6)
+pl_far    = 11.0;    // panel's far-end edge: past the far bosses (10.3) and counterbores (9.7), so no clipped corners
 pl_lbl_sz = 5.0;     // label, one line per long footing band, kept off the plate
 pl_lbl_x  = 68;      // label centre: the plate covers the tube end past x ~117
 pl_carrier = 1.0;    // GPS carrier top plate
-pl_panel  = [pl_tube - pl_in, pb_W - 2*pl_in];            // 145 x 100
-pl_open   = [pl_foot, pl_foot, pl_tube - (pl_foot - pl_in), pb_W - pl_foot];   // x0 y0 x1 y1
+pl_panel  = [pl_tube - pl_far, pb_W - 2*pl_in];           // 139 x 100, plain rectangle
+pl_open   = [pl_far + (pl_foot - pl_in), pl_foot, pl_tube - (pl_foot - pl_in), pb_W - pl_foot];   // x0 y0 x1 y1: 7.7 overlap on every side
 function pl_pz() = pb_H + pb_lid - pl_flange - pl_bed - pl_t;   // panel underside
 pl_scr    = [for (y = [pb_wall, pb_W - pb_wall - pb_post]) [pb_wall + pb_post/2, y + pb_post/2]];
 
 module pl_outline() offset(r = pb_ro) offset(delta = -pb_ro) square([pb_L, pb_W]);
-module pl_corners(c) for (m = [0, 1]) translate([0, m ? pb_W : 0]) mirror([0, m, 0])
-    polygon([[-1, -1], [c + 1, -1], [-1, c + 1]]);
 module pl_opening() translate([pl_open[0], pl_open[1]]) square([pl_open[2] - pl_open[0], pl_open[3] - pl_open[1]]);
-module pcb_lid_panel_2d() difference() {        // the acrylic, frame coords (1:1 template)
-    translate([pl_in, pl_in]) square(pl_panel);
-    pl_corners(pl_clip);
-}
+module pcb_lid_panel_2d() translate([pl_far, pl_in]) square(pl_panel);   // the acrylic, frame coords (1:1 template)
 
 module pcb_lid() {                              // the frame, in box coordinates
     z0 = pb_H;                                  // rim
