@@ -64,6 +64,7 @@ $targets = @(
   @{ g='gears'; f='stage.stl';                      p='stage';      d=@("wb_fit=$WbFit") }
   @{ g='gears'; f='final_stage_gear.stl';           p='finalstage'; d=@("wb_fit=$WbFit") }
   @{ g='gears'; f='SPACERS_shafts_1-3_696.stl';     p='wbspacers';  d=@() }
+  @{ g='gears'; f='SPACER_KIT_6mm_shoulder.stl';    p='wbkit';      d=@() }
   @{ g='gears'; f='final_wheel_96T_m2_PRINTED.stl'; p='finalwheel';
      d=@("bore=$OutBore", "bc_holes=$OutBolts", "bc_r=$OutBoltR") }
 

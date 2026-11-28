@@ -690,6 +690,14 @@ module wb_tube(h) {
         translate([0,0,-1]) cylinder(d = wb_sp_id, h = h + 2, $fn = 48);
     }
 }
+// loose spacer kit for the 6 mm shoulders: [height, count]. Inner-race OD
+// (wb_isp_od) so any of them can sit against a 696 without touching the shield.
+wb_kit = [[1.5,3], [2,3], [3,3], [5,2], [6,2]];
+module wb_spacer_kit() {
+    for (r = [0:len(wb_kit)-1], c = [0:wb_kit[r][1]-1])
+        translate([c*12, r*12, 0]) wb_tube(wb_kit[r][0]);
+}
+
 // everything printed for shafts 1-3, in shaft order (shaft 1 needs no spacer:
 // its 696 sits straight on the washer)
 module wb_spacer_set() {
@@ -1462,6 +1470,7 @@ else if (part == "fitgauge")       fit_gauge();
 else if (part == "boregauge")      bore_gauge();
 else if (part == "spacers")        spacer_set();
 else if (part == "wbspacers")      wb_spacer_set();
+else if (part == "wbkit")          wb_spacer_kit();
 else if (part == "wbsection")      wb_section_view();
 else if (part == "wbstack")        wb_stack(wbs_shaft, true);
 else if (part == "assembly")       assembly(explode);
