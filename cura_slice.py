@@ -49,6 +49,9 @@ SKIP = ('baseplate_',)
 FLIP = {'output_tower_LOWER.stl'}
 PER_PART = {
     # 'gopro_base_adapter.stl': {'infill_sparse_density': 15},
+    # clear-top lid frame: the panel seat is an overhang 3.2 mm off the bed
+    'pcb_lid.stl': {'support_enable': True, 'support_type': 'buildplate',
+                    'support_interface_enable': True},
 }
 
 # XmlMaterialProfile's key map (the parts that matter for FDM on one extruder)

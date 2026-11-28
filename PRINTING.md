@@ -368,7 +368,9 @@ square one clears it by 7.6 and the AS5600 bracket by 13.
 | File | Qty | What |
 |---|---|---|
 | `pcb_box.stl` | 1 | 165 x 110 x 37.6 box for the 150 x 100 board (28 above the board: tallest part measured 25.4). Small end against the motor tube's -X face. Its two full-height ears hug the tube's sides, gusseted to the end wall at the foot and mid-height. Glue, and/or an M3x8 through each ear into the tube wall (drill the tube 2.5). The end wall's opening lines up with the tube's tab notch. Board drops onto four pinned standoffs and four snap hooks catch it. Print open side up |
-| `pcb_lid.stl` | 1 | 3.6 lid, exported top-down for printing. Lid top sits flush with the plate's underside. No vents and no button hole in the top: nothing for rain or dew to get in by |
+| `pcb_lid.stl` | 1 | **Clear-top lid frame (2026-11-28).** 1/2" footing all round; the outer 4.5 mm is a full-height retaining wall, and the panel overlaps the seat by 7.7 mm. Seat is 3.2 below the top, so the panel's top is flush with the old lid top, which sits flush with the plate's underside. Exported top-down; **sliced with support** (the seat overhangs 3.2 mm off the bed; `cura_slice.py` PER_PART) |
+| clear panel | 1 | **OPTIX 0.118" (1/8", 3.0 mm) clear acrylic** (Home Depot, e.g. 24 x 48 sheet). Cut **155 x 100**, both far-end corners clipped 45 deg, 9.5 mm legs: `out/docs/pcb_lid_panel_template.svg` is a 1:1 template. Score and snap. Bed it on a thin bead of clear silicone round the seat: that seals the top |
+| `pcb_lid_gps_carriers.stl` | 1 | GPS antenna cup + module cradle, each with a 1 mm top plate. Glue (clear epoxy or VHB) to the panel's underside: line them up with the frame on, from the drawing positions (`pcbview`) |
 
 - **Lid screws:** 2 x M3x12 socket caps at the far end, down into the corner posts.
   The tube-end corners are under the plate, so there the lid has two leaves
@@ -377,11 +379,10 @@ square one clears it by 7.6 and the AS5600 bracket by 13.
   so there is nothing to drill.
 - **Openings:** -Y wall, J1 12 V wires and the J2 camera USB-A (sized for the
   plug's moulding). +Y wall, J3 camera 5 V wires, plus notches at the rim for the
-  J7 encoder and J8 home cables. Lid: an OLED viewport over the display's
-  measured position (the USB half of the ideaspark module), with a 1.0-deep
-  recess round it in the top for the clear panel. Glue the panel all round and
-  the window is sealed.
-- **GPS:** inside, on the lid's underside, past the plate's edge. The aluminium
+  J7 encoder and J8 home cables. Lid: the whole top is the clear panel, so the
+  OLED (and everything else) shows through. The contact label that was recessed
+  in the old solid top has no face left: put a paper label under the panel.
+- **GPS:** inside, on the panel's underside (the glued-on carriers), past the plate's edge. The aluminium
   plate would block it anywhere under the plate. It is NOT over the power section
   (parts up to 25.4). The patch antenna snaps face-up into a pocket over the
   ESP32's WROOM half (~13 tall). The GY-NEO6MV2 board slides into rails over the

@@ -98,6 +98,8 @@ $targets = @(
   # controller box on the motor tube: box, lid (printed top-down)
   @{ g='gears'; f='pcb_box.stl';     p='pcbbox';     d=@() }
   @{ g='gears'; f='pcb_lid.stl';     p='pcblid';     d=@() }
+  @{ g='gears'; f='pcb_lid_gps_carriers.stl'; p='pcblidgps'; d=@() }
+  @{ g='docs';  f='docs/pcb_lid_panel_template.svg'; p='pcblidpanel'; d=@() }
   # short fit-test of the tube (same section, notch and bosses), to try on the motor first
   @{ g='calibration'; f='TEST_stand_motor_tube_45mm.stl'; p='standtube'; d=@('ms_h=45') }
   @{ g='gears'; f='SPACERS_shaft_0-4.stl';          p='spacers';    d=@("bore=$Bore") }
