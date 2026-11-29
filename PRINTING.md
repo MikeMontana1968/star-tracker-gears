@@ -358,6 +358,7 @@ Ignore it otherwise.
 |---|---|---|
 | `stand_motor_tube.stl` | 1 | square tube, 42.8 inside (slides over the 42.3 motor), 3.2 walls, 76.2 (3") long. Its top rim carries the plate; the motor only locates it. 16.5 wide x 32 deep notch at the top of the -X face (away from the gears) for the motor's connector tab. Print on its end as exported |
 | `stand_base.stl` | 1 | Ø170 x 5 disc with a 10 mm socket the tube drops into (0.25 a side). Glue it, or 4 x M3x12 cap screws up from underneath into the tube's corner bosses (counterbored, thread-forming into Ø2.7) |
+| `stand_base_tripod.stl` | 1 | Alternative to `stand_base`: Ø79.8 x 8 disc (1/4" past the tube's corners) for a tripod. The same 4 x M3x12 up from underneath into the tube's corner bosses (counterbored, 2 mm grip); a 0.4 mm outline marks where the tube sits. Glue a 1/4"-20 hex nut (7/16" AF) into the pocket in the top face. The tripod screw comes up through the 2.2 mm floor, so tightening pulls the nut onto the floor, not out of the glue. Print top up, no support |
 
 Square rather than round: a round tube clearing the motor's corners would be
 ~66 across and hit the output tower's Ø41 disc at shaft 4, 52.5 mm away. The
