@@ -327,9 +327,12 @@ regenerate.
     stop. Shoulders **14 / 20 / 30 mm** (shaft 1 must be 14: output wheel 2 mm
     above the head). `wb_*` params in the .scad, PRINTING.md "Wheel bearings".
     Gauge done 2026-11-25: 696 snug in the 15.4 pocket -> `$WbFit = 0.40`;
-    stage + final stage rebuilt/sliced. **Next:** print stage x2 + final stage +
-    SPACERS_shafts_1-3_696, assemble, then Run-Calibration.ps1 vs the
-    2026-11-22 baseline (the comparison the user asked for).
+    stage + final stage rebuilt/sliced. **Assembled and calibrated 2026-11-28**
+    (docs/calibration/2026-11-28_696_bearings.md): encoder re-zeroed
+    (`ENC_RAW_START` 1936, map re-swept). The 47-48.5 deg lash bump is gone
+    (all of 0-178 deg within one count), no jams, 180 deg rewind -300" (was
+    +2946"). **Next (optional):** test 3200 /s slew (speed + full, 3+ runs)
+    before raising `SLEW_MAX_HZ` from 2000.
 28. **NEAR-TERM FEATURE: Canon EOS 70D as the camera (planned 2026-11-23).**
     May replace the GoPro. Wired, not Wi-Fi (Canon's Wi-Fi protocol is
     undocumented):

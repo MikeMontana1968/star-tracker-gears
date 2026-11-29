@@ -39,7 +39,7 @@ $blocks = [ordered]@{
             'goto 47', '{"cmd":"diag","kind":"wiggle"}', 'goto 48.5', '{"cmd":"diag","kind":"wiggle"}',
             'goto 90', '{"cmd":"diag","kind":"wiggle"}', 'goto 135', '{"cmd":"diag","kind":"wiggle"}',
             'goto 178', '{"cmd":"diag","kind":"wiggle"}', 'goto 0')
-  speed = @('{"cmd":"diag","kind":"sweep","deg":60}', '{"cmd":"diag","kind":"sweep","deg":60}',
+  speed = @('goto 0', '{"cmd":"diag","kind":"sweep","deg":60}', '{"cmd":"diag","kind":"sweep","deg":60}',
             '{"cmd":"diag","kind":"sweep","deg":60,"slew_hz":2000}', '{"cmd":"diag","kind":"sweep","deg":60,"slew_hz":1200}')
   full  = @('{"cmd":"diag","kind":"sweep","deg":180}')
 }
@@ -80,7 +80,7 @@ try {
       $deg = [double]$step.Split(' ')[1]
       Send ('H POST /api/command {"cmd":"goto","deg":' + $deg + '}') | Out-Null
       $sw = [Diagnostics.Stopwatch]::StartNew()
-      do { Start-Sleep -Seconds 4; $s = Status } while ($sw.Elapsed.TotalMinutes -lt 12 -and $s -and $s.state -eq 'CONFIG_AP' -and [math]::Abs($s.pos_deg - $deg) -gt 0.001 -and -not $s.move_failed)
+      do { Start-Sleep -Seconds 4; $s = Status } while ($sw.Elapsed.TotalMinutes -lt 25 -and $s -and $s.state -eq 'CONFIG_AP' -and [math]::Abs($s.pos_deg - $deg) -gt 0.001 -and -not $s.move_failed)
       Start-Sleep -Seconds 2; $s = Status
       W ("GOTO {0}: pos {1:N4} enc {2:N4} ({3:N0} s){4}" -f $deg, $s.pos_deg, $s.encoder_deg, $sw.Elapsed.TotalSeconds, $(if ($s.move_failed) { "  MOVE FAILED guard=$($s.guard)" } else { "" }))
       continue

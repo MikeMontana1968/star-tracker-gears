@@ -64,8 +64,10 @@ constexpr double SLIP_DEG_LINE = 4.0;
 constexpr double SLIP_DEG_MAP  = 2.0;
 // 1029 at the 2026-11-21 calibration; 1059 after the gears were re-shimmed (the map,
 // which is what the firmware uses, already reads 0 deg at ~1059 -- 2026-11-22 diag).
+// 1936 on 2026-11-28: the 696ZZ rebuild moved the magnet relative to the arm, so
+// the arm's position after that rebuild was taken as the new 0 deg and the map re-swept.
 // Only the no-map fallback line uses this.
-constexpr int ENC_RAW_START  = 1059;
+constexpr int ENC_RAW_START  = 1936;
 
 // ---- radio / web UI (FIRMWARE.md s7, slice 5) -------------------------------
 // softAP "StarTracker-XXXX" (last MAC bytes). WPA2 needs >= 8 characters.
