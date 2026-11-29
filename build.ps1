@@ -95,6 +95,8 @@ $targets = @(
   # bench stand: tube over the motor, plugs into the base (glue or 4 x M3x12 from below)
   @{ g='gears'; f='stand_motor_tube.stl'; p='standtube'; d=@() }
   @{ g='gears'; f='stand_base.stl';       p='standbase'; d=@() }
+  # tripod alternative: disc 1/4" past the tube corners, 1/4"-20 nut glued into its top
+  @{ g='gears'; f='stand_base_tripod.stl'; p='tripodbase'; d=@() }
   # controller box on the motor tube: box, lid (printed top-down)
   @{ g='gears'; f='pcb_box.stl';     p='pcbbox';     d=@() }
   @{ g='gears'; f='pcb_lid.stl';     p='pcblid';     d=@() }

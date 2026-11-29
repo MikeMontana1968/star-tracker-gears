@@ -1132,6 +1132,46 @@ module motor_stand_base() {
     }
 }
 
+// Tripod base (2026-11-28): the alternative to the Ø170 base. A disc 1/4"
+// past the tube's outer corners, screwed to the tube's foot bosses exactly as
+// the big base is (M3 from underneath, counterbored). A 1/4"-20 hex nut is
+// glued into a pocket in the TOP face, under the motor inside the tube, so a
+// tripod's screw comes up through the floor and tightening draws the nut
+// down onto that floor (not out of the glue). Printed as drawn, top up.
+// Thickness = nut pocket + floor; counterbores keep the big base's 2 mm
+// grip, so the same M3x12 screws go in.
+ms_tb_r     = (ms_out/2 - ms_r)*sqrt(2) + ms_r + 6.35;   // 39.9: corners + 1/4"
+ms_tb_nut   = [11.11, 5.56];     // 1/4"-20 hex nut: 7/16" AF x 7/32"
+ms_tb_naf   = ms_tb_nut[0] + 0.4;  // pocket across flats (glued)
+ms_tb_ndep  = ms_tb_nut[1] + 0.3;  // pocket depth: nut sits just below flush
+ms_tb_floor = 2.2;               // under the nut, the tripod screw's way in
+ms_tb_t     = ms_tb_ndep + ms_tb_floor;    // 8.06
+ms_tb_bolt  = 6.8;               // 1/4" clearance through the floor
+
+module motor_stand_tripod_base() {
+    difference() {
+        hull() {                                                // 1 mm chamfer on the top edge
+            cylinder(r = ms_tb_r, h = ms_tb_t - 1, $fn = 120);
+            cylinder(r = ms_tb_r - 1, h = ms_tb_t, $fn = 120);
+        }
+        // the nut pocket, from the top, and the screw's clearance through the floor
+        translate([0,0,ms_tb_floor]) cylinder(d = ms_tb_naf / cos(30), h = ms_tb_ndep + 1, $fn = 6);
+        translate([0,0,-1]) cylinder(d = ms_tb_bolt, h = ms_tb_t + 2, $fn = 32);
+        // 0.4 chamfer on the clearance hole's bed edge (elephant's foot)
+        translate([0,0,-0.01]) cylinder(d1 = ms_tb_bolt + 0.8, d2 = ms_tb_bolt, h = 0.4, $fn = 32);
+        // tube screws: clearance + counterbore from underneath, 2 mm grip
+        for (x=[-1,1], y=[-1,1]) translate([x*ms_boss_c, y*ms_boss_c, 0]) {
+            translate([0,0,-1]) cylinder(d = 3.4, h = ms_tb_t + 2, $fn = 24);
+            translate([0,0,-0.01]) cylinder(d = ms_cb_d, h = ms_tb_t - 2, $fn = 32);
+        }
+    }
+    // tube outline, 0.4 high: shows where the tube's foot goes (turn it to match the screws)
+    translate([0,0,ms_tb_t - 0.01]) difference() {
+        rsquare(ms_out + 1.6, ms_r + 0.8, 0.41);
+        translate([0,0,-1]) rsquare(ms_out + 0.4, ms_r + 0.2, 2.5);
+    }
+}
+
 // ---------------------------------------------------------------------
 //  CONTROLLER BOX -- houses the 150 x 100 Rev C board, lid up, glued (or
 //  screwed through its two ears) to the -X face of the motor tube, so the
@@ -1540,6 +1580,7 @@ else if (part == "goproadapter")   gopro_base_adapter();
 else if (part == "dupontholder")   dupont_holder();
 else if (part == "standtube")      motor_stand_tube();
 else if (part == "standbase")      motor_stand_base();
+else if (part == "tripodbase")     motor_stand_tripod_base();
 else if (part == "stand")          { motor_stand_base(); translate([0,0,ms_base_t]) motor_stand_tube(); }
 else if (part == "pcbbox")         pcb_box();
 else if (part == "pcblid")         translate([0, pb_W, pb_H + pb_lid]) rotate([180,0,0]) pcb_lid();   // top on the bed
