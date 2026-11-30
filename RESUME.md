@@ -318,6 +318,20 @@ regenerate.
     recheck after the bearing rebuild + recalibration. Runner:
     tools/Run-EnduranceLoop.ps1 restarts runs after a fault (gives up after 3
     quick fails); STOP file in docs/calibration/endurance ends it.
+30. **DEFERRED until after field trials: GPS warm-start aiding (noted 2026-11-29).**
+    Today the firmware only reads NMEA; nothing is sent to the NEO-6M, so any
+    "hot fix" is the module's own battery-backed RAM -- and the GY-NEO6MV2's
+    backup cell only charges while GPS_EN is on (~2 min a night), so expect a
+    cold or weak-warm start every time (2026-11-29 bench: 3 sats after 4 min,
+    indoors). Options, cheapest first:
+    a) `UBX-AID-INI` right after power-on with Persist.site + RTC time (GPIO 5
+       is already wired to the module's RXD): warm start every night, ~30-60 s
+       TTFF instead of minutes. ~40 lines + a host test.
+    b) keep the module's V_BCKP fed continuously (wire to the GY board's
+       backup-cell pad, not a Rev C change) so its own almanac/RTC survive.
+    c) saving/restoring ephemeris (`UBX-AID-EPH`): not worth it, ~4 h validity
+       vs ~24 h off.
+    Decide from field-trial TTFFs: LOCATE and TIME_SYNC log "after N s".
 29. **Mechanical Rev C: 696ZZ wheel bearings on shoulder bolts (CAD 2026-11-24).**
     Parts arriving. The 15T pinions are too small for a 696 (root 12.5 < 15), so
     each 120T wheel carries one 696 in its underside (shafts 1-2: 4 mm pocket,
