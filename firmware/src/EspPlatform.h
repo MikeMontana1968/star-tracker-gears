@@ -173,7 +173,9 @@ class ScheduleStore {
     ScheduleStore *s;
     explicit Live(ScheduleStore *x) : s(x) {}
     app::NightPlan next(int64_t a) override { return s->valid_ ? s->sched_.next(a) : app::NightPlan(); }
-    void setSite(double la, double lo) override { if (s->valid_) s->sched_.setSite(la, lo); }
+    void setSite(double la, double lo, int64_t t) override { if (s->valid_) s->sched_.setSite(la, lo, t); }
+    bool siteFix(app::SiteFix *f) const override { return s->valid_ && s->sched_.siteFix(f); }
+    void restoreSite(const app::SiteFix &f) override { if (s->valid_) s->sched_.restoreSite(f); }
     app::NightPlan refresh(const app::NightPlan &p) override { return s->valid_ ? s->sched_.refresh(p) : p; }
   } live_{this};
   app::ScheduleLimits lim_;

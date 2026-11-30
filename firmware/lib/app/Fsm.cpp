@@ -103,6 +103,7 @@ void Fsm::persist() {
   r.pos_deg = p_.motion.positionDeg();
   r.last_done_stop_utc = last_done_stop_utc_;
   r.boot_count = boot_count_;
+  p_.schedule.siteFix(&r.site);        // left invalid when the schedule's own site is in use
   p_.store.save(r);
 }
 
@@ -145,6 +146,13 @@ void Fsm::begin(Wake why) {
     night_ = r.night;
     last_done_stop_utc_ = r.last_done_stop_utc;
     boot_count_ = r.boot_count;
+    // the last GPS site, before anything plans a night (the wake alarm included)
+    if (r.site.valid) {
+      SiteFix f;
+      p_.schedule.restoreSite(r.site);
+      if (p_.schedule.siteFix(&f)) log("site from the GPS fix kept: %.4f, %.4f", f.lat, f.lon);
+      else log("GPS site dropped: the schedule's site has changed since the fix");
+    }
   }
   boot_count_++;
   State prior = have ? (State)r.state : State::Boot;
@@ -683,7 +691,7 @@ void Fsm::tick() {
         night_.gps = Op::Ok;
         log("GPS fix after %u ms, RTC was %+lld s off", inState(), (long long)night_.rtc_drift_s);
         // move it and the times follow (FIRMWARE.md s3): tonight from the fix
-        p_.schedule.setSite(lat, lon);
+        p_.schedule.setSite(lat, lon, gps_utc);   // kept for later nights too (persist)
         NightPlan np = p_.schedule.refresh(night_.plan);
         double end = np.start_deg + (double)(np.stop_utc - np.start_utc) * rateDegPerS(np.rate);
         if (np.valid && np.stop_utc > np.start_utc && np.start_deg >= c_.travel_min_deg && end <= c_.travel_max_deg) {

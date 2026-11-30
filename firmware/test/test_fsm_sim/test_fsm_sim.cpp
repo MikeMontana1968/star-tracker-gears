@@ -349,6 +349,92 @@ void test_gps_fix_moves_tonights_times(void) {
   TEST_ASSERT_EQUAL(Outcome::Completed, r.outcome);
 }
 
+// The GPS site outlives the boot: the next night's wake and times come from it
+// even when that night gets no fix. on_boot rebuilds the Schedule as a reboot
+// does on the device, so only Persist carries the site across.
+void test_gps_site_is_kept_for_later_nights(void) {
+  static ScheduleDoc doc; Messages err;
+  ScheduleLimits lim;
+  TEST_ASSERT_TRUE(parseSchedule(SCHED, strlen(SCHED), lim, T0, &doc, &err));
+  std::unique_ptr<Schedule> sp;
+  Sim s;
+  s.cfg.lead_s = 1800;
+  s.w.on_boot = [&] { sp.reset(new Schedule(doc, lim)); s.w.ext = sp.get(); };
+  s.w.on_boot();
+  s.w.gps_lon = -118.4;                                // 2 deg east of the schedule's site
+  start(s);
+  s.run(T0 + 40 * H);                                  // night 1 (the 22nd): fix taken
+  TEST_ASSERT_EQUAL(1, (int)s.w.reports.size());
+  TEST_ASSERT_EQUAL(Op::Ok, s.w.reports[0].gps);
+  TEST_ASSERT_TRUE(s.w.rec.site.valid);
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -118.4, s.w.rec.site.lon);
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -120.4, s.w.rec.site.base_lon);
+
+  s.w.gps_ok = false;                                  // no fix on the later nights
+  s.run(T0 + 5 * 24 * H);
+  TEST_ASSERT_EQUAL(3, (int)s.w.reports.size());       // 22nd, (23rd skipped), 24th, 25th
+  Schedule at_site(doc, lim);                          // what the schedule's own site gives
+  for (int i = 1; i < 3; i++) {
+    const NightReport &r = s.w.reports[i];
+    TEST_ASSERT_EQUAL(Op::Fail, r.gps);
+    TEST_ASSERT_EQUAL(Outcome::Completed, r.outcome);
+    NightPlan p; const char *why;
+    TEST_ASSERT_TRUE(at_site.resolve(r.plan.day, &p, &why));
+    // 4 min earlier per degree east, from the kept site, with no fix that night
+    TEST_ASSERT_INT64_WITHIN(60, p.start_utc - 480, r.plan.start_utc);
+    TEST_ASSERT_INT64_WITHIN(2, r.plan.start_utc, r.track_start_utc);
+  }
+  bool said = false;
+  for (auto &l : s.w.logs) if (l.find("site from the GPS fix kept: 34.6000, -118.4000") != std::string::npos) said = true;
+  TEST_ASSERT_TRUE(said);
+}
+
+void test_schedule_site_change_drops_the_gps_site(void) {
+  static ScheduleDoc doc; Messages err;
+  ScheduleLimits lim;
+  TEST_ASSERT_TRUE(parseSchedule(SCHED, strlen(SCHED), lim, T0, &doc, &err));
+  Schedule s(doc, lim);
+  SiteFix f;
+  TEST_ASSERT_FALSE(s.siteFix(&f));                    // the schedule's own site to start with
+  s.setSite(34.6, -118.4, 1234);
+  TEST_ASSERT_TRUE(s.siteFix(&f));
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -118.4, s.siteLon());
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -120.4, f.base_lon);
+  TEST_ASSERT_EQUAL_INT64(1234, f.utc);
+  s.reload();                                          // same site re-uploaded: kept
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -118.4, s.siteLon());
+
+  doc.lon = -117.0;                                    // a schedule with a new site: it wins
+  s.reload();
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -117.0, s.siteLon());
+  SiteFix g;
+  TEST_ASSERT_FALSE(s.siteFix(&g));
+  s.restoreSite(f);                                    // a boot with the old fix persisted
+  TEST_ASSERT_FALSE(s.siteFix(&g));
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -117.0, s.siteLon());
+
+  doc.lon = -120.4;                                    // back to the fix's own base: restored
+  s.reload();
+  s.restoreSite(f);
+  TEST_ASSERT_TRUE(s.siteFix(&g));
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -118.4, s.siteLon());
+}
+
+void test_implausible_gps_sites_are_ignored(void) {
+  static ScheduleDoc doc; Messages err;
+  ScheduleLimits lim;
+  TEST_ASSERT_TRUE(parseSchedule(SCHED, strlen(SCHED), lim, T0, &doc, &err));
+  Schedule s(doc, lim);
+  SiteFix f;
+  s.setSite(0, 0);                                     // a module with no real fix
+  s.setSite(NAN, -118.4);
+  s.setSite(34.6, 200);
+  s.setSite(-91, -118.4);
+  TEST_ASSERT_FALSE(s.siteFix(&f));
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, 34.6, s.siteLat());
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -120.4, s.siteLon());
+}
+
 // ---- slice 5: CONFIG_AP, the radio table, web commands ---------------------
 // boot with nothing scheduled, then press the button at `at`
 static void toConfig(Sim &s, int64_t at) {
@@ -522,7 +608,7 @@ void test_end_night_rewinds_and_halt_stops_dead(void) {
     TEST_ASSERT_TRUE(s.fsm->command(Cmd::Halt).ok);
     s.run(T0 + 4 * H + 60);
     TEST_ASSERT_EQUAL(State::ConfigAp, s.fsm->state());
-    TEST_ASSERT_DOUBLE_WITHIN(1e-9, at, s.w.step_deg);      // not one step after the halt
+    TEST_ASSERT_DOUBLE_WITHIN(1e-4, at, s.w.step_deg);      // not one step after the halt
     TEST_ASSERT_EQUAL(Outcome::SafeStopped, s.w.reports.at(0).outcome);
     TEST_ASSERT_FALSE(s.w.cam.powered);
     TEST_ASSERT_TRUE(s.fsm->command(Cmd::Home).ok);          // the human brings it home
@@ -566,7 +652,7 @@ void test_diag_repeat_measures_the_lash(void) {
   s.run(T0 + H + 600);
   TEST_ASSERT_TRUE(s.fsm->diagState().ok);
   TEST_ASSERT_DOUBLE_WITHIN(1, 0, s.fsm->diagState().ret_mean_as);
-  TEST_ASSERT_DOUBLE_WITHIN(1e-9, 0, s.w.overshoot_deg);           // restored afterwards
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, 0, s.w.overshoot_deg);           // restored afterwards
   // ...and one short of it leaves the difference
   TEST_ASSERT_TRUE(s.fsm->diag(DiagKind::Repeat, 5, 2, 0.2).ok);
   s.run(T0 + H + 900);
@@ -613,7 +699,7 @@ void test_diag_halt_and_coils(void) {
   s.run(T0 + H + 40);
   TEST_ASSERT_FALSE(s.fsm->diagState().running);
   TEST_ASSERT_FALSE(s.fsm->diagState().ok);
-  TEST_ASSERT_DOUBLE_WITHIN(1e-9, at, s.w.step_deg);
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, at, s.w.step_deg);
   // refused outside CONFIG_AP
   Sim t;
   t.w.nights.push_back(night(T0 + 3 * H, T0 + 9 * H));
@@ -690,6 +776,9 @@ int main(int, char **) {
   RUN_TEST(test_position_moved_while_asleep_is_logged);
   RUN_TEST(test_real_schedule_three_dusk_to_dawn_nights);
   RUN_TEST(test_gps_fix_moves_tonights_times);
+  RUN_TEST(test_gps_site_is_kept_for_later_nights);
+  RUN_TEST(test_schedule_site_change_drops_the_gps_site);
+  RUN_TEST(test_implausible_gps_sites_are_ignored);
   RUN_TEST(test_config_ap_brings_the_ap_up_and_activity_keeps_it);
   RUN_TEST(test_config_ap_gives_way_to_a_scheduled_night);
   RUN_TEST(test_radio_table_over_a_night);

@@ -11,6 +11,7 @@
 //  A jam freezes true_deg while step_deg keeps going.
 // =====================================================================
 #pragma once
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -157,7 +158,10 @@ struct World : IClock, IMotion, ISensors, IGps, IStore, ISchedule, ISystem {
     for (auto &n : nights) if (n.stop_utc > after) return n;
     return NightPlan();
   }
-  void setSite(double lat, double lon) override { if (ext) ext->setSite(lat, lon); }
+  void setSite(double lat, double lon, int64_t utc) override { if (ext) ext->setSite(lat, lon, utc); }
+  bool siteFix(SiteFix *f) const override { return ext ? ext->siteFix(f) : false; }
+  void restoreSite(const SiteFix &f) override { if (ext) ext->restoreSite(f); }
+  std::function<void()> on_boot;  // e.g. rebuild the Schedule, as a reboot does on the device
   NightPlan refresh(const NightPlan &p) override { return ext ? ext->refresh(p) : p; }
 
   // ---- system ------------------------------------------------------------------
@@ -203,6 +207,7 @@ struct Sim {
     w.enabled = false;
     w.radio_now = Radio::Off;    // a reboot drops the radio too
     boots++;
+    if (w.on_boot) w.on_boot();
     fsm.reset(new Fsm(plat, cfg));
     fsm->begin(why);
   }

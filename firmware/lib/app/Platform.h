@@ -119,6 +119,19 @@ struct NightReport {
   uint16_t  resumes = 0;          // reboots survived mid-night
 };
 
+// The site the twilight sums use when it came from a GPS fix. Kept across
+// boots (in Persist) so the NEXT night's wake is planned from where the
+// tracker is, not only tonight's times after the fix. base_* is the
+// schedule's own site when the fix was taken: a schedule uploaded with a
+// different site drops the fix (the user moved it on purpose); one with the
+// same site keeps it.
+struct SiteFix {
+  bool    valid = false;
+  double  lat = 0, lon = 0;
+  double  base_lat = 0, base_lon = 0;
+  int64_t utc = 0;                    // when the fix was taken
+};
+
 // ---- persisted on every transition (NVS on the device) -----------------
 struct Persist {
   uint32_t    magic = 0;
@@ -129,7 +142,8 @@ struct Persist {
   double      pos_deg = 0;            // where the step counter was
   int64_t     last_done_stop_utc = 0; // stop time of the last finished/skipped night
   uint32_t    boot_count = 0;
-  static constexpr uint32_t MAGIC = 0x46534D34;   // "FSM4": NightPlan gained rate + moon
+  SiteFix     site;                   // last GPS site (valid = use it)
+  static constexpr uint32_t MAGIC = 0x46534D35;   // "FSM5": the GPS site is kept
 };
 struct IStore {
   virtual bool load(Persist *p) = 0;
@@ -143,8 +157,11 @@ struct ISchedule {
   virtual NightPlan next(int64_t after_utc) = 0;
   // GPS position for the twilight sums (overrides the schedule's site), and
   // re-resolve a night already chosen with it. Defaults: no-ops.
-  virtual void setSite(double lat, double lon) { (void)lat; (void)lon; }
+  virtual void setSite(double lat, double lon, int64_t fix_utc = 0) { (void)lat; (void)lon; (void)fix_utc; }
   virtual NightPlan refresh(const NightPlan &p) { return p; }
+  // the GPS site in use (false: the schedule's own), and putting one back after a boot
+  virtual bool siteFix(SiteFix *f) const { (void)f; return false; }
+  virtual void restoreSite(const SiteFix &f) { (void)f; }
   virtual ~ISchedule() {}
 };
 
