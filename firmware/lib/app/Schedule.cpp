@@ -355,25 +355,18 @@ static bool plausibleSite(double lat, double lon) {
   if (!(fabs(lat) <= 90) || !(fabs(lon) <= 180)) return false;     // also NaN
   return !(fabs(lat) < 1e-6 && fabs(lon) < 1e-6);                   // 0/0: no fix really
 }
-static bool sameSite(double a_lat, double a_lon, double b_lat, double b_lon) {
-  // 1e-4 deg ~ 11 m: the doc's site is a float, and a re-parse may differ by an ulp
-  return fabs(a_lat - b_lat) < 1e-4 && fabs(a_lon - b_lon) < 1e-4;
-}
 
 void Schedule::setSite(double lat, double lon, int64_t fix_utc) {
   if (!plausibleSite(lat, lon)) return;
   fix_.valid = true;
   fix_.lat = lat; fix_.lon = lon;
-  fix_.base_lat = d_.lat; fix_.base_lon = d_.lon;
   fix_.utc = fix_utc;
   lat_ = lat; lon_ = lon;
 }
 
 void Schedule::reload() {
   lat_ = d_.lat; lon_ = d_.lon;
-  if (!fix_.valid) return;
-  if (sameSite(fix_.base_lat, fix_.base_lon, d_.lat, d_.lon)) { lat_ = fix_.lat; lon_ = fix_.lon; }
-  else fix_ = SiteFix();                // the schedule's site was changed: it wins
+  if (fix_.valid) { lat_ = fix_.lat; lon_ = fix_.lon; }
 }
 
 void Schedule::restoreSite(const SiteFix &f) {

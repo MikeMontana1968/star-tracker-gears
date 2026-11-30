@@ -3,6 +3,7 @@
 //  app::Platform; host-tested in test/test_fsm_sim.
 //
 //    BOOT -> HOME -> IDLE (sleep until start - lead)
+//    power-on: BOOT -> HOME -> LOCATE (GPS: site + clock) -> IDLE
 //    IDLE -> PREFLIGHT -> TIME_SYNC -> ORIENT -> CAM_* -> WAIT_START
 //         -> TRACK -> CAM_STOP -> REWIND -> report -> IDLE
 //    TRACK -- battery / limit --> SAFE_STOP -> REWIND
@@ -33,7 +34,8 @@ namespace app {
 enum class State : uint8_t {
   Boot, Home, Idle, ConfigAp, Preflight, TimeSync, Orient,
   CamPower, CamWake, CamConfig, CamStart, WaitStart, Track,
-  CamStop, SafeStop, Rewind, Fault
+  CamStop, SafeStop, Rewind, Fault,
+  Locate                       // appended: persisted values of the others stay put
 };
 
 // what the web UI can ask for (FIRMWARE.md s7: POST /api/command)
@@ -93,6 +95,7 @@ struct FsmConfig {
 
   uint32_t preflight_ms = 10000;
   uint32_t sync_ms = 120000;         // GPS fix
+  uint32_t locate_ms = 10 * 60000;   // power-on: a fresh fix before anything is planned (cold start)
   uint32_t orient_ms = 20 * 60000;   // a resume may slew most of the travel: 180 deg at 2000/s = 15.5 min
   uint32_t cam_power_ms = 3000;      // rail settle before waking the camera
   uint32_t cam_total_ms = 150000;    // the whole CAM_POWER..CAM_START sequence
@@ -165,6 +168,8 @@ class Fsm {
   void setRadio(Radio r);
   void endNightNow(const char *why);
   void doIdle();
+  void afterHome();         // HOME done: LOCATE after a power-on, else IDLE
+  void doLocate();
   void doConfig();
   void doDiag();
   void diagEnd(bool ok, const char *msg);
@@ -178,6 +183,7 @@ class Fsm {
   uint32_t deadline_ms_ = 0;
   bool    asleep_ = false;
   bool    resumed_ = false;
+  bool    locate_pending_ = false;  // a power-on boot: LOCATE after HOME
   bool    cam_started_ = false;   // this state's one-shot action has run (camera step, home move)
   bool    night_active_ = false;
   NightReport night_;

@@ -231,8 +231,9 @@ void test_gps_corrects_a_drifted_rtc(void) {
   Sim s;
   NightPlan n = night(T0 + 3 * H, T0 + 9 * H);
   s.w.nights.push_back(n);
-  s.w.rtc_offset_s = 7;                                               // RTC 7 s fast
   start(s);
+  s.run(T0 + 15 * 60);                                                // past the power-on LOCATE
+  s.w.rtc_offset_s = 7;                                               // then the RTC drifts 7 s fast
   s.run(T0 + 10 * H);
   const NightReport &r = s.w.reports.back();
   TEST_ASSERT_EQUAL(Op::Ok, r.gps);
@@ -245,6 +246,7 @@ void test_rtc_lost_power_without_gps_skips(void) {
   Sim s;
   s.w.nights.push_back(night(T0 + 3 * H, T0 + 9 * H, 5.0, CamPolicy::BestEffort, GpsPolicy::None));
   s.w.rtc_lost = true;
+  s.w.gps_ok = false;                    // else the power-on LOCATE sets the clock
   start(s);
   s.run(T0 + 10 * H);
   TEST_ASSERT_EQUAL(Outcome::Skipped, s.w.reports.back().outcome);
@@ -368,7 +370,6 @@ void test_gps_site_is_kept_for_later_nights(void) {
   TEST_ASSERT_EQUAL(Op::Ok, s.w.reports[0].gps);
   TEST_ASSERT_TRUE(s.w.rec.site.valid);
   TEST_ASSERT_DOUBLE_WITHIN(1e-4, -118.4, s.w.rec.site.lon);
-  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -120.4, s.w.rec.site.base_lon);
 
   s.w.gps_ok = false;                                  // no fix on the later nights
   s.run(T0 + 5 * 24 * H);
@@ -388,8 +389,7 @@ void test_gps_site_is_kept_for_later_nights(void) {
   for (auto &l : s.w.logs) if (l.find("site from the GPS fix kept: 34.6000, -118.4000") != std::string::npos) said = true;
   TEST_ASSERT_TRUE(said);
 }
-
-void test_schedule_site_change_drops_the_gps_site(void) {
+void test_schedule_upload_keeps_the_gps_site(void) {
   static ScheduleDoc doc; Messages err;
   ScheduleLimits lim;
   TEST_ASSERT_TRUE(parseSchedule(SCHED, strlen(SCHED), lim, T0, &doc, &err));
@@ -399,25 +399,66 @@ void test_schedule_site_change_drops_the_gps_site(void) {
   s.setSite(34.6, -118.4, 1234);
   TEST_ASSERT_TRUE(s.siteFix(&f));
   TEST_ASSERT_DOUBLE_WITHIN(1e-4, -118.4, s.siteLon());
-  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -120.4, f.base_lon);
   TEST_ASSERT_EQUAL_INT64(1234, f.utc);
-  s.reload();                                          // same site re-uploaded: kept
-  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -118.4, s.siteLon());
-
-  doc.lon = -117.0;                                    // a schedule with a new site: it wins
+  doc.lon = -117.0;                                    // a schedule composed somewhere else
   s.reload();
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -118.4, s.siteLon()); // where the tracker IS still wins
+  s.clearSite();
+  TEST_ASSERT_FALSE(s.siteFix(&f));
   TEST_ASSERT_DOUBLE_WITHIN(1e-4, -117.0, s.siteLon());
-  SiteFix g;
-  TEST_ASSERT_FALSE(s.siteFix(&g));
-  s.restoreSite(f);                                    // a boot with the old fix persisted
-  TEST_ASSERT_FALSE(s.siteFix(&g));
+  s.restoreSite(SiteFix());                            // an invalid record changes nothing
   TEST_ASSERT_DOUBLE_WITHIN(1e-4, -117.0, s.siteLon());
+}
 
-  doc.lon = -120.4;                                    // back to the fix's own base: restored
-  s.reload();
-  s.restoreSite(f);
-  TEST_ASSERT_TRUE(s.siteFix(&g));
-  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -118.4, s.siteLon());
+// Composed at home (-120.4), set up 4 deg east: the first wake is already planned
+// from where it is, ~16 min earlier, and the power-on fix sets the clock too.
+void test_power_on_locates_before_planning_the_first_wake(void) {
+  static ScheduleDoc doc; Messages err;
+  ScheduleLimits lim;
+  TEST_ASSERT_TRUE(parseSchedule(SCHED, strlen(SCHED), lim, T0, &doc, &err));
+  Schedule sched(doc, lim), at_home(doc, lim);
+  Sim s;
+  s.w.ext = &sched;
+  s.w.gps_lon = -116.4;
+  s.w.rtc_lost = true;
+  start(s);
+  s.run(T0 + 15 * 60);
+  TEST_ASSERT_TRUE(s.w.sleeping);
+  TEST_ASSERT_FALSE(s.w.rtc_lost);
+  TEST_ASSERT_FALSE(s.w.gps_on);
+  NightPlan home = at_home.next(T0);
+  TEST_ASSERT_TRUE(home.valid);
+  TEST_ASSERT_INT64_WITHIN(90, home.start_utc - 960 - s.cfg.lead_s, s.w.wake_utc);
+  bool said = false;
+  for (auto &l : s.w.logs) if (l.find("[LOCATE] located: 34.6000, -116.4000") != std::string::npos) said = true;
+  TEST_ASSERT_TRUE(said);
+}
+
+// A power-on with no fix: the site kept from before may be another trip's, so
+// the schedule's own is used (and the night's TIME_SYNC tries again).
+void test_power_on_without_a_fix_drops_the_old_site(void) {
+  static ScheduleDoc doc; Messages err;
+  ScheduleLimits lim;
+  TEST_ASSERT_TRUE(parseSchedule(SCHED, strlen(SCHED), lim, T0, &doc, &err));
+  std::unique_ptr<Schedule> sp;
+  Sim s;
+  s.w.on_boot = [&] { sp.reset(new Schedule(doc, lim)); s.w.ext = sp.get(); };
+  s.w.on_boot();
+  s.w.gps_lon = -118.4;
+  start(s);
+  s.run(T0 + 40 * H);
+  TEST_ASSERT_TRUE(s.w.rec.site.valid);
+  s.w.gps_ok = false;                                  // unplugged, moved, no sky at setup
+  s.w.t_ms = (T0 + 41 * H) * 1000;
+  s.boot(Wake::PowerOn);
+  s.run(T0 + 41 * H + 15 * 60);
+  TEST_ASSERT_FALSE(s.w.rec.site.valid);
+  TEST_ASSERT_DOUBLE_WITHIN(1e-4, -120.4, sp->siteLon());
+  TEST_ASSERT_TRUE(s.w.sleeping);
+  TEST_ASSERT_FALSE(s.w.gps_on);
+  bool said = false;
+  for (auto &l : s.w.logs) if (l.find("planning from the schedule's site") != std::string::npos) said = true;
+  TEST_ASSERT_TRUE(said);
 }
 
 void test_implausible_gps_sites_are_ignored(void) {
@@ -777,7 +818,9 @@ int main(int, char **) {
   RUN_TEST(test_real_schedule_three_dusk_to_dawn_nights);
   RUN_TEST(test_gps_fix_moves_tonights_times);
   RUN_TEST(test_gps_site_is_kept_for_later_nights);
-  RUN_TEST(test_schedule_site_change_drops_the_gps_site);
+  RUN_TEST(test_schedule_upload_keeps_the_gps_site);
+  RUN_TEST(test_power_on_locates_before_planning_the_first_wake);
+  RUN_TEST(test_power_on_without_a_fix_drops_the_old_site);
   RUN_TEST(test_implausible_gps_sites_are_ignored);
   RUN_TEST(test_config_ap_brings_the_ap_up_and_activity_keeps_it);
   RUN_TEST(test_config_ap_gives_way_to_a_scheduled_night);

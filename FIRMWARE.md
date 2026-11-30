@@ -572,6 +572,21 @@ in 120 s means log it, keep the DS3231's time and the last known position, and
 track anyway. A GPS that cannot see sky must never cost you a night — which is
 exactly why the RTC is still on the board.
 
+### Where it is: the GPS site, and LOCATE at power-on (2026-11-29)
+
+A schedule is composed at home and run wherever the tracker is set up, so the
+schedule's `site` is only the fallback. Every fix (LOCATE or TIME_SYNC) sets
+the site the twilight sums use, and it is **kept across sleeps and reboots**
+(`Persist.site`): later nights' wakes and times come from it even on a night
+with no fix. Uploading a schedule does not change it.
+
+A **power-on** (not a sleep wake, not a mid-night reboot) is a new setup,
+perhaps somewhere else, so after HOME the FSM enters **LOCATE**: GPS on, up to
+`locate_ms` (10 min, a cold start) for a fix, then the site and the DS3231 are
+set and it goes to IDLE to plan the first wake. No fix: the old site is
+dropped (it may be another trip's), the schedule's site is used, and the
+night's TIME_SYNC tries again. A night already due skips LOCATE.
+
 ### Bench commands that serve D2
 
 - `POST /api/command {test_track, duration_min}` — enter TRACK immediately with

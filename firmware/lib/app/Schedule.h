@@ -116,11 +116,13 @@ class Schedule : public ISchedule {
   // ESP32 it is a static, never a stack copy (the loop task has 8 KB).
   Schedule(const ScheduleDoc &doc, const ScheduleLimits &lim) : d_(doc), lim_(lim), lat_(doc.lat), lon_(doc.lon) {}
   NightPlan next(int64_t after_utc) override;
-  // A GPS site overrides the doc's until the doc's own site changes. Implausible
-  // fixes (NaN, out of range, 0/0 from a module that has not got one) are ignored.
+  // A GPS site overrides the doc's, uploads included (the doc's site is the
+  // fallback before any fix). Implausible fixes (NaN, out of range, 0/0 from a
+  // module that has not got one) are ignored.
   void      setSite(double lat, double lon, int64_t fix_utc = 0) override;
   bool      siteFix(SiteFix *f) const override { if (!fix_.valid) return false; *f = fix_; return true; }
   void      restoreSite(const SiteFix &f) override;
+  void      clearSite() override { fix_ = SiteFix(); reload(); }
   void      reload();                  // after the doc it refers to changed
   double    siteLat() const { return lat_; }
   double    siteLon() const { return lon_; }

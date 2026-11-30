@@ -161,6 +161,7 @@ struct World : IClock, IMotion, ISensors, IGps, IStore, ISchedule, ISystem {
   void setSite(double lat, double lon, int64_t utc) override { if (ext) ext->setSite(lat, lon, utc); }
   bool siteFix(SiteFix *f) const override { return ext ? ext->siteFix(f) : false; }
   void restoreSite(const SiteFix &f) override { if (ext) ext->restoreSite(f); }
+  void clearSite() override { if (ext) ext->clearSite(); }
   std::function<void()> on_boot;  // e.g. rebuild the Schedule, as a reboot does on the device
   NightPlan refresh(const NightPlan &p) override { return ext ? ext->refresh(p) : p; }
 

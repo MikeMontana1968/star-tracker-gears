@@ -119,16 +119,14 @@ struct NightReport {
   uint16_t  resumes = 0;          // reboots survived mid-night
 };
 
-// The site the twilight sums use when it came from a GPS fix. Kept across
-// boots (in Persist) so the NEXT night's wake is planned from where the
-// tracker is, not only tonight's times after the fix. base_* is the
-// schedule's own site when the fix was taken: a schedule uploaded with a
-// different site drops the fix (the user moved it on purpose); one with the
-// same site keeps it.
+// The site the twilight sums use when it came from a GPS fix. The schedule's
+// own site is only the fallback: a schedule is composed at home and run
+// wherever the tracker is set up. The fix is kept across sleeps and reboots
+// within a deployment (Persist); a POWER-ON is a new setup, so the FSM looks
+// for a fresh fix first (LOCATE) and drops the old one if it gets none.
 struct SiteFix {
   bool    valid = false;
   double  lat = 0, lon = 0;
-  double  base_lat = 0, base_lon = 0;
   int64_t utc = 0;                    // when the fix was taken
 };
 
@@ -162,6 +160,7 @@ struct ISchedule {
   // the GPS site in use (false: the schedule's own), and putting one back after a boot
   virtual bool siteFix(SiteFix *f) const { (void)f; return false; }
   virtual void restoreSite(const SiteFix &f) { (void)f; }
+  virtual void clearSite() {}         // back to the schedule's own site
   virtual ~ISchedule() {}
 };
 

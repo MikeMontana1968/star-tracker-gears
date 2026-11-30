@@ -11,7 +11,7 @@ namespace app {
 const char *stateName(State s) {
   static const char *n[] = {"BOOT", "HOME", "IDLE", "CONFIG_AP", "PREFLIGHT", "TIME_SYNC", "ORIENT",
                             "CAM_POWER", "CAM_WAKE", "CAM_CONFIG", "CAM_START", "WAIT_START", "TRACK",
-                            "CAM_STOP", "SAFE_STOP", "REWIND", "FAULT"};
+                            "CAM_STOP", "SAFE_STOP", "REWIND", "FAULT", "LOCATE"};
   return n[(int)s];
 }
 
@@ -151,7 +151,6 @@ void Fsm::begin(Wake why) {
       SiteFix f;
       p_.schedule.restoreSite(r.site);
       if (p_.schedule.siteFix(&f)) log("site from the GPS fix kept: %.4f, %.4f", f.lat, f.lon);
-      else log("GPS site dropped: the schedule's site has changed since the fix");
     }
   }
   boot_count_++;
@@ -198,7 +197,54 @@ void Fsm::begin(Wake why) {
     enter(State::Rewind, c_.rewind_ms);
     return;
   }
+  // a power-on (not a sleep wake, not a mid-night reboot) is a new setup,
+  // possibly somewhere else: find out where before planning the first night
+  locate_pending_ = why == Wake::PowerOn;
   enter(State::Home, c_.home_ms);
+}
+
+void Fsm::afterHome() {
+  if (!locate_pending_) { enter(State::Idle); return; }
+  locate_pending_ = false;
+  int64_t now = p_.clock.utc();
+  int64_t after = now > last_done_stop_utc_ ? now : last_done_stop_utc_;
+  NightPlan plan = p_.schedule.next(after);
+  if (plan.valid && plan.start_utc - c_.lead_s <= now) {
+    enter(State::Idle);              // a night is due now: its TIME_SYNC takes the fix
+    return;
+  }
+  p_.gps.power(true);
+  enter(State::Locate, c_.locate_ms);
+}
+
+void Fsm::doLocate() {
+  int64_t gps_utc; double lat, lon;
+  if (p_.gps.fix(&gps_utc, &lat, &lon)) {
+    int64_t drift = p_.clock.utc() - gps_utc;
+    p_.clock.setUtc(gps_utc);
+    p_.schedule.setSite(lat, lon, gps_utc);
+    p_.gps.power(false);
+    log("located: %.4f, %.4f after %u s, RTC was %+lld s off", lat, lon, inState() / 1000, (long long)drift);
+    enter(State::Idle);
+    return;
+  }
+  if (timedOut()) {
+    p_.gps.power(false);
+    // a site from before the power-on may be another trip's: the schedule's own is the better guess
+    p_.schedule.clearSite();
+    log("no GPS fix in %u s at power-on: planning from the schedule's site", c_.locate_ms / 1000);
+    enter(State::Idle);
+    return;
+  }
+  // a night coming due while it waits: go (TIME_SYNC keeps trying)
+  uint64_t ms = p_.clock.ms();
+  if (ms - last_due_ms_ >= 10000) {
+    last_due_ms_ = ms;
+    int64_t now = p_.clock.utc();
+    int64_t after = now > last_done_stop_utc_ ? now : last_done_stop_utc_;
+    NightPlan plan = p_.schedule.next(after);
+    if (plan.valid && plan.start_utc - c_.lead_s <= now) { p_.gps.power(false); enter(State::Idle); }
+  }
 }
 
 // ---- night bookkeeping ------------------------------------------------------
@@ -632,13 +678,13 @@ void Fsm::tick() {
     case State::Home: {
       if (!cam_started_) {                                 // first tick in HOME: decide
         cam_started_ = true;
-        if (fabs(p_.motion.positionDeg() - c_.park_deg) <= c_.home_tol_deg) { enter(State::Idle); break; }
+        if (fabs(p_.motion.positionDeg() - c_.park_deg) <= c_.home_tol_deg) { afterHome(); break; }
         p_.motion.enable(true);
         if (!p_.motion.moveTo(c_.park_deg)) { toFault(Fault::HomeFailed, "home move refused"); break; }
         break;
       }
       if (!p_.motion.moving()) {
-        if (p_.motion.arrived()) enter(State::Idle);
+        if (p_.motion.arrived()) afterHome();
         else toFault(Fault::HomeFailed, "home move stopped short");
       } else if (timedOut()) {
         toFault(Fault::HomeFailed, "home timed out");
@@ -648,6 +694,10 @@ void Fsm::tick() {
 
     case State::Idle:
       doIdle();
+      break;
+
+    case State::Locate:
+      doLocate();
       break;
 
     case State::ConfigAp:
