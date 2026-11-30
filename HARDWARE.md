@@ -137,6 +137,15 @@ Measured against a 12-hour night:
 | Rewind slew | 3 W for ~4 min | 0.2 Wh |
 | **Total** | | **~43 Wh** |
 
+**Bench measurement, 2026-11-29:** **0.2 A at 12.2 V (≈2.4 W)** for the whole
+controller (ESP32 with the Wi-Fi AP up, coils energised, GPS off, camera rail
+off) while the calibration suite ran, with slews at 2000 /s carrying an EOS 70D
+plus a heavy lens. That is below the 3 W rewind-slew estimate above, with the
+radio on. Tracking at the sidereal rate with the radio off should draw less;
+that figure still needs measuring. The 70D runs on its own battery, not the J3
+camera rail, so with a DSLR the GoPro row above drops out of the board's budget
+and a night is roughly the controller alone (≤ ~30 Wh even at this worst-case draw).
+
 **The camera is 69% of the budget.** Any power optimisation that is not about the
 GoPro is noise.
 

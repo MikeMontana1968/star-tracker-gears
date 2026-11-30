@@ -3400,7 +3400,7 @@ p{margin:0}
     <a href="#F"><b>F</b><span>How to use</span><small>steps 65 to 70</small></a>
     <a href="#G"><b>G</b><span>Appendix: schematics</span><small>system, logical, full board</small></a>
   </nav>
-  <div class="note"><svg class="ico"><use href="#i-info"/></svg><div><p>Print first, assemble second. The calibration gauges set the numbers every later step depends on: <span class="hw">BOREGAUGE</span> picks the motor pinion, <span class="hw">BEARINGGAUGE</span> sets <span class="hw">$BrgFit</span> before the tower is printed, and the fit gauge already gave the 0.50 mm post/hole offset. PRINTING.md has the order and settings.</p></div></div>
+  <div class="note"><svg class="ico"><use href="#i-info"/></svg><div><p>Print first, assemble second. The calibration gauges set the numbers every later step depends on: <span class="hw">BOREGAUGE</span> picks the motor pinion, <span class="hw">BEARINGGAUGE</span> sets <span class="hw">$BrgFit</span> before the tower is printed, <span class="hw">BEARINGGAUGE_696</span> sets <span class="hw">$WbFit</span> before the gears are printed, and the fit gauge already gave the 0.50 mm post/hole offset. PRINTING.md has the order and settings.</p></div></div>
   <div class="note"><svg class="ico"><use href="#i-tip"/></svg><div><p>Build the polar wedge <b>before</b> the gearbox. One degree of polar misalignment drifts about 16 arcsec a minute, which is more than every gear error in this machine put together.</p></div></div>
   <footer><span>ST-2048:1</span><span>3</span></footer>
 </section>
@@ -3413,10 +3413,15 @@ p{margin:0}
       <div class="part"><figure class="fig" data-fig="hw_m3x8f"></figure><span class="code">ISO 10642 M3×8</span><span class="q">4x</span><span class="d">countersunk, motor</span></div>
       <div class="part"><figure class="fig" data-fig="hw_m3x14"></figure><span class="code">ISO 4762 M3×14</span><span class="q">3x</span><span class="d">tower, into the disc</span></div>
      <div class="part"><figure class="fig" data-fig="hw_m3x20"></figure><span class="code">ISO 4762 M3×20</span><span class="q">6x</span><span class="d">wheel clamp</span></div>
-      <div class="part"><figure class="fig" data-fig="hw_m3x6"></figure><span class="code">M3×6</span><span class="q">2x</span><span class="d">AS5600 board</span></div>
       <div class="part"><figure class="fig" data-fig="hw_grub"></figure><span class="code">ISO 4029 M3×4</span><span class="q">2x</span><span class="d">pinion, lower hub</span></div>
-      <div class="part"><figure class="fig" data-fig="hw_qnut"></figure><span class="code">1/4"-20 UNC hex</span><span class="q">1x</span><span class="d">7/16" AF, full height</span></div>
-     <div class="part"><figure class="fig" data-fig="hw_m5"></figure><span class="code">M5, to suit</span><span class="q">4x</span><span class="d">wedge adapter</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_qnut"></figure><span class="code">1/4"-20 UNC hex</span><span class="q">2x</span><span class="d">7/16" AF: camera, tripod base</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_sbolt"></figure><span class="code">ISO 7379 6 mm, M5</span><span class="q">3x</span><span class="d">shoulders 14, 20, 30</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_m5w"></figure><span class="code">DIN 125 M5 5.3×10×1</span><span class="q">6x</span><span class="d">one on, one under the plate</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_nylock"></figure><span class="code">DIN 985 M5 nylock</span><span class="q">3x</span><span class="d">under the plate</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_shim6"></figure><span class="code">shim 6×10, 0.1–0.3</span><span class="q">a few</span><span class="d">end play under the heads</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_m3x12"></figure><span class="code">ISO 4762 M3×12</span><span class="q">6x</span><span class="d">4 stand base, 2 lid far end</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_m3x8"></figure><span class="code">ISO 4762 M3×8</span><span class="q">4x</span><span class="d">2 lid tube end, 2 box ears</span></div>
+     <div class="part"><figure class="fig" data-fig="hw_m5"></figure><span class="code">M5, to suit</span><span class="q">4x</span><span class="d">wedge adapter, if used</span></div>
     </div>
   </div>
   <footer><span>ST-2048:1</span><span>4</span></footer>
@@ -3426,23 +3431,30 @@ p{margin:0}
   <div class="bag">
     <div class="n">2</div><h3 class="bagt">Metal parts</h3>
     <div class="parts">
-      <div class="part"><figure class="fig" data-fig="hw_nail"></figure><span class="code">20d bright common</span><span class="q">3x</span><span class="d">4.88 mm, buy a box</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_696"></figure><span class="code">696ZZ 6×15×5</span><span class="q">4x</span><span class="d">gears: S1, S2, S3 ×2</span></div>
       <div class="part"><figure class="fig" data-fig="hw_shaft"></figure><span class="code">5 mm ground, h6</span><span class="q">1x</span><span class="d">65 mm, cut to 55</span></div>
       <div class="part"><figure class="fig" data-fig="hw_625"></figure><span class="code">625ZZ 5×16×5</span><span class="q">2x</span><span class="d">output shaft</span></div>
       <div class="part"><figure class="fig" data-fig="hw_magnet"></figure><span class="code">6×2.5 diametric</span><span class="q">1x</span><span class="d">must be diametric</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_panel"></figure><span class="code">acrylic 1/8" (3.0)</span><span class="q">1x</span><span class="d">cut 139 × 100, box lid</span></div>
     </div>
   </div>
+  <footer><span>ST-2048:1</span><span>5</span></footer>
+</section>
+
+<section class="sheet">
   <div class="bag">
     <div class="n">3</div><h3 class="bagt">Parts you will need to 3D print</h3>
     <div class="parts">
       <div class="part"><figure class="fig" data-fig="pp_pinion"></figure><span class="code">pinion.stl</span><span class="q">1x</span><span class="d">15T, D-bore variant</span></div>
-      <div class="part"><figure class="fig" data-fig="pp_stage"></figure><span class="code">stage.stl</span><span class="q">2x</span><span class="d">120T + 15T</span></div>
-      <div class="part"><figure class="fig" data-fig="pp_final"></figure><span class="code">final_stage_gear.stl</span><span class="q">1x</span><span class="d">120T + 24T m2</span></div>
+      <div class="part"><figure class="fig" data-fig="pp_stage"></figure><span class="code">stage.stl</span><span class="q">2x</span><span class="d">120T + 15T, 696 pocket</span></div>
+      <div class="part"><figure class="fig" data-fig="pp_final"></figure><span class="code">final_stage_gear.stl</span><span class="q">1x</span><span class="d">120T + 24T m2, two pockets</span></div>
       <div class="part"><figure class="fig" data-fig="pp_wheel"></figure><span class="code">final_wheel_96T_m2</span><span class="q">1x</span><span class="d">196 mm OD</span></div>
       <div class="part"><figure class="fig" data-fig="pp_tower"></figure><span class="code">output_tower_*.stl</span><span class="q">1+1</span><span class="d">3 dowels, 11.9 long</span></div>
       <div class="part"><figure class="fig" data-fig="pp_hubs"></figure><span class="code">output_hub_*.stl</span><span class="q">1+1</span><span class="d">lower, upper</span></div>
-      <div class="part"><figure class="fig" data-fig="pp_small"></figure><span class="code">cap, washer, bracket</span><span class="q">1+1+1</span></div>
-      <div class="part"><figure class="fig" data-fig="pp_spacers"></figure><span class="code">SPACERS_shaft_0-4</span><span class="q">3x</span><span class="d">use S1, S2, S3 only</span></div>
+      <div class="part"><figure class="fig" data-fig="pp_small"></figure><span class="code">cap, washer, bracket</span><span class="q">1+1+1</span><span class="d">+ gopro_base_adapter</span></div>
+      <div class="part"><figure class="fig" data-fig="pp_spacers"></figure><span class="code">SPACERS_shafts_1-3_696</span><span class="q">1 set</span><span class="d">6.5, 14.0, 2.0, 3.8</span></div>
+      <div class="part"><figure class="fig" data-fig="pp_stand"></figure><span class="code">stand_motor_tube + base</span><span class="q">1+1</span><span class="d">stand_base or stand_base_tripod</span></div>
+      <div class="part"><figure class="fig" data-fig="pp_box"></figure><span class="code">pcb_box, pcb_lid</span><span class="q">1+1</span><span class="d">+ pcb_lid_gps_carriers</span></div>
     </div>
   </div>
   <footer><span>ST-2048:1</span><span>5</span></footer>
@@ -3465,17 +3477,30 @@ p{margin:0}
   </ol>
   <footer><span>ST-2048:1</span><span>6</span></footer>
 </section>
+
+<section class="sheet wide" id="issues-c">
+  <div class="head"><h3>What changed in mechanical Rev C</h3><span class="tag pill now">built 2026-11-28</span></div>
+  <p class="lead-in">The gear shafts went from nails to #12 screws (October) to <b>696ZZ bearings on shoulder bolts</b> (November), and the tracker gained a stand, a tripod base and a controller box. This is the mechanical revision; the controller board is still Rev C, and unrelated. Calibrated on 2026-11-28: every return across 0–178° came home within one encoder count.</p>
+  <ol class="issues">
+    <li id="k9"><span class="ki">KI 9</span><p><b>Gears wobbled on nails, then on #12 screws.</b> <b>Rev C:</b> each 120T wheel carries a 696ZZ in its underside, and shaft 3's 24T pinion carries a second. They turn on ISO 7379 shoulder bolts (6 mm shoulder, M5 thread) that stand still. Plate holes stay <b>5.5 mm</b>, so every mesh can still be set before the nut is tightened. <a href="#s2">Steps 2</a>, <a href="#s3">3</a>, <a href="#s6">6</a>, <a href="#s8">8</a>, <a href="#s9">9</a>.</p></li>
+    <li id="k10"><span class="ki">KI 10</span><p><b>Shaft 1's head under the output wheel.</b> The 96T passes over S1 with its underside at 21.5 mm. <b>Rev C:</b> S1's shoulder must be <b>14 mm</b>, putting the head top at 19.5. A 16 mm shoulder hits the wheel. <a href="#s6">Step 6</a>.</p></li>
+    <li id="k11"><span class="ki">KI 11</span><p><b>The motor connector moved.</b> The stand tube's tab notch is on its −X face, away from S1, facing the controller box. Fit the motor with its connector that way. <a href="#s5">Step 5</a>, <a href="#st1">the stand</a>.</p></li>
+    <li id="k12"><span class="ki">KI 12</span><p><b>The AS5600 board tilted when screwed down.</b> Its chip and parts stand proud of the board, and a solid floor rocked it. <b>Now:</b> the board glues into a 24.0 mm recess and bears on a 1.7 mm ledge only. The two M3×6 screws are gone. <a href="#s18">Step 18</a>.</p></li>
+    <li id="k13"><span class="ki">KI 13</span><p><b>Check: the nylocks may not lock.</b> Found drawing this guide. An ISO 7379 6 mm bolt has 9.5 mm of thread. Top washer 1.0 + plate 4.3 + bottom washer 1.0 leaves <b>3.2 mm</b> in a 5 mm nylock, whose nylon ring is at the far end. If the bolt end doesn't reach the ring, leave out the bottom washer (4.2 mm in the nut) or add a drop of medium threadlocker. <a href="#s6">Step 6</a>.</p></li>
+  </ol>
+  <footer><span>ST-2048:1</span><span>6</span></footer>
+</section>
 </div>
 
 <!-- ===================== A GEARBOX ===================== -->
-<div class="divider" id="A"><span class="L">A</span><div><h2>Gearbox</h2><p>Plate, nails, motor, then each stage from the motor outwards, then the output tower. Heights all measure from the top face of the plate.</p></div></div>
+<div class="divider" id="A"><span class="L">A</span><div><h2>Gearbox</h2><p>Plate, bolts and bearings, motor, then each stage from the motor outwards, then the output tower, then the stand and the controller box. Heights all measure from the top face of the plate.</p></div></div>
 <div class="grid">
 
 <section class="sheet" id="s1">
   <div class="head"><span class="no-">1</span><h3>Check the plate, find its top</h3></div>
   <figure class="fig" data-fig="plate_top" data-alt="Baseplate from above with shafts S0 to S4 labelled"></figure>
   <ul class="do">
-    <li>Deburr every hole on both faces. Do not open up the three 4.9 mm nail holes; they are a light press.</li>
+    <li>Deburr every hole on both faces. The three gear-shaft holes are <b>5.5 mm</b> for the M5 thread. <b>Do not ream them</b>: the play is what lets you set each mesh.</li>
     <li>Seen from the top, S0 → S1 → S2 → S3 runs <b>counter-clockwise</b>. Mark <b>TOP</b> with a marker.</li>
     <li>Lay it on <span class="hw">baseplate_template.pdf</span>, printed at 100 %, and check every hole lines up.</li>
   </ul>
@@ -3483,32 +3508,25 @@ p{margin:0}
 </section>
 
 <section class="sheet" id="s2">
-  <div class="head"><span class="no-">2</span><h3>Pick and cut the nails</h3></div>
-  <figure class="fig" data-fig="nails" data-alt="Three nails cut to 20, 27 and 33 mm under the head"></figure>
-  <div class="cmp">
-    <div class="ok"><figure class="fig" data-fig="roll_ok"></figure>roll on glass</div>
-    <div class="no"><figure class="fig" data-fig="roll_no"></figure>bent: reject</div>
-  </div>
+  <div class="head"><span class="no-">2</span><h3>Sort the shoulder bolts, gauge the bearing fit</h3><span class="tag"><a class="ki" href="#k9">KI 9</a> <a class="ki" href="#k10">KI 10</a></span></div>
+  <figure class="fig" data-fig="bolts" data-alt="Three ISO 7379 shoulder bolts with 14, 20 and 30 mm shoulders, and a 696ZZ bearing"></figure>
   <ul class="do">
-    <li>20d <b>bright common</b> only. Box nails and sinkers run a gauge thinner; galvanised coating is lumpy.</li>
-    <li>Roll-test the box, keep the three straightest. The very straightest goes to <b>S3</b>: it carries the final pinion.</li>
-    <li>Cut the point off, square and deburr the end. Lengths under the head: <b>S1 20</b>, <b>S2 27</b>, <b>S3 33 mm</b>.</li>
+    <li>Three <span class="hw">ISO 7379</span> bolts: 6 mm ground shoulder, M5 thread. Shoulders <b>S1 14</b>, <b>S2 20</b>, <b>S3 30 mm</b>. Mark them; they look alike.</li>
+    <li>Print <span class="hw">BEARINGGAUGE_696_pockets.stl</span> (15.0 to 15.7) before the gears. Set <span class="hw">$WbFit</span> in <span class="hw">build.ps1</span> to the smallest pocket a 696 seats in with firm thumb pressure, minus 15.0, then rebuild <span class="hw">stage.stl</span> and <span class="hw">final_stage_gear.stl</span>. This printer: <b>0.40</b>.</li>
   </ul>
+  <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p><b>S1's shoulder must be 14 mm.</b> The 96T output wheel passes over S1 with its underside at 21.5 mm. The 14 mm bolt's head tops out at 19.5; a 16 mm one hits the wheel.</p></div>
   <footer><span>ST-2048:1</span><span>8</span></footer>
 </section>
 
 <section class="sheet" id="s3">
-  <div class="head"><span class="no-">3</span><h3>Press the nails in from underneath</h3></div>
-  <figure class="fig" data-fig="nail_press" data-alt="Plate turned top face down, three nails pressed in head first"></figure>
-  <div class="cmp">
-    <div class="ok"><figure class="fig" data-fig="square_ok"></figure>square to the plate</div>
-    <div class="no"><figure class="fig" data-fig="square_no"></figure>leaning</div>
-  </div>
+  <div class="head"><span class="no-">3</span><h3>Press the bearings into the gears</h3></div>
+  <div class="row"><figure class="fig" data-fig="brg_press" data-alt="A stage gear upside down, a 696ZZ pressed into the pocket in its 120T face"></figure><figure class="fig" data-fig="brg_press3" data-alt="The final stage gear with a second 696ZZ going into the top face of its 24T pinion"></figure></div>
   <ul class="do">
-    <li>Turn the plate TOP face down. Support each hole on an open socket so the tip has somewhere to go, then press or tap until the head seats.</li>
-    <li>Height above the top face: S1 15.7, S2 22.7, S3 28.7 mm.</li>
+    <li><b>Both</b> <span class="hw">stage.stl</span>: one 696 into the 120T face. It goes 4 mm in and stands <b>1 mm proud</b>, on purpose: a full-depth pocket would leave the wheel joined to its pinion only through tooth stubs.</li>
+    <li><span class="hw">final_stage_gear.stl</span>: one 696 flush in the 120T underside, and one flush in the <b>24T's top face</b>.</li>
+    <li>Press on the outer race only, with a socket that fits it. Loose? Print the gear again with a smaller <span class="hw">$WbFit</span>. Needs a hammer? Larger.</li>
   </ul>
-  <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p><b>S1 must stay under 19 mm.</b> The 96T output wheel passes over S0 and S1 with its underside at 21.5 mm.</p></div>
+  <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>The 15T pinions have no bearing. Their root circle is 12.5 mm and a 696 is 15, so that end runs plain on the ground shoulder.</p></div>
   <footer><span>ST-2048:1</span><span>9</span></footer>
 </section>
 
@@ -3524,11 +3542,11 @@ p{margin:0}
 </section>
 
 <section class="sheet" id="s5">
-  <div class="head"><span class="no-">5</span><h3>Mount the motor</h3><span class="tag"><a class="ki" href="#k3">KI 3</a> <a class="ki" href="#k4">KI 4</a></span></div>
-  <figure class="fig" data-fig="motor_mount" data-alt="Motor under the plate, four countersunk screws from above"></figure>
+  <div class="head"><span class="no-">5</span><h3>Mount the motor</h3><span class="tag"><a class="ki" href="#k3">KI 3</a> <a class="ki" href="#k4">KI 4</a> <a class="ki" href="#k11">KI 11</a></span></div>
+  <figure class="fig" data-fig="motor_mount" data-alt="Motor under the plate, four countersunk screws from above, connector on the -X side"></figure>
   <figure class="fig" data-fig="head_clash" data-alt="Section: a socket-cap head hits the S1 wheel, a countersunk head sits flush"></figure>
   <ul class="do">
-    <li>Pilot boss into the 23 mm hole. Connector on the side <b>away from S4</b>; the encoder bracket hangs there.</li>
+    <li>Pilot boss into the 23 mm hole. Connector on the <b>−X side, away from S1</b>. The stand tube's tab notch goes over it, and the controller box sits on that side.</li>
     <li>Countersink the four holes from the top (90°, 6 mm across), then <span class="hw">4 × M3×8 flat head</span>. That leaves 3.7 mm of thread in the motor.</li><li>While the countersink is out: do the M5 wedge hole nearest S1 too (<a href="#s19">step 19</a>).</li>
   </ul>
   <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p>Push a drill bit into a motor hole to gauge its depth before choosing a length. <b>Thread engaged = length − 4.3</b>, and it must be shorter than the hole. M3×10 needs 5.7 mm.</p></div>
@@ -3536,15 +3554,16 @@ p{margin:0}
 </section>
 
 <section class="sheet" id="s6">
-  <div class="head"><span class="no-">6</span><h3>Shaft 1</h3><span class="tag"><a class="ki" href="#k7">KI 7</a></span></div>
-  <figure class="fig" data-fig="s1" data-alt="Spacer 2.0 and a stage gear dropping onto the S1 nail"></figure>
+  <div class="head"><span class="no-">6</span><h3>Shaft 1</h3><span class="tag"><a class="ki" href="#k7">KI 7</a> <a class="ki" href="#k10">KI 10</a> <a class="ki" href="#k13">KI 13</a></span></div>
+  <figure class="fig" data-fig="s1" data-alt="S1 stack exploded: M5 washer on the plate, stage gear with its bearing down, shims, the 14 mm shoulder bolt from above, washer and nylock from below"></figure>
   <div class="cmp">
-    <div class="ok"><b style="font-size:15px">spins free<br>on the nail</b></div>
+    <div class="ok"><b style="font-size:15px">spins free,<br>a hair of end play</b></div>
     <div class="no"><figure class="fig" data-fig="grub_no"></figure>grub screw in a stage gear</div>
   </div>
   <ul class="do">
-    <li><span class="hw">spacer 2.0</span>, then <span class="hw">stage.stl</span> with the <b>120T wheel down</b>.</li>
-    <li>It should spin a full turn from a flick and wobble only as much as the nail.</li>
+    <li><span class="hw">M5 washer</span> on the plate over the S1 hole. Then <span class="hw">stage.stl</span>, <b>120T wheel and its 696 down</b>. The bearing sits straight on the washer: no spacer on S1.</li>
+    <li><b>0.7 mm</b> of 6×10 shims on top, then the <b>14 mm</b> bolt down through the stack. Washer and M5 nylock underneath, <b>finger-tight</b>. The mesh is set in <a href="#s7">step 7</a>, once the pinion is on.</li>
+    <li>The shoulder's end bottoms on the washer and the head is a fixed stop. Inner races, shims and washer stand still; the gear turns on the outer races.</li>
   </ul>
   <footer><span>ST-2048:1</span><span>12</span></footer>
 </section>
@@ -3556,6 +3575,7 @@ p{margin:0}
     <li>Use the bore variant that slid onto the motor shaft without force: <span class="hw">5.30</span>, <span class="hw">5.45</span> or <span class="hw">5.60</span>.</li>
     <li>Grub hole over the D-flat. Lower until the pinion's underside is <b>flush with the S1 wheel's underside</b>. It is 2 mm taller than the wheel on purpose and overhangs at the top.</li>
     <li>Run the <span class="hw">M3 grub</span> in and out once to form the thread, then tighten onto the flat.</li>
+    <li>Now set the S1 mesh: slide S1's bolt toward the pinion with a paper strip between the teeth, tighten the nylock, pull the strip out.</li>
   </ul>
   <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>Shaft 0 has no spacer. The 2 mm spacer would drop through the 23 mm motor hole, so the grub screw sets this height.</p></div>
   <footer><span>ST-2048:1</span><span>13</span></footer>
@@ -3563,20 +3583,22 @@ p{margin:0}
 
 <section class="sheet" id="s8">
   <div class="head"><span class="no-">8</span><h3>Shaft 2</h3></div>
-  <figure class="fig" data-fig="s2" data-alt="Spacer 8.5 and a stage gear dropping onto S2"></figure>
+  <figure class="fig" data-fig="s2" data-alt="S2 stack exploded: washer, printed 6.5 spacer, stage gear, 0.2 shim, the 20 mm shoulder bolt"></figure>
   <ul class="do">
-    <li><span class="hw">spacer 8.5</span>, then <span class="hw">stage.stl</span>, 120T down. It meshes with S1's 15T pinion.</li>
+    <li><span class="hw">M5 washer</span>, the printed <b>6.5</b> spacer (nose up, against the inner race), then <span class="hw">stage.stl</span>, 120T and 696 down. It meshes with S1's 15T pinion.</li>
+    <li><b>0.2</b> shim, then the <b>20 mm</b> bolt. Washer and nylock underneath. Paper strip in the mesh, tighten, strip out.</li>
   </ul>
-  <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p>Never fit a stock shaft collar at S2 or S3. The printed spacer is 10 mm across; a spacer 13 mm across touches the neighbouring wheel's tips.</p></div>
+  <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p>Never fit a stock shaft collar at S2 or S3. The printed spacer is 10 mm across; a spacer 13 mm across touches the neighbouring wheel's tips. S2's proud bearing race clears S1's wheel face by 0.5 mm.</p></div>
   <footer><span>ST-2048:1</span><span>14</span></footer>
 </section>
 
 <section class="sheet" id="s9">
   <div class="head"><span class="no-">9</span><h3>Shaft 3</h3></div>
-  <figure class="fig" data-fig="s3" data-alt="Spacer 15.0 and the final stage gear with its coarse 24-tooth pinion"></figure>
+  <figure class="fig" data-fig="s3" data-alt="S3 stack exploded: washer, printed 14.0 spacer, final stage gear with a 2.0 inner spacer between its two bearings, collar 3.8, shim, the 30 mm shoulder bolt"></figure>
   <ul class="do">
-    <li><span class="hw">spacer 15.0</span>, then <span class="hw">final_stage_gear.stl</span>: 120T down, <b>coarse 24T module-2 pinion up</b>.</li>
-    <li>This pinion's radius sets short-exposure trailing. It goes on the straightest nail.</li>
+    <li><span class="hw">M5 washer</span>, the printed <b>14.0</b> spacer, then <span class="hw">final_stage_gear.stl</span>: 120T down, <b>coarse 24T module-2 pinion up</b>. Drop the printed <b>2.0</b> inner-race spacer down the bore first, so it sits between the two bearings.</li>
+    <li>Printed <b>3.8</b> collar and a 0.2 shim under the head of the <b>30 mm</b> bolt. Washer and nylock underneath. Paper strip, tighten.</li>
+    <li>Shaft 3 wants <b>no end play</b>: shim until it spins free without rocking. This pinion's runout sets short-exposure trailing.</li>
   </ul>
   <footer><span>ST-2048:1</span><span>15</span></footer>
 </section>
@@ -3588,6 +3610,7 @@ p{margin:0}
     <li>Turn the S1 wheel with a finger. Motor, S2 and S3 should follow smoothly with a small, even click of backlash at each mesh.</li>
     <li>A tight spot once per pinion turn is a Z seam on one tooth. Reprint that pinion with <b>Z Seam = Random</b>.</li>
     <li>Look along each mesh: every wheel face sits inside its pinion's face.</li>
+    <li>Lift each gear by its rim: S1 and S2 move about <b>0.3 mm</b>, S3 not at all. Too much? Add a shim under the head. Binding? Take one out.</li>
   </ul>
   <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p>Turn the train from the S1 end only. Once the output wheel is on, never turn the output by hand: that is 2048 turns of the motor for one of the wheel, and the teeth strip first.</p></div>
   <footer><span>ST-2048:1</span><span>16</span></footer>
@@ -3635,7 +3658,7 @@ p{margin:0}
   <figure class="fig" data-fig="shaft_cut" data-alt="The 65 mm ground shaft cut to 55 mm"></figure>
   <figure class="fig" data-fig="shaft_nut" data-alt="Section: the 55 mm shaft ends at z 22, below the camera nut"></figure>
   <ul class="do">
-    <li>Ground 5 mm stock, not a nail. This one runs in bearings and carries the magnet.</li>
+    <li>Ground 5 mm stock. This one turns in bearings and carries the magnet.</li>
     <li><b>55 mm</b>: bottom end in the magnet cap at z −33, top end at z 22, above the hub grub (z 17.5) and below the camera nut (z 26.5). Chamfer both ends lightly.</li>
   </ul>
   <footer><span>ST-2048:1</span><span>20</span></footer>
@@ -3679,11 +3702,11 @@ p{margin:0}
 </section>
 
 <section class="sheet" id="s18">
-  <div class="head"><span class="no-">18</span><h3>AS5600 and its bracket</h3><span class="tag"><a class="ki" href="#k6">KI 6</a></span></div>
-  <figure class="fig" data-fig="as5600" data-alt="AS5600 board screwed to the bracket underside, bracket pushed up the tower until it stops on the disc"></figure>
+  <div class="head"><span class="no-">18</span><h3>AS5600 and its bracket</h3><span class="tag"><a class="ki" href="#k6">KI 6</a> <a class="ki" href="#k12">KI 12</a></span></div>
+  <figure class="fig" data-fig="as5600" data-alt="AS5600 board glued chip-up into the recess in the bracket's square foot, bracket pushed up the tower until it stops on the disc"></figure>
   <ul class="do">
     <li>Solder a 5-wire lead to the breakout first: GND, VCC, SDA, SCL, DIR.</li>
-    <li>Board to the bracket underside, chip <b>up</b> into the window: <span class="hw">2 × M3×6</span>, thread-forming.</li>
+    <li>Board into the <b>24.0 mm recess</b> in the bracket's square foot, chip <b>up</b>. A thin bead of glue round its edge; only the board's outer 1.7 mm touches the ledge, so nothing on top can tilt it.</li>
     <li>Push the bracket up the tower spigot until it <b>stops on the clamp disc</b>. That puts the <b>chip's top surface</b> 2.0 mm from the magnet's face (the datasheet's air gap is measured to the package, not the board). <a href="#s47">Step 58</a> confirms it with the AGC reading; then a dab of hot glue holds it there.</li>
   </ul>
   <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>At 3.3 V the AS5600 wants its VDD5V and VDD3V3 pins tied together. Many breakouts have a solder bridge for this; check yours.</p></div>
@@ -3691,7 +3714,8 @@ p{margin:0}
 </section>
 
 <section class="sheet" id="s19">
-  <div class="head"><span class="no-">19</span><h3>Wedge adapter</h3><span class="tag"><a class="ki" href="#k4">KI 4</a></span></div>
+  <div class="head"><span class="no-">19</span><h3>Wedge adapter</h3><span class="tag"><a class="ki" href="#k4">KI 4</a> · optional</span></div>
+  <p class="lead-in">The tracker as built stands on the motor tube and the tripod base (<a href="#st1">next sheets</a>). Use this only for a wedge bolted under the output axis.</p>
   <figure class="fig" data-fig="wedge" data-alt="Four M5 bolts on a 50 mm circle around the output axis into the wedge adapter"></figure>
   <ul class="do">
     <li><span class="hw">4 × M5</span> on a 50 mm circle, centred on the <b>output</b> axis, not the plate's middle. That is where the camera load is.</li>
@@ -3703,20 +3727,69 @@ p{margin:0}
 
 <section class="sheet" id="s20">
   <div class="head"><span class="no-">20</span><h3>Camera</h3></div>
-  <figure class="fig" data-fig="camera" data-alt="GoPro in its frame on the camera platform"></figure>
+  <figure class="fig" data-fig="camera" data-alt="GoPro base adapter disc over the hub's quarter-inch bolt, GoPro in its frame on top"></figure>
   <ul class="do">
-    <li>GoPro frame and ¼"-20 adapter. At most <b>10 mm</b> of thread below the platform top.</li>
-    <li>Bias the balance so the load always pulls the same way. A perfectly balanced camera lets the teeth rattle across the backlash.</li>
+    <li>GoPro: <span class="hw">gopro_base_adapter</span> (1.25" × 0.35") over the ¼"-20 bolt, then the GoPro base mount. At most <b>10 mm</b> of thread below the platform top.</li>
+    <li>DSLR: a ball head or plate on the same ¼"-20. Power it from its own dummy battery on its own fused lead, not from J3.</li>
+    <li>Bias the balance so the load always pulls the same way, but only slightly. A perfectly balanced camera lets the teeth rattle across the backlash.</li>
   </ul>
+  <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p><b>Measured, 2026-11-29:</b> with a 70D and a heavy lens off-axis, the gears wind up about 1° and the arm visibly sags. Every return still came home within one count, but crossing the top (135°) lets gravity take up that slack in one jump. A counterweight opposite the camera shrinks both.</p></div>
   <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p>From here on, the platform moves only under power (jog, slew, track). Turning it by hand back-drives 2048 : 1.</p></div>
   <footer><span>ST-2048:1</span><span>26</span></footer>
 </section>
 
 <section class="sheet wide">
   <div class="head"><h3>Every mesh gets its own height band</h3></div>
-  <figure class="fig" data-fig="zbands" data-w="640" data-alt="Side elevation: spacer, wheel and pinion heights for each shaft"></figure>
-  <p class="lead-in">A pinion always collides with any wheel next to it, meshing or not, so four meshes need four bands. Spacers (dark) set each wheel's height. Every pinion is 7 mm tall against a 5 mm wheel so the wheel stays inside it.</p>
+  <figure class="fig" data-fig="zbands" data-w="640" data-alt="Side elevation: washer, spacer, bearing, wheel, pinion and bolt-head heights for each shaft"></figure>
+  <p class="lead-in">A pinion always collides with any wheel next to it, meshing or not, so four meshes need four bands. The M5 washer and the printed spacers (dark) set each wheel's height; the bolt heads (grey) are the top stops. Every pinion is 7 mm tall against a 5 mm wheel so the wheel stays inside it.</p>
   <footer><span>ST-2048:1</span><span>27</span></footer>
+</section>
+
+<section class="sheet" id="st1">
+  <div class="head"><h3>Stand: the tube over the motor</h3><span class="tag"><a class="ki" href="#k11">KI 11</a></span></div>
+  <figure class="fig" data-fig="stand_tube" data-alt="The square stand tube sliding up over the motor until its rim meets the plate's underside"></figure>
+  <ul class="do">
+    <li><span class="hw">stand_motor_tube.stl</span> slides up over the motor until its <b>rim meets the plate's underside</b>. The plate's weight goes down the tube walls; the motor only locates it.</li>
+    <li>The 16.5 × 32 tab notch at the top of one face goes over the motor's connector, on the −X side.</li>
+  </ul>
+  <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>Square, not round: a round tube clearing the motor's corners would be about 66 mm across and hit the tower's clamp disc. The square one clears it by 7.6 mm and the AS5600 bracket by 13.</p></div>
+  <footer><span>ST-2048:1</span><span>28</span></footer>
+</section>
+
+<section class="sheet" id="st2">
+  <div class="head"><h3>Stand: bench base or tripod base</h3></div>
+  <div class="row"><figure class="fig" data-fig="stand_base" data-alt="The tube dropping into the 170 mm bench base's socket, four M3x12 screws from underneath"></figure><figure class="fig" data-fig="tripod_base" data-alt="The tripod base: a quarter-inch nut glued into the top pocket, four M3x12 from underneath"></figure></div>
+  <ul class="do">
+    <li><b>Bench:</b> <span class="hw">stand_base.stl</span>, 170 × 5 with a 10 mm socket. Drop the tube in. Glue it, or <span class="hw">4 × M3×12</span> up from underneath into the tube's corner bosses.</li>
+    <li><b>Tripod:</b> <span class="hw">stand_base_tripod.stl</span>, 79.8 × 8. Glue a <span class="hw">¼"-20 nut</span> into the hex pocket in the top face first and let it cure. Then the same <span class="hw">4 × M3×12</span> from underneath, with the 0.4 mm outline on top lined up with the tube.</li>
+  </ul>
+  <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>The tripod screw comes up through the 2.2 mm floor, so tightening pulls the nut down onto that floor, not out of the glue.</p></div>
+  <footer><span>ST-2048:1</span><span>29</span></footer>
+</section>
+
+<section class="sheet" id="st3">
+  <div class="head"><h3>Controller box on the tube</h3></div>
+  <figure class="fig" data-fig="box_mount" data-alt="The controller box against the tube's -X face, its two ears hugging the tube's sides, lid flush with the plate's underside"></figure>
+  <ul class="do">
+    <li><span class="hw">pcb_box.stl</span>, small end against the tube's −X face. Its opening lines up with the tab notch, and its two ears hug the tube's sides.</li>
+    <li>Glue, or one <span class="hw">M3×8</span> through each ear into the tube wall. Drill the tube 2.5 mm first.</li>
+    <li>The board drops onto four pinned standoffs and four snap hooks catch it (<a href="#B">section B</a>).</li>
+  </ul>
+  <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p>A DS3231 module standing upright in J6 is about 46 mm tall and will <b>not</b> fit under the 28 mm the box allows. Lay it flat, or check yours first.</p></div>
+  <footer><span>ST-2048:1</span><span>30</span></footer>
+</section>
+
+<section class="sheet" id="st4">
+  <div class="head"><h3>Clear lid and the GPS</h3></div>
+  <figure class="fig" data-fig="box_lid" data-alt="A 139 by 100 clear acrylic panel pressed up into the pcb_lid frame, the frame screwed onto the box"></figure>
+  <ul class="do">
+    <li>Cut the <b>1/8" (3.0 mm) clear acrylic</b> to a plain <b>139 × 100</b> rectangle: score and snap. <span class="hw">out/docs/pcb_lid_panel_template.svg</span> is 1:1.</li>
+    <li>A bead of clear silicone round the underside of the frame's footing, then press the panel up into the frame.</li>
+    <li>Glue <span class="hw">pcb_lid_gps_carriers.stl</span> to the panel's underside (clear epoxy or VHB) where <span class="hw">part="pcbview"</span> shows them. The patch antenna snaps face-up into its cup; the GY-NEO6MV2 slides into its rails, parts toward the lid.</li>
+    <li>Lid on: <span class="hw">2 × M3×12</span> down at the far end, <span class="hw">2 × M3×8</span> in sideways at the tube end. All four sit in counterbores.</li>
+  </ul>
+  <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>The lid is sealed, with no button hole, so reach SW1 CONFIG and the ESP32's USB port with the lid off. Day to day, use the Wi-Fi page. The GPS goes under the lid, past the plate's edge, because the aluminium plate blocks the sky anywhere under it.</p></div>
+  <footer><span>ST-2048:1</span><span>31</span></footer>
 </section>
 </div>
 
@@ -4224,7 +4297,7 @@ p{margin:0}
 </div>
 
 <!-- ===================== E FIRST POWER ===================== -->
-<div class="divider" id="E"><span class="L">E</span><div><h2>First power-up and calibration</h2><p><span class="pill now" style="background:var(--paper);color:var(--ink)">today</span> works with a sketch already in the repo. <span class="pill" style="border-color:var(--paper)">planned</span> needs the firmware laid out in FIRMWARE.md, which is not written yet.</p></div></div>
+<div class="divider" id="E"><span class="L">E</span><div><h2>First power-up and calibration</h2><p><span class="pill now" style="background:var(--paper);color:var(--ink)">today</span> works with code already in the repo: the bench sketches and the tracker firmware in <span class="hw">firmware/</span> (PlatformIO, <span class="hw">esp32-oled</span>). <span class="pill" style="border-color:var(--paper)">planned</span> is not written yet.</p></div></div>
 <div class="grid">
 
 <section class="sheet" id="s44">
@@ -4257,12 +4330,13 @@ p{margin:0}
 </section>
 
 <section class="sheet" id="s46">
-  <div class="head"><span class="no-">57</span><h3>Driver current and microsteps</h3><span class="tag pill">planned</span></div>
+  <div class="head"><span class="no-">57</span><h3>Driver current and microsteps</h3><span class="tag pill now">today</span></div>
   <ul class="do">
-    <li>Over UART: run current <b>300 to 400 mA</b>. There is a 250 × torque margin, and low current means less vibration and heat.</li>
-    <li>MRES <b>1/32</b> for tracking, <b>1/8</b> for slews. The position counter always stays in 1/32 units.</li>
-    <li>Once UART sets the current, the V<sub>REF</sub> pot does nothing.</li>
+    <li>Set the V<sub>REF</sub> pot to <b>0.50 V</b>, about <b>350 mA</b>. There is a 250 × torque margin, and low current means less vibration and heat. It held a 70D and a heavy lens without a lost step.</li>
+    <li>The firmware sets MRES over UART: <b>1/32</b> for tracking, <b>1/8</b> for slews. The position counter always stays in 1/32 units.</li>
+    <li>The UART leaves current scaling analog, so the V<sub>REF</sub> pot still sets the current.</li>
   </ul>
+  <div class="note"><svg class="ico"><use href="#i-warn"/></svg><p>On a bench supply, set the current limit to <b>500 mA or more</b>. At 0.4 A every move start browned the TMC2209 out and it reset to 1/8. The whole controller drew <b>0.2 A at 12.2 V</b> while slewing.</p></div>
   <footer><span>ST-2048:1</span><span>53</span></footer>
 </section>
 
@@ -4291,42 +4365,43 @@ p{margin:0}
 </section>
 
 <section class="sheet" id="s49">
-  <div class="head"><span class="no-">60</span><h3>Clock and site</h3><span class="tag pill">planned</span></div>
+  <div class="head"><span class="no-">60</span><h3>Clock and site</h3><span class="tag pill now">today</span></div>
   <ul class="do">
-    <li>Set the DS3231 from the phone's clock (<span class="hw">POST /api/time</span>), or let TIME_SYNC take it from a GPS fix.</li>
-    <li>Put your latitude and longitude into the schedule's <span class="hw">site</span>. The default is 0, 0. With a GPS fix, the tracker overrides it each night.</li>
-    <li>Watch <span class="hw">rtc_drift_s</span> for a few nights before deciding the clock needs correcting at all.</li>
+    <li>Fit a coin cell in the DS3231. Set it from the phone's clock (<span class="hw">POST /api/time</span>), or let a GPS fix set it.</li>
+    <li>Put your home latitude and longitude into the schedule's <span class="hw">site</span>. It is only the fallback.</li>
+    <li><b>The GPS always wins.</b> At every power-on the tracker homes, then <b>LOCATE</b>s: up to 10 minutes looking for a fix, which sets the clock and the site it plans from. Compose the schedule at home, set the tracker up anywhere: it plans from where it actually is.</li>
+    <li>No fix at power-on? It drops the old site and plans from the schedule's. Each night's TIME_SYNC fix updates it again.</li>
   </ul>
   <footer><span>ST-2048:1</span><span>56</span></footer>
 </section>
 
 <section class="sheet" id="s50">
-  <div class="head"><span class="no-">61</span><h3>Travel limits</h3><span class="tag pill">planned</span></div>
+  <div class="head"><span class="no-">61</span><h3>Travel limits</h3><span class="tag pill now">today</span></div>
   <ul class="do">
     <li>Jog to each end of the arc the camera cable allows (<a href="#s43">step 54</a>) and note the encoder angle.</li>
-    <li>Set <span class="hw">TRAVEL_MIN_DEG</span> / <span class="hw">TRAVEL_MAX_DEG</span> in <span class="hw">include/config.h</span>. They are compile-time on purpose, so a phone cannot widen them.</li>
+    <li>Set <span class="hw">TRAVEL_MIN_DEG</span> / <span class="hw">TRAVEL_MAX_DEG</span> in <span class="hw">include/config.h</span>: today <b>−2</b> and <b>182</b>. They are compile-time on purpose, so a phone cannot widen them.</li>
     <li>A schedule that would run past them is refused at upload, with the reason.</li>
   </ul>
   <footer><span>ST-2048:1</span><span>57</span></footer>
 </section>
 
 <section class="sheet" id="s51">
-  <div class="head"><span class="no-">62</span><h3>Backlash</h3><span class="tag pill">planned</span></div>
+  <div class="head"><span class="no-">62</span><h3>Backlash</h3><span class="tag pill now">today</span></div>
   <ul class="do">
-    <li>Start with <span class="hw">BACKLASH_USTEPS = 10000</span>. The estimate from 0.35 mm on the final mesh is about 7,600, or 750 arcsec.</li>
-    <li>Run <span class="hw">repeat_test</span>: orient, short track, rewind, read the encoder at the start angle, N times. It reports mean and σ of the return error in arcsec.</li>
-    <li>Adjust until the mean return error sits near zero.</li>
+    <li><span class="hw">BACKLASH_UNITS = 16000</span> in <span class="hw">config.h</span>: a <b>0.44°</b> overshoot, then forward to the target.</li>
+    <li>With the board on USB, run <span class="hw">firmware/tools/Run-Calibration.ps1 -Suite all</span>. It does park repeats at four overshoots, lash at eight angles, 60° sweeps at three speeds and a 180° out-and-home, all against the encoder (1 count ≈ 300″).</li>
+    <li>Adjust until the returns sit within one count. Rev C, unloaded and with a 70D: every return within one count, with the overshoot on.</li>
   </ul>
   <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>The start angle is always approached going forward. Stop on a reverse stroke and the first minutes of tracking take up the backlash as drift.</p></div>
   <footer><span>ST-2048:1</span><span>58</span></footer>
 </section>
 
 <section class="sheet" id="s52">
-  <div class="head"><span class="no-">63</span><h3>Camera profile</h3><span class="tag pill">planned</span></div>
+  <div class="head"><span class="no-">63</span><h3>Camera profile</h3><span class="tag pill now">today</span><span class="tag pill">DSLR: planned</span></div>
   <ul class="do">
-    <li>Run <span class="hw">discover</span>. It joins the HERO6, dumps its <span class="hw">/gp/gpControl</span> settings tree and serves it at <span class="hw">/api/camera/dump</span>.</li>
-    <li>Fill <span class="hw">camera_profile.json</span> from your camera's own tree. The IDs in FIRMWARE.md are placeholders.</li>
-    <li>Three things to find out on the bench: does wake-on-LAN wake it, what it draws in standby, and whether it stays rejoinable after the ESP32 leaves mid-record.</li>
+    <li>GoPro: run <span class="hw">discover</span>. It joins the camera, dumps its <span class="hw">/gp/gpControl</span> settings tree and serves it at <span class="hw">/api/camera/dump</span>. The profile in use is for a <b>HERO5 Black</b>, with the <span class="hw">astro_30s</span> and <span class="hw">timelapse_20s_1m</span> presets.</li>
+    <li>For another GoPro, build its profile from that camera's own tree (FIRMWARE.md, camera profile). The IDs differ between models.</li>
+    <li>A Canon DSLR is not driven yet: a wired trigger on the E3 remote jack, through two optocouplers, is planned (RESUME note 28). Until then, run its own intervalometer.</li>
   </ul>
   <footer><span>ST-2048:1</span><span>59</span></footer>
 </section>
@@ -4343,15 +4418,17 @@ p{margin:0}
 </div>
 
 <!-- ===================== F USE ===================== -->
-<div class="divider" id="F"><span class="L">F</span><div><h2>How to use</h2><p>Set it up at dusk once, then leave it. The phone page and the night report reflect the planned firmware.</p></div></div>
+<div class="divider" id="F"><span class="L">F</span><div><h2>How to use</h2><p>Compose the schedule at home, set it up at the site, then leave it for days. It finds where it is by GPS and plans each night from there.</p></div></div>
 <div class="grid">
 
 <section class="sheet" id="s54">
   <div class="head"><span class="no-">65</span><h3>Set up and polar align</h3></div>
   <figure class="fig" data-fig="wedge_setup" data-alt="Tripod and wedge tilted to your latitude, output axis pointing at Polaris"></figure>
   <ul class="do">
-    <li>Level the tripod. Tilt the wedge to your latitude and point the output axis north.</li>
-    <li>Sight Polaris down the axis. Aim for 0.25° or better.</li>
+    <li>Level the tripod. Tilt the head (or wedge) to your <b>latitude</b> and point the output axis north, <b>camera end up</b> toward Polaris.</li>
+    <li>Sight Polaris down the axis. Aim for 0.25° or better; the true pole is about 0.6° from Polaris.</li>
+    <li>Check the direction in the first minutes: from behind, looking up the axis, the arm turns <b>counter-clockwise</b>. Seen from the camera end, clockwise. Wrong way? The camera end is pointing south: turn the mount round, not the firmware.</li>
+    <li>Park on the <b>east</b> side, so the camera follows the sky west across the night's 180°, not into the end stop.</li>
   </ul>
   <footer><span>ST-2048:1</span><span>61</span></footer>
 </section>
@@ -4361,7 +4438,8 @@ p{margin:0}
   <ul class="do">
     <li>Camera on, cable tied, slack loop free to swing.</li>
     <li>Bias the balance so the load pulls one way through the whole sweep. That keeps the mesh on one flank.</li>
-    <li>Card empty, camera battery charged. It still runs on USB, and the battery rides through a hiccup.</li>
+    <li>Card empty, camera battery charged. A GoPro still runs on USB, and its battery rides through a hiccup.</li>
+    <li>A DSLR on the same 12 V battery: its own fused lead to the terminals, not off the tracker's wiring. Its draw lowers the voltage the tracker reads, so check it stays clear of the low-battery stop.</li>
   </ul>
   <div class="cmp">
     <div class="ok"><b style="font-size:15px">slightly<br>off-balance</b></div>
@@ -4386,6 +4464,7 @@ p{margin:0}
   <div class="head"><span class="no-">68</span><h3>Walk away</h3></div>
   <figure class="fig" data-fig="timeline" data-w="600" data-alt="The night: idle, preflight, GPS, orient, camera, track, stop, rewind, idle"></figure>
   <ul class="do">
+    <li>At power-on it homes, then spends up to 10 minutes on a GPS fix (LOCATE) to learn where it is. Give it sky.</li>
     <li>It sleeps until the dusk alarm, checks itself, takes a GPS fix, slews to the start angle going forward, starts the camera, then tracks.</li>
     <li>At dawn it stops the camera, rewinds with an overshoot and comes forward to the start, then sleeps.</li>
     <li>Camera or GPS trouble is logged and the night tracks anyway. A stall, encoder disagreement over 2° or a flat battery stops the motor first, then the camera.</li>
@@ -4414,7 +4493,8 @@ p{margin:0}
   <div class="tblwrap"><table class="tbl">
     <tr><th>Symptom</th><th>First look</th></tr>
     <tr><td>Drift from the first minutes</td><td>Polar alignment, then the forward approach to start</td></tr>
-    <tr><td>Once-per-turn trailing wobble</td><td>Shaft 3 nail straightness, the 24T pinion</td></tr>
+    <tr><td>Once-per-turn trailing wobble</td><td>Shaft 3: end play, the 24T pinion's runout</td></tr>
+    <tr><td>A jump when the arm crosses the top</td><td>Camera off-balance: add a counterweight</td></tr>
     <tr><td>FAULT at boot</td><td>Encoder not answering: J7 lead, magnet gap</td></tr>
     <tr><td>Night skipped, no fault</td><td>Battery low, schedule invalid, or no twilight at your latitude</td></tr>
     <tr><td>No frames, tracking fine</td><td>Camera profile IDs, wake-on-LAN, camera battery</td></tr>
@@ -4430,8 +4510,9 @@ p{margin:0}
     <tr><th>Step interval</th><td>6573.80 µs, 152.13 steps/s, motor 1.426 rpm, 0.099 arcsec per microstep</td></tr>
     <tr><th>Centre distances</th><td>67.5 / 67.5 / 67.5 / 120.0 mm</td></tr>
     <tr><th>Shafts (x, y)</th><td>S0 (0, 0) · S1 (67.5, 0) · S2 (67.5, 67.5) · S3 (0, 67.5) · S4 (0, −52.5)</td></tr>
-    <tr><th>Output backlash</th><td>≈ 750 arcsec, 0.208°. <span class="hw">BACKLASH_USTEPS</span> 10,000 to start</td></tr>
-    <tr><th>One night</th><td>12 h, 180.5° of output. About 43 Wh, 69 % of it the camera</td></tr>
+    <tr><th>Backlash overshoot</th><td><span class="hw">BACKLASH_UNITS</span> 16,000 = 0.44°. Rev C returns within one encoder count (≈ 300″)</td></tr>
+    <tr><th>Gear shafts (Rev C)</th><td>ISO 7379 6 mm shoulder bolts, 14 / 20 / 30, on 696ZZ ×4. Head tops 19.5 / 25.5 / 35.5</td></tr>
+    <tr><th>One night</th><td>12 h, 180.5° of output. About 43 Wh with a GoPro on J3, 69 % of it the camera. Controller alone: 0.2 A at 12.2 V while slewing</td></tr>
     <tr><th>Magnet to die</th><td>2.0 mm (window 0.5 to 3.0)</td></tr>
   </table></div>
   <footer><span>ST-2048:1</span><span>67</span></footer>
@@ -4913,12 +4994,22 @@ p{margin:0}
   function plateHoles() {
     var out = [[0, 0, 23, 'motor']], r = 31 / Math.SQRT2, i, a;
     [45, 135, 225, 315].forEach(function (d) { out.push([r * Math.cos(rad(d)), r * Math.sin(rad(d)), 3.4, 'mot']); });
-    SH.slice(1, 4).forEach(function (s) { out.push([s[0], s[1], 4.9, 'nail']); });
+    SH.slice(1, 4).forEach(function (s) { out.push([s[0], s[1], 5.5, 'bolt']); });   // Rev C: M5 thread, NOT reamed
     out.push([S4[0], S4[1], 22.4, 'tower']);
     for (i = 0; i < 3; i++) { a = rad(i * 120 + 60); out.push([S4[0] + 17.5 * Math.cos(a), S4[1] + 17.5 * Math.sin(a), 3.4, 'fl']); }
     for (i = 0; i < 4; i++) { a = rad(i * 90 + 45); out.push([S4[0] + 25 * Math.cos(a), S4[1] + 25 * Math.sin(a), 5.5, 'm5']); }
     return out;
   }
+  // rounded square, side a, corner radius r, centred
+  function rsq(a, r) {
+    var out = [], h = a / 2 - r;
+    [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]].forEach(function (c) {
+      for (var t = 0; t <= 90; t += 15) out.push([c[0] * h + r * Math.cos(rad(c[2] + t)), c[1] * h + r * Math.sin(rad(c[2] + t))]);
+    });
+    return out;
+  }
+  function rsqPrism(s, x, y, z, a, r, h, o) { s.prism(rsq(a, r).map(function (p) { return [p[0] + x, p[1] + y]; }), z, h, Object.assign({ smooth: true }, o || {})); }
+  function hex2(x, y, af) { var R = af / Math.sqrt(3), out = []; for (var i = 0; i < 6; i++) { var t = Math.PI / 6 + i * Math.PI / 3; out.push([x + R * Math.cos(t), y + R * Math.sin(t)]); } return out; }
   function D2(pts, close) { return 'M' + pts.map(function (p) { return ISO.n(p[0]) + ' ' + ISO.n(p[1]); }).join('L') + (close ? 'Z' : ''); }
   function bb2(pts) { var b = [1e9, 1e9, -1e9, -1e9]; pts.forEach(function (p) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); }); return b; }
   // horizontal cylinder along +x (the +x end is the near one)
@@ -4948,23 +5039,61 @@ p{margin:0}
     o = o || {};
     var a = 21, c = 4.5, zt = -T + (dz || 0), oct = [[-a + c, -a], [a - c, -a], [a, -a + c], [a, a - c], [a - c, a], [-a + c, a], [-a, a - c], [-a, -a + c]];
     s.prism(oct, zt - 20, 20, { side: 'f' });
-    s.box(-7, 21, zt - 15, 14, 3.5, 7);                        // connector, on the side AWAY from S4
+    s.box(-24.5, -7, zt - 15, 3.5, 14, 7);                     // connector on -X, away from S1: into the stand's tab notch
     if (o.top) {
       [[15.5, 15.5], [15.5, -15.5], [-15.5, 15.5], [-15.5, -15.5]].forEach(function (p) { s.hole(p[0], p[1], zt, 1.5, 3); });
       s.cyl(0, 0, zt, 11, 2);
     }
   }
   function motorShaft(s, dz, top) { s.cyl(0, 0, -T + 2 + (dz || 0), 2.5, top - (-T + 2), { cls: 'm' }); }
-  function spacer(s, i, z, h) { s.cyl(SH[i][0], SH[i][1], z, 5, h, { hole: 2.6 }); }
+  function spacer(s, i, z, h) { s.cyl(SH[i][0], SH[i][1], z, 5, h, { hole: 3.25 }); }
   function stageGear(s, i, z, final) {
     var x = SH[i][0], y = SH[i][1];
     s.gear(x, y, z, 120, 1, 5, { hub: 4.75 });
-    if (final) s.gear(x, y, z + 5, 24, 2, 7, { hub: 9, bore: 2.6 });
-    else s.gear(x, y, z + 5, 15, 1, 7, { bore: 2.6 });
+    if (final) { s.gear(x, y, z + 5, 24, 2, 7, { hub: 9, bore: 3.25 }); s.ell(x, y, z + 12, 7.5, 'l'); s.ell(x, y, z + 12, 4.1, 'l'); }   // the flush 696
+    else s.gear(x, y, z + 5, 15, 1, 7, { bore: 3.25 });
   }
   function pinion0(s, z) { s.gear(0, 0, z, 15, 1, 7, { bore: 2.7 }); }
-  function nailTip(s, i, from, top) { if (top > from) s.cyl(SH[i][0], SH[i][1], from, 2.44, top - from, { cls: 'm' }); }
-  var NAILTOP = [0, 15.7, 22.7, 28.7];
+
+  /* ---------- mechanical Rev C: 696ZZ on ISO 7379 shoulder bolts (shafts 1-3) ----------
+     From star_tracker_gears.scad wb_* (PRINTING.md "Wheel bearings"). z = plate top.
+     The shoulder's end bottoms on an M5 washer (1.0) on the plate; the head is a fixed
+     top stop. Inner races + spacers stand still; the gear turns on the outer races. */
+  var WB = [null,
+    { gz: 2,   brg: [1],      sp: 0,   sh: 14, top: 14,   stack: [[14, 0.7, 'm', 5]] },                       // 0.7 of 6x10 shims
+    { gz: 8.5, brg: [7.5],    sp: 6.5, sh: 20, top: 20.5, stack: [[20.5, 0.2, 'm', 5]] },
+    { gz: 15,  brg: [15, 22], sp: 14,  sh: 30, top: 27,   stack: [[27, 3.8, 'f', 4.25], [30.8, 0.2, 'm', 5]] } // collar + shim
+  ];
+  function headZ(i) { return 1 + WB[i].sh; }                       // head underside
+  function brg696(s, x, y, z) { s.cyl(x, y, z, 7.5, 5, { cls: 'm', rings: [6.6, 4.1], hole: 3, depth: 5 }); }
+  function m5washer(s, x, y, z) { s.cyl(x, y, z, 5, 1, { cls: 'm', hole: 2.65 }); }
+  // shoulder bolt, shoulder END at z (the head is L above it)
+  function sbolt(s, x, y, z, L, o) {
+    o = o || {};
+    if (!o.noThread) { s.cyl(x, y, z - 9.5, 2.5, 9.5, { cls: 'm' }); s.threads(x, y, z - 9.5, z, 2.5); }
+    if (!o.headOnly) s.cyl(x, y, z, 3, L, { cls: 'm' });
+    s.cyl(x, y, z + L, 5, 4.5, { cls: 'm' });
+    s.socket(x, y, z + L + 4.5, 1.75);
+  }
+  // under the plate: washer + M5 nylock
+  function underNut(s, x, y, dz) {
+    dz = dz || 0;
+    s.nut(x, y, -T - 6 + dz, 8, 5, 2.5);
+    s.cyl(x, y, -T - 1 + dz, 5, 1, { cls: 'm', hole: 2.65 });
+  }
+  // what is visible of one assembled stack, low part (washer, spacer, proud race)
+  function stackLow(s, i) {
+    var x = SH[i][0], y = SH[i][1], w = WB[i];
+    m5washer(s, x, y, 0);
+    if (w.sp) s.cyl(x, y, 1, 5, w.sp, { hole: 3.25 });
+    if (i < 3) s.cyl(x, y, w.brg[0], 7.5, w.gz - w.brg[0], { cls: 'm' });   // the 1 mm the 696 stands proud
+  }
+  // top part: shims / collar, then the head
+  function stackTop(s, i) {
+    var x = SH[i][0], y = SH[i][1];
+    WB[i].stack.forEach(function (p) { s.cyl(x, y, p[0], p[3], p[1], { cls: p[2], hole: 3 }); });
+    sbolt(s, x, y, 1, WB[i].sh, { headOnly: true, noThread: true });
+  }
   // Rev B lower half: spigot tube z -21..-10.8, clamp disc 41 x 6.5 up to the
   // plate underside at -4.3
   var ZT = -T;                        // top of the lower half
@@ -5031,20 +5160,16 @@ p{margin:0}
     motorShaft(s, 0, 9.5);
     if (lvl >= 5) { towerUpper(s, 0, { bearing: lvl < 6 }); }
     if (lvl >= 5) { for (var i = 0; i < 3; i++) { var a = rad(i * 120 + 60); s.cyl(S4[0] + 17.5 * Math.cos(a), S4[1] + 17.5 * Math.sin(a), 4, 2.75, 3, { cls: 'm' }); s.socket(S4[0] + 17.5 * Math.cos(a), S4[1] + 17.5 * Math.sin(a), 7, 1.3); } }
-    // A bare S3 nail stands BEHIND the S2 wheel (S3 is 67.5 mm further from
-    // the viewer), so it has to be painted first or it looks as if it
-    // pierces the wheel. It does not: nail to wheel tip is 4.06 mm.
-    if (lvl < 4) nailTip(s, 3, 0, NAILTOP[3]);
-    if (lvl >= 1) { spacer(s, 1, 0, 2); stageGear(s, 1, 2); }
+    // Rev C: each shaft goes in as a whole stack (washer, bearing gear, shims,
+    // shoulder bolt), so an empty shaft is just its 5.5 hole.
+    if (lvl >= 1) { stackLow(s, 1); stageGear(s, 1, 2); }
     if (lvl >= 2) pinion0(s, 2);
-    nailTip(s, 1, lvl >= 1 ? 14 : 0, NAILTOP[1]);
-    if (lvl >= 3) { spacer(s, 2, 0, 8.5); stageGear(s, 2, 8.5); }
-    nailTip(s, 2, lvl >= 3 ? 20.5 : 0, NAILTOP[2]);
+    if (lvl >= 1) stackTop(s, 1);
+    if (lvl >= 3) { stackLow(s, 2); stageGear(s, 2, 8.5); stackTop(s, 2); }
     if (lvl >= 6) hubLower(s, 0, { shaft: true });
-    if (lvl >= 4) { spacer(s, 3, 0, 15); s.gear(0, 67.5, 15, 120, 1, 5, { hub: 4.75 }); }
+    if (lvl >= 4) { stackLow(s, 3); s.gear(0, 67.5, 15, 120, 1, 5, { hub: 4.75 }); }
     if (lvl >= 7) wheel96(s, 0);
-    if (lvl >= 4) s.gear(0, 67.5, 20, 24, 2, 7, { hub: 9, bore: 2.6 });
-    if (lvl >= 4) nailTip(s, 3, 27, NAILTOP[3]);
+    if (lvl >= 4) { s.gear(0, 67.5, 20, 24, 2, 7, { hub: 9, bore: 3.25 }); s.ell(0, 67.5, 27, 7.5, 'l'); stackTop(s, 3); }
     if (lvl >= 7) hubUpper(s, 0, { heads: true });
     if (lvl >= 8) camera(s, 36.5);
   }
@@ -5064,30 +5189,106 @@ p{margin:0}
     return { w: 440 };
   };
 
-  FIG.nails = function (s) {
-    var L = [20, 27, 33];
-    L.forEach(function (l, i) {
-      var x = -i * 32, y = i * 32;
-      s.nail(x, y, 0, l + 1.3);
-      s.dim([x, y, 1.3], [x, y, l + 1.3], l + ' mm', i === 2 ? -30 : 26);
-      s.label([x, y, 0], 'S' + (i + 1), 0, 22, { dot: false, size: 13, cls: 'cnt', bare: true });
+  // Rev C step 2: the three shoulder bolts, shoulder lengths, and a 696
+  FIG.bolts = function (s) {
+    [14, 20, 30].forEach(function (L, i) {
+      var x = -i * 34, y = i * 34;
+      sbolt(s, x, y, 0, L);
+      s.dim([x - 3, y + 3, 0], [x - 3, y + 3, L], L + ' mm', i === 2 ? -34 : 30);
+      s.label([x, y, -9.5], 'S' + (i + 1), 0, 24, { dot: false, size: 13, cls: 'cnt', bare: true });
     });
-    return { w: 360 };
+    brg696(s, 60, 50, 0);
+    s.label([60, 57.5, 2.5], '696ZZ\n6 x 15 x 5', 64, 4);
+    return { w: 380 };
   };
 
-  // the plate turned TOP-face-down, so the nails go in from what is now the top
-  FIG.nail_press = function (s) {
-    plate(s, { mirror: true });
-    [3, 2, 1].forEach(function (i) {
-      var len = [0, 20, 27, 33][i], x = SH[i][0], y = -SH[i][1], zh = 40 + len;
-      s.guide([x, y, 0], [x, y, zh - len]);
-      s.cyl(x, y, zh - len, 2.44, len - 1.3, { cls: 'm' });
-      s.cyl(x, y, zh - 1.3, 4.45, 1.3, { cls: 'm' });
-      s.arrow([x, y, zh], 'down', 30, 4);
+  // Rev C step 3: a stage gear upside down, the 696 pressed into its 120T face
+  FIG.brg_press = function (s) {
+    s.gear(0, 0, 0, 15, 1, 7, { bore: 3.25 });
+    s.gear(0, 0, 7, 120, 1, 5, { hub: 4.75 });
+    s.hole(0, 0, 12, 7.7, 4);
+    s.guide([0, 0, 12], [0, 0, 34]);
+    brg696(s, 0, 0, 34);
+    s.arrow([0, 0, 40], 'down', 30, 4);
+    s.label([0, 7.5, 36], '696ZZ: 4 mm in,\n1 mm proud', 92, -6);
+    s.label([0, 61, 9], '120T face UP', 70, 30);
+    return { w: 400 };
+  };
+  // the final gear right way up: a second 696 into the 24T's top face
+  FIG.brg_press3 = function (s) {
+    s.gear(0, 0, 0, 120, 1, 5, { hub: 4.75 });
+    s.gear(0, 0, 5, 24, 2, 7, { hub: 9, bore: 3.25 });
+    s.hole(0, 0, 12, 7.7, 5);
+    s.guide([0, 0, 12], [0, 0, 32]);
+    brg696(s, 0, 0, 32);
+    s.arrow([0, 0, 38], 'down', 30, 4);
+    s.label([0, 7.5, 34], 'top 696: flush', 80, -6);
+    s.label([0, 61, 2], 'and one flush in the\n120T underside', 70, 34);
+    return { w: 400 };
+  };
+
+  // one shaft's whole stack, exploded: nut and washer below, washer on the
+  // plate, gear, top stack and bolt above. Painter's order: under the plate first.
+  function explode(s, i, lvlBefore, gearFn, lift) {
+    var x = SH[i][0], y = SH[i][1], w = WB[i], k;
+    underNut(s, x, y, -24);
+    s.guide([x, y, -T - 30], [x, y, -T]);
+    s.arrow([x, y, -T - 40], 'up', 24, 6);
+    machine(s, lvlBefore);
+    m5washer(s, x, y, 0);
+    if (w.sp) s.cyl(x, y, 1 + lift * 0.35, 5, w.sp, { hole: 3.25 });
+    s.guide([x, y, 1], [x, y, w.gz + lift]);
+    gearFn(w.gz + lift);
+    k = w.top + lift + 10;
+    w.stack.forEach(function (p) { s.cyl(x, y, p[0] - w.top + k, p[3], p[1], { cls: p[2], hole: 3 }); });
+    sbolt(s, x, y, 1 + lift * 2.2 + 16, w.sh);
+    s.arrow([x, y, 1 + lift * 2.2 + 16 + w.sh + 8], 'down', 30, 4);
+  }
+
+  FIG.s1 = function (s) {
+    explode(s, 1, 0, function (z) { stageGear(s, 1, z); }, 22);
+    s.callouts([
+      { pt: [67.5, 5, 14 + 32], text: 'shims: 0.3 end play', side: 'R' },
+      { pt: [67.5, 0, -T - 30], text: 'washer + M5 nylock,\nfinger-tight', side: 'R' },
+      { pt: [67.5 + 55, 0, 24], text: 'stage gear,\n696 side DOWN', side: 'L' },
+      { pt: [67.5, -5, 0.5], text: 'M5 washer on the plate', side: 'L' }
+    ]);
+    return { w: 470 };
+  };
+
+  FIG.pinion = function (s) {
+    machine(s, 1);
+    pinion0(s, 30);
+    s.guide([0, 0, 9.5], [0, 0, 30]);
+    s.arrow([0, 0, 44], 'down', 32, 4);
+    s.bubble([0, 0, 4], [-150, -40], 70, function (b) {
+      b.raw('<rect class="f" x="0" y="0" width="70" height="50"/><rect class="f" x="70" y="0" width="50" height="70"/>' +
+        '<path class="dl" d="M-14 50H134"/><path class="ar" d="M92 88l8 -12 8 12z" transform="translate(0,-4)"/>' +
+        '<text class="tx" x="35" y="30" font-size="13" text-anchor="middle">120T</text><text class="tx" x="95" y="40" font-size="13" text-anchor="middle">15T</text>' +
+        '<text class="tx" x="60" y="100" font-size="14" text-anchor="middle">flush</text>', [-14, -6, 134, 104]);
     });
-    s.count([67.5, -67.5, 60], '3x', 50, -30);
-    s.label([30, -10, 0], 'TOP face DOWN', 0.01, 0, { bare: true, size: 13, cls: 'cnt' });
-    return { w: 420 };
+    return { w: 470 };
+  };
+
+  FIG.s2 = function (s) {
+    explode(s, 2, 2, function (z) { stageGear(s, 2, z); }, 22);
+    s.callouts([{ pt: [67.5, 67.5 + 5, 1 + 22 * 0.35 + 3], text: 'printed spacer 6.5', side: 'R' }]);
+    return { w: 470 };
+  };
+
+  FIG.s3 = function (s) {
+    explode(s, 3, 3, function (z) {
+      s.gear(0, 67.5, z, 120, 1, 5, { hub: 4.75 });
+      s.cyl(0, 67.5, z + 5, 4.25, 2, { hole: 3 });              // 2.0 inner-race spacer, between the bearings
+      s.gear(0, 67.5, z + 5, 24, 2, 7, { hub: 9, bore: 3.25 });
+      s.ell(0, 67.5, z + 12, 7.5, 'l');
+    }, 22);
+    s.callouts([
+      { pt: [0, 67.5 + 4.25, 61], text: 'collar 3.8 + 0.2 shim', side: 'R' },
+      { pt: [0, 67.5 + 18, 46], text: '24T coarse up', side: 'R' },
+      { pt: [0, 67.5 + 5, 1 + 22 * 0.35 + 6], text: 'printed spacer 14.0', side: 'R' }
+    ]);
+    return { w: 470 };
   };
 
   FIG.motor_trim = function (s) {
@@ -5110,54 +5311,8 @@ p{margin:0}
     [[15.5, 15.5], [15.5, -15.5], [-15.5, 15.5], [-15.5, -15.5]].forEach(function (p) { s.screw(p[0], p[1], 14, 8, { flat: true }); });
     s.arrow([0, 0, -T - 30], 'up', 38, 6);
     s.count([-15.5, 15.5, 22], '4x', 26, -14);
-    s.label([0, 24.5, -T - 34 - 11], 'connector: away from S4', 60, 30);
+    s.label([-24.5, 0, -T - 34 - 11], 'connector on the -X side,\naway from S1', -70, 30);
     return { w: 440 };
-  };
-
-  FIG.s1 = function (s) {
-    machine(s, 0);
-    spacer(s, 1, 22, 2);
-    s.guide([67.5, 0, NAILTOP[1]], [67.5, 0, 22]);
-    stageGear(s, 1, 44);
-    s.arrow([67.5, 0, 64], 'down', 36, 4);
-    s.label([67.5, 0, 24], 'spacer 2.0', -86, 30);
-    s.label([67.5 + 50, 0, 49], '120T down', -30, 50);
-    return { w: 470 };
-  };
-
-  FIG.pinion = function (s) {
-    machine(s, 1);
-    pinion0(s, 30);
-    s.guide([0, 0, 9.5], [0, 0, 30]);
-    s.arrow([0, 0, 44], 'down', 32, 4);
-    s.bubble([0, 0, 4], [-150, -40], 70, function (b) {
-      b.raw('<rect class="f" x="0" y="0" width="70" height="50"/><rect class="f" x="70" y="0" width="50" height="70"/>' +
-        '<path class="dl" d="M-14 50H134"/><path class="ar" d="M92 88l8 -12 8 12z" transform="translate(0,-4)"/>' +
-        '<text class="tx" x="35" y="30" font-size="13" text-anchor="middle">120T</text><text class="tx" x="95" y="40" font-size="13" text-anchor="middle">15T</text>' +
-        '<text class="tx" x="60" y="100" font-size="14" text-anchor="middle">flush</text>', [-14, -6, 134, 104]);
-    });
-    return { w: 470 };
-  };
-
-  FIG.s2 = function (s) {
-    machine(s, 2);
-    spacer(s, 2, 30, 8.5);
-    s.guide([67.5, 67.5, NAILTOP[2]], [67.5, 67.5, 30]);
-    stageGear(s, 2, 50);
-    s.arrow([67.5, 67.5, 70], 'down', 36, 4);
-    s.label([67.5, 67.5, 34], 'spacer 8.5', 80, 18);
-    return { w: 470 };
-  };
-
-  FIG.s3 = function (s) {
-    machine(s, 3);
-    spacer(s, 3, 36, 15);
-    s.guide([0, 67.5, NAILTOP[3]], [0, 67.5, 36]);
-    stageGear(s, 3, 62, true);
-    s.arrow([0, 67.5, 82], 'down', 36, 4);
-    s.label([0, 67.5, 44], 'spacer 15.0', 84, 10);
-    s.label([0, 67.5 + 18, 72], '24T coarse up', 70, -30);
-    return { w: 470 };
   };
 
   FIG.turn = function (s) {
@@ -5275,19 +5430,21 @@ p{margin:0}
     return { w: 460 };
   };
 
+  // since 2026-11-17: the 23.5 square breakout glues into a 24.0 recess in a
+  // square foot under the bracket; it bears on a 1.7 ledge only (open floor)
   FIG.as5600 = function (s) {
+    var x = S4[0], y = S4[1];
     plate(s, { holes: false, cls: 'f' });
     towerLower(s, 0);
-    bracket(s, -34);
-    s.guide([S4[0], S4[1], -45], [S4[0], S4[1], -21]);
-    s.arrow([S4[0], S4[1], -80], 'up', 30, 4);
-    for (var i = -1; i <= 1; i += 2) {
-      s.guide([S4[0] + i * 8.5, S4[1], -100], [S4[0] + i * 8.5, S4[1], -75.6]);
-      s.screw(S4[0] + i * 8.5, S4[1], -106, 6, { up: true });
-    }
-    s.count([S4[0] + 8.5, S4[1], -112], '2x', 50, 18);
-    s.label([S4[0], S4[1] + 7.5, -75], 'AS5600, chip UP', 80, 6);
-    s.label([S4[0] + 20.5, S4[1], -10.8], 'push up until it stops\non the disc', 90, -8);
+    s.box(x - 13.75, y - 13.75, -41.6 - 34, 27.5, 27.5, 3.2);             // square foot
+    s.cyl(x, y, -40 - 34 + 1.6, 15, 29.2 - 1.6, { hole: 11.15, depth: 8 });
+    s.guide([x, y, -45], [x, y, -21]);
+    s.arrow([x, y, -80], 'up', 30, 4);
+    s.box(x - 11.75, y - 11.75, -112, 23.5, 23.5, 1.6, { cls: 'pcbf' });
+    s.box(x - 2.5, y - 2.5, -110.4, 5, 5, 1.2, { cls: 'kd2' });             // the chip, facing up
+    for (var i = 0; i < 4; i++) { var a = rad(i * 90 + 45); s.guide([x + 16 * Math.cos(a), y + 16 * Math.sin(a), -110.4], [x + 16 * Math.cos(a), y + 16 * Math.sin(a), -75.6]); }
+    s.label([x, y + 11.75, -111], 'AS5600, chip UP:\nglue into the recess', 90, 10);
+    s.label([x + 20.5, y, -10.8], 'push up until it stops\non the disc', 90, -8);
     return { w: 380 };
   };
 
@@ -5310,12 +5467,98 @@ p{margin:0}
   FIG.camera = function (s) {
     towerUpper(s, 0, { noFl: true });
     hubLower(s, 0, { shaft: true }); wheel96(s, 0); hubUpper(s, 0, { heads: true });
-    s.guide([S4[0], S4[1], 36.5], [S4[0], S4[1], 60]);
-    s.screw(S4[0], S4[1], 62, 10, { d: 6.35, hr: 5.5, hh: 1.2 });
-    camera(s, 76);
-    s.arrow([S4[0] - 31, S4[1] - 16.5, 144], 'down', 30, 4);
-    s.label([S4[0], S4[1], 57], '1/4"-20, 10 mm max', 96, 10);
+    s.guide([S4[0], S4[1], 36.5], [S4[0], S4[1], 50]);
+    s.cyl(S4[0], S4[1], 50, 15.9, 8.9, { hole: 3.3 });                       // gopro_base_adapter: 1.25" x 0.35"
+    s.label([S4[0] + 15.9, S4[1], 54], 'gopro_base_adapter', 96, 6);
+    s.guide([S4[0], S4[1], 58.9], [S4[0], S4[1], 70]);
+    s.screw(S4[0], S4[1], 72, 10, { d: 6.35, hr: 5.5, hh: 1.2 });
+    camera(s, 86);
+    s.arrow([S4[0] - 31, S4[1] - 16.5, 154], 'down', 30, 4);
+    s.label([S4[0], S4[1], 66], '1/4"-20, 10 mm max\nbelow the platform top', -110, 10);
     return { w: 400 };
+  };
+
+  /* ---------- bench / tripod stand and the controller box (scad ms_*, pb_*, pl_*) ---------- */
+  var TUBE = 49.2, TUBE_IN = 42.8, TUBE_H = 76.2, BOSS = 18.4;
+  function tube(s, zFoot) {
+    rsqPrism(s, 0, 0, zFoot, TUBE, 3, TUBE_H);
+    s.poly(rsq(TUBE_IN, 0.5).map(function (p) { return [p[0], p[1], zFoot + TUBE_H]; }), 'l');
+  }
+  function upScrews(s, z, drop) {
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) {
+      var x = c[0] * BOSS, y = c[1] * BOSS;
+      s.guide([x, y, z - drop + 12], [x, y, z]);
+      s.screw(x, y, z - drop, 12, { up: true });
+    });
+  }
+
+  // the tube slides up over the motor until its rim meets the plate's underside
+  FIG.stand_tube = function (s) {
+    tube(s, -T - TUBE_H - 34);
+    s.arrow([0, 0, -T - 34 - 4], 'up', 30, 4);
+    motorBody(s, 0);
+    plate(s, { holes: false });
+    s.label([-TUBE / 2, 0, -T - 34 - 16], 'tab notch on the far (-X) side,\nover the motor connector', -90, 40);
+    s.label([TUBE / 2, 0, -T - 34 - 60], '42.8 inside, 76.2 long', 90, 10);
+    return { w: 400 };
+  };
+
+  // the 170 bench base: tube drops into its 10 mm socket, 4 x M3x12 up into the bosses
+  FIG.stand_base = function (s) {
+    s.cyl(0, 0, 0, 85, 5);
+    rsqPrism(s, 0, 0, 0, 56.1, 3.5, 15);
+    s.poly(rsq(49.7, 3.25).map(function (p) { return [p[0], p[1], 15]; }), 'l');
+    s.guide([TUBE / 2 - 3, TUBE / 2 - 3, 15], [TUBE / 2 - 3, TUBE / 2 - 3, 40]);
+    tube(s, 40);
+    s.arrow([0, 0, 40 + TUBE_H + 8], 'down', 30, 4);
+    s.label([0, 85, 2], 'stand_base, 170 across', 60, 20);
+    return { w: 270 };
+  };
+
+  // the tripod base: glue the 1/4"-20 nut into the top pocket first
+  FIG.tripod_base = function (s) {
+    upScrews(s, 0, 26);
+    s.cyl(0, 0, 0, 39.9, 8.06);
+    s.poly(hex2(0, 0, 11.5).map(function (p) { return [p[0], p[1], 8.06]; }), 'l');
+    s.hole(0, 0, 8.06, 3.4, 8.06);
+    s.guide([0, 0, 8.06], [0, 0, 26]);
+    s.nut(0, 0, 26, 11.1, 5.6, 3.3);
+    s.arrow([0, 0, 33], 'down', 22, 4);
+    s.poly(rsq(TUBE, 3).map(function (p) { return [p[0], p[1], 8.07]; }), 'dl');
+    s.label([5.5, 0, 29], '1/4"-20 nut: glue it in', 90, -10);
+    s.label([0, 39.9, 3], 'stand_base_tripod\n79.8 across, 8 thick', 60, 24);
+    s.label([0, 0, -26], 'tripod screw comes up\nthrough the 2.2 floor', -96, 10);
+    s.count([BOSS, BOSS, -30], '4x', 50, 20);
+    return { w: 270 };
+  };
+
+  // the box against the tube's -X face; its ears hug the tube's sides
+  FIG.box_mount = function (s) {
+    var x0 = -TUBE / 2 - 0.25 - 165, zb = -T - 41.2;
+    s.box(-26.6, -27.85, zb + 2, 22, 3, 35.6);                    // far ear
+    s.box(x0, -55, zb, 165, 110, 37.6);
+    s.box(x0, -55, zb + 37.6, 165, 110, 3.6, { cls: 'f' });
+    tube(s, -T - TUBE_H);
+    s.box(-26.6, 24.85, zb + 2, 22, 3, 35.6);                     // near ear
+    plate(s, { holes: false });
+    s.label([-15, 27.85, zb + 20], 'ear: M3x8 into the tube wall\n(drill it 2.5), or glue', 100, 20);
+    s.label([x0 + 80, 55, zb + 40], 'lid top flush with the\nplate underside', 60, 50);
+    return { w: 460 };
+  };
+
+  // the lid: acrylic panel pressed up into the frame on a bead of silicone
+  FIG.box_lid = function (s) {
+    s.box(0, 0, 0, 165, 110, 37.6);
+    s.box(11, 5, 62, 139, 100, 3, { cls: 'f' });
+    s.arrow([80, 55, 70], 'up', 22, 6);
+    s.box(0, 0, 96, 165, 110, 1.6);
+    s.poly([[18.7, 12.7], [142.3, 12.7], [142.3, 97.3], [18.7, 97.3]].map(function (p) { return [p[0], p[1], 97.6]; }), 'l');
+    [[6.5, 6.5], [6.5, 103.5]].forEach(function (p) { s.guide([p[0], p[1], 37.6], [p[0], p[1], 97.6]); s.screw(p[0], p[1], 112, 12); });
+    s.label([150, 105, 63.5], 'clear panel 139 x 100 x 3.0', 70, 10);
+    s.label([150, 110, 97], 'pcb_lid frame', 70, -10);
+    s.label([0, 6.5, 112], '2 x M3x12, far end', -90, -10);
+    s.label([165, 55, 30], 'tube end: 2 x M3x8\nin sideways', 80, 20);
+    return { w: 460 };
   };
 
   /* ---------- hardware for the bags ---------- */
@@ -5334,6 +5577,14 @@ p{margin:0}
   FIG.hw_magnet = function (s) { s.cyl(0, 0, 0, 3, 2.5, { cls: 'm' }); return { w: 60, max: 8 }; };
   FIG.hw_dowel = function (s) { s.cyl(0, 0, 0, 1.45, 7.6, { cls: 'm' }); return { w: 30, max: 6 }; };
   FIG.hw_m5 = function (s) { s.screw(0, 0, 0, 16, { d: 5 }); return { w: 60, max: 4.2 }; };
+  FIG.hw_m3x12 = function (s) { s.screw(0, 0, 0, 12); return { w: 70, max: 7 }; };
+  // Rev C gear shafts
+  FIG.hw_sbolt = function (s) { sbolt(s, 0, 0, 0, 20); return { w: 70, max: 3.6 }; };
+  FIG.hw_696 = function (s) { brg696(s, 0, 0, 0); return { w: 80, max: 5 }; };
+  FIG.hw_m5w = function (s) { m5washer(s, 0, 0, 0); return { w: 70, max: 6 }; };
+  FIG.hw_nylock = function (s) { s.nut(0, 0, 0, 8, 5, 2.5); return { w: 60, max: 6 }; };
+  FIG.hw_shim6 = function (s) { s.cyl(0, 0, 0, 5, 0.3, { cls: 'm', hole: 3 }); s.cyl(-14, 14, 0, 5, 0.3, { cls: 'm', hole: 3 }); return { w: 80, max: 6 }; };
+  FIG.hw_panel = function (s) { s.box(0, 0, 0, 100, 139, 3, { cls: 'f' }); return { w: 150 }; };
 
   /* ---------- printed parts ---------- */
   FIG.pp_pinion = function (s) { s.gear(0, 0, 0, 15, 1, 7, { bore: 2.7 }); return { w: 80, max: 5 }; };
@@ -5365,43 +5616,69 @@ p{margin:0}
     s.label([40, -25, 0], 'bracket', 26, 26, { dot: false });
     return { w: 190, max: 4 };
   };
+  // SPACERS_shafts_1-3_696.stl: shaft-2 spacer, shaft-3 spacer, shaft-3 inner spacer, shaft-3 collar
   FIG.pp_spacers = function (s) {
-    [[2, '2.0'], [8.5, '8.5'], [15, '15.0']].forEach(function (h, i) {
-      s.cyl(-i * 22, i * 22, 0, 5, h[0], { hole: 2.6 });
-      s.label([-i * 22, i * 22 + 5, 0], h[1], 0, 26, { dot: false, bare: true, size: 13 });
+    [[6.5, '6.5', 5], [14, '14.0', 5], [2, '2.0', 4.25], [3.8, '3.8', 4.25]].forEach(function (h, i) {
+      s.cyl(-i * 20, i * 20, 0, h[2], h[0], { hole: 3.25 });
+      s.label([-i * 20, i * 20 + h[2], 0], h[1], 0, 26, { dot: false, bare: true, size: 13 });
     });
-    return { w: 170, max: 4 };
+    return { w: 190, max: 4 };
+  };
+  FIG.pp_stand = function (s) {
+    rsqPrism(s, 0, 0, 0, 49.2, 3, 76.2);
+    s.poly(rsq(42.8, 0.5).map(function (p) { return [p[0], p[1], 76.2]; }), 'l');
+    s.cyl(-110, 110, 0, 39.9, 8.06);
+    s.poly(hex2(-110, 110, 11.5).map(function (p) { return [p[0], p[1], 8.06]; }), 'l');
+    s.label([0, 24.6, 30], 'tube', 40, 10, { dot: false });
+    s.label([-110, 150, 4], 'tripod base\nor the 170 base', 50, 30, { dot: false });
+    return { w: 230, max: 2.4 };
+  };
+  FIG.pp_box = function (s) {
+    s.box(0, 0, 0, 110, 165, 37.6);
+    s.box(-130, 130, 0, 110, 165, 3.6);
+    s.label([55, 165, 20], 'pcb_box', 40, 10, { dot: false });
+    s.label([-75, 295, 2], 'pcb_lid + GPS\ncarriers', 40, 20, { dot: false });
+    return { w: 230, max: 1 };
   };
   FIG.pp_motor = function (s) { motorBody(s, T, { top: true }); s.cyl(0, 0, 2, 2.5, 20, { cls: 'm' }); return { w: 150, max: 3 }; };
 
   /* ---------- Z bands: a side elevation of the whole stack ---------- */
   FIG.zbands = function (s) {
-    var W = 640, H = 330, z0 = 290, k = 7.2, cw = 118;   // px per mm vertically
+    var W = 640, H = 330, z0 = 300, k = 7.2, cw = 118;   // px per mm vertically
     function Y(z) { return z0 - z * k; }
+    function R(x, z, w, h, cls) { return '<rect class="' + cls + '" x="' + x + '" y="' + Y(z + h) + '" width="' + w + '" height="' + (h * k) + '"/>'; }
     var col = function (i) { return 40 + i * cw; };
     var svg = '';
-    for (var z = 0; z <= 34; z += 5) svg += '<path class="grid" d="M30 ' + Y(z) + 'H' + (W - 12) + '"/><text class="tx dim" x="24" y="' + (Y(z) + 4) + '" font-size="11" text-anchor="end">' + z + '</text>';
+    for (var z = 0; z <= 35; z += 5) svg += '<path class="grid" d="M30 ' + Y(z) + 'H' + (W - 12) + '"/><text class="tx dim" x="24" y="' + (Y(z) + 4) + '" font-size="11" text-anchor="end">' + z + '</text>';
     svg += '<rect class="f" x="30" y="' + Y(0) + '" width="' + (W - 42) + '" height="' + (T * k) + '"/>';
     svg += '<text class="tx" x="' + (W - 18) + '" y="' + (Y(0) + 20) + '" font-size="11" text-anchor="end">baseplate 4.3</text>';
     var st = [
-      { i: 0, name: 'S0 motor', sp: 0, w: null, p: [2, 7, '15T'] },
-      { i: 1, name: 'S1', sp: 2, w: [2, 5, '120T'], p: [7, 7, '15T'] },
-      { i: 2, name: 'S2', sp: 8.5, w: [8.5, 5, '120T'], p: [13.5, 7, '15T'] },
-      { i: 3, name: 'S3', sp: 15, w: [15, 5, '120T'], p: [20, 7, '24T m2'] },
-      { i: 4, name: 'S4 output', sp: 0, w: [21.5, 5, '96T m2'], p: null }
+      { i: 0, name: 'S0 motor', w: null, p: [2, 7, '15T'] },
+      { i: 1, name: 'S1', w: [2, 5, '120T'], p: [7, 7, '15T'] },
+      { i: 2, name: 'S2', w: [8.5, 5, '120T'], p: [13.5, 7, '15T'] },
+      { i: 3, name: 'S3', w: [15, 5, '120T'], p: [20, 7, '24T m2'] },
+      { i: 4, name: 'S4 output', w: [21.5, 5, '96T m2'], p: null }
     ];
     st.forEach(function (c) {
-      var x = col(c.i);
-      svg += '<path class="ax" d="M' + (x + 44) + ' ' + Y(-1) + 'V' + Y(35) + '"/>';
-      if (c.sp) svg += '<rect class="sp" x="' + (x + 36) + '" y="' + Y(c.sp) + '" width="16" height="' + (c.sp * k) + '"/>';
-      if (c.w) svg += '<rect class="f" x="' + (x - 10) + '" y="' + Y(c.w[0] + c.w[1]) + '" width="62" height="' + (c.w[1] * k) + '"/><text class="tx" x="' + (x + 21) + '" y="' + (Y(c.w[0] + c.w[1] / 2) + 4) + '" font-size="11" text-anchor="middle">' + c.w[2] + '</text>';
+      var x = col(c.i), ax = x + 44, wb = WB[c.i];
+      svg += '<path class="ax" d="M' + ax + ' ' + Y(-1) + 'V' + Y(36) + '"/>';
+      if (wb) {
+        svg += R(ax - 18, 0, 36, 1, 'm');                                     // M5 washer
+        if (wb.sp) svg += R(ax - 18, 1, 36, wb.sp, 'sp');                     // printed spacer
+      }
+      if (c.w) svg += '<rect class="f" x="' + (x - 10) + '" y="' + Y(c.w[0] + c.w[1]) + '" width="62" height="' + (c.w[1] * k) + '"/><text class="tx" x="' + (x + 12) + '" y="' + (Y(c.w[0] + c.w[1] / 2) + 4) + '" font-size="11" text-anchor="middle">' + c.w[2] + '</text>';
       if (c.p) svg += '<rect class="f" x="' + (x + 52) + '" y="' + Y(c.p[0] + c.p[1]) + '" width="' + (c.p[2].indexOf('24') === 0 ? 52 : 40) + '" height="' + (c.p[1] * k) + '"/><text class="tx" x="' + (x + 52 + (c.p[2].indexOf('24') === 0 ? 26 : 20)) + '" y="' + (Y(c.p[0] + c.p[1] / 2) + 4) + '" font-size="11" text-anchor="middle">' + c.p[2] + '</text>';
-      svg += '<text class="tx cnt" x="' + (x + 44) + '" y="' + (z0 + 38) + '" font-size="13" text-anchor="middle">' + c.name + '</text>';
+      if (wb) {
+        wb.brg.forEach(function (bz) { svg += '<rect class="dl" x="' + (ax - 15) + '" y="' + Y(bz + 5) + '" width="30" height="' + (5 * k) + '" fill="none"/>'; });
+        wb.stack.forEach(function (p) { svg += R(ax - 10, p[0], 20, p[1], p[2]); });
+        svg += R(ax - 20, headZ(c.i), 40, 4.5, 'm');                          // the bolt head
+      }
+      svg += '<text class="tx cnt" x="' + ax + '" y="' + (z0 + 38) + '" font-size="13" text-anchor="middle">' + c.name + '</text>';
     });
-    svg += '<path class="warnln" d="M30 ' + Y(19) + 'H' + (col(2)) + '"/><text class="tx" x="' + (col(0) + 2) + '" y="' + (Y(19) - 5) + '" font-size="11">S0, S1 nail tips stay under 19 mm, the 96T passes over them</text>';
-    return flat(s, W, H + 40, svg);
+    svg += '<path class="warnln" d="M30 ' + Y(21.5) + 'H' + (col(2)) + '"/><text class="tx" x="' + (col(0) + 2) + '" y="' + (Y(21.5) - 5) + '" font-size="11">96T underside 21.5: the S1 head tops out at 19.5</text>';
+    svg += '<text class="tx" x="' + (W - 18) + '" y="' + (Y(35) + 4) + '" font-size="11" text-anchor="end">dashed: 696ZZ inside the gear</text>';
+    return flat(s, W, H + 50, svg);
   };
-
   window.MECH = { plate: plate, machine: machine, hcyl: hcyl, flat: flat };
 })();
 
