@@ -1,7 +1,12 @@
 """
 USB bridge: the tracker's web API on this PC, over the USB serial cable.
 
-    python tools/usb_bridge.py [--port COM10] [--http 8780] [--no-browser]
+    python tools/usb_bridge.py [--port COM10] [--http 8780] [--no-browser] [--tee FILE]
+
+--tee FILE appends everything the board says to FILE, timestamped: the serial
+console lines as they arrive, and the FSM log (/api/log, polled every 15 s,
+marked "fsm"). The file is opened shared, so it can be watched live:
+    Get-Content FILE -Wait -Tail 40
 
 Serves http://localhost:8780/
     /              the phone UI (firmware/web/index.html), live from disk
@@ -53,8 +58,10 @@ def find_port():
 class Board:
     """One serial port, one request at a time; log lines are kept for /bridge/console."""
 
-    def __init__(self, port):
+    def __init__(self, port, tee=None):
         self.port = port
+        self.tee = open(tee, "a", encoding="utf-8", buffering=1) if tee else None
+        self.tee_lock = threading.Lock()
         self.lock = threading.Lock()
         self.replies = queue.Queue()
         self.console = []                 # recent non-reply lines
@@ -117,6 +124,34 @@ class Board:
                 elif text:
                     self.console.append(text)
                     del self.console[:-200]
+                    self.write_tee("ser", text)
+
+    def write_tee(self, tag, text):
+        if self.tee is None:
+            return
+        with self.tee_lock:
+            self.tee.write("%s  %-3s  %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), tag, text))
+
+    def tee_fsm_log(self, every_s=15.0):
+        """Poll the FSM log ring and tee the new lines (the FSM log is not on the serial console)."""
+        since = 0
+        while True:
+            time.sleep(every_s)
+            code, out = self.request("GET", "/api/log?since=%d" % since, "")
+            if code != 200:
+                continue
+            try:
+                d = json.loads(out)
+            except ValueError:
+                continue
+            nxt = d.get("next", since)
+            if nxt < since:               # the board rebooted: its ring starts again
+                since = 0
+                continue
+            for e in d.get("lines", []):
+                t = time.strftime("%H:%M:%S", time.gmtime(e.get("utc", 0)))
+                self.write_tee("fsm", "%sZ %s" % (t, e.get("msg", "")))
+            since = nxt
 
     def file(self, path, timeout=20.0):
         """A LittleFS file from the board (console K command); None if missing."""
@@ -248,11 +283,14 @@ def main():
     ap.add_argument("--port", help="COM port (default: the first CH340)")
     ap.add_argument("--http", type=int, default=8780)
     ap.add_argument("--no-browser", action="store_true")
+    ap.add_argument("--tee", help="append the console and the FSM log to this file")
     a = ap.parse_args()
     port = a.port or find_port()
     if not port:
         sys.exit("no USB serial port found -- is the tracker plugged in?")
-    board = Board(port)
+    board = Board(port, a.tee)
+    if a.tee:
+        threading.Thread(target=board.tee_fsm_log, daemon=True).start()
     srv = Server(("127.0.0.1", a.http), make_handler(board))
     url = "http://localhost:%d/studio.html" % a.http
     print("star tracker USB bridge: %s on %s%s" % (url, port, "" if board.ser else "  (NOT OPEN: %s)" % board.error))

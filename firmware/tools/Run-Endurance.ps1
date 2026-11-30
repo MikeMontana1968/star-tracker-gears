@@ -1,4 +1,4 @@
-# Endurance test through the USB bridge (tools\usb_bridge.py must be running).
+﻿# Endurance test through the USB bridge (tools\usb_bridge.py must be running).
 #   cycle: re-home -> track LUNAR 3 h -> re-home -> track SOLAR 6 h -> repeat
 # "re-home" = restart into CONFIG_AP (the boot re-seeds the step counter from the
 # encoder map; the counter-minus-encoder gap is logged first: the error that night
@@ -7,7 +7,12 @@
 # or the bridge/board unreachable for 10 min. Or create the STOP file to end it
 # after the current step.
 #   .\Run-Endurance.ps1 [-LunarMin 180] [-SolarMin 360] [-Out <dir>]
+# -Plan replaces the lunar/solar cycle with legs of your own, each "rate:minutes",
+# repeated; -MaxHours ends the run cleanly once that much time has passed
+# (checked before each leg). A full-arc soak at the real rate, 3 legs:
+#   .\Run-Endurance.ps1 -Plan sidereal:690 -MaxHours 36
 param([int]$LunarMin = 180, [int]$SolarMin = 360,
+      [string[]]$Plan = @(), [double]$MaxHours = 0,
       [string]$Out = (Join-Path $PSScriptRoot "..\..\docs\calibration\endurance"),
       [string]$Base = "http://127.0.0.1:8780")
 $ErrorActionPreference = "Stop"
@@ -105,17 +110,26 @@ function Invoke-Track([string]$rate, [int]$minutes) {
   if ($lg) { $lg.lines | Where-Object { $_.msg -match "divergence|GUARD|slip|warn" } | Select-Object -Last 5 | ForEach-Object { Write-Log "  fsm: $($_.msg)" } }
 }
 
-Write-Log "endurance start: lunar $LunarMin min, solar $SolarMin min per cycle; csv $csv"
-while ($true) {
+if (-not $Plan -or $Plan.Count -eq 0) { $Plan = @("lunar:$LunarMin", "solar:$SolarMin") }
+$legs = foreach ($p in $Plan) { $r, $m = $p -split ":"; [pscustomobject]@{ Rate = $r; Min = [int]$m } }
+Write-Log ("endurance start: legs {0}{1}; csv $csv" -f ($Plan -join ", "), $(if ($MaxHours -gt 0) { ", for $MaxHours h" } else { "" }))
+function Test-Done {
+  if (Test-Path $stop) { Write-Log "STOP file: ending"; return $true }
+  $h = ((Get-Date) - $script:t0).TotalHours
+  if ($MaxHours -gt 0 -and $h -ge $MaxHours) { Write-Log ("{0:F2} h reached the -MaxHours {1}: ending" -f $h, $MaxHours); return $true }
+  return $false
+}
+$finished = $false
+while (-not $finished) {
   $script:cycle++
-  Invoke-Rehome
-  if (Test-Path $stop) { Write-Log "STOP file: ending"; break }
-  Invoke-Track "lunar" $LunarMin
-  Invoke-Rehome
-  if (Test-Path $stop) { Write-Log "STOP file: ending"; break }
-  Invoke-Track "solar" $SolarMin
+  foreach ($leg in $legs) {
+    Invoke-Rehome
+    if (Test-Done) { $finished = $true; break }
+    Invoke-Track $leg.Rate $leg.Min
+  }
+  if ($finished) { break }
   Write-Log ("cycle {0} done; {1:F2} h so far" -f $script:cycle, ((Get-Date) - $script:t0).TotalHours)
-  if (Test-Path $stop) { Write-Log "STOP file: ending"; break }
+  if (Test-Done) { break }
 }
 Invoke-Rehome
 Write-Log ("ended cleanly after {0:F2} h" -f ((Get-Date) - $script:t0).TotalHours)
