@@ -125,16 +125,16 @@
     var cx = 150, k = 5, Y = function (z) { return 230 - (z - 10) * 5.5; }, X = function (r) { return cx + r * k; };
     var g = '';
     g += '<rect class="f" x="' + X(-22) + '" y="' + Y(21.5) + '" width="' + 44 * k + '" height="' + (Y(15) - Y(21.5)) + '"/>';
-    g += '<rect class="f" x="' + X(11) + '" y="' + Y(26.5) + '" width="' + 16 * k + '" height="' + (Y(21.5) - Y(26.5)) + '"/><rect class="f" x="' + X(-27) + '" y="' + Y(26.5) + '" width="' + 16 * k + '" height="' + (Y(21.5) - Y(26.5)) + '"/>';
+    g += '<rect class="f" x="' + X(11) + '" y="' + Y(29.5) + '" width="' + 16 * k + '" height="' + (Y(21.5) - Y(29.5)) + '"/><rect class="f" x="' + X(-27) + '" y="' + Y(29.5) + '" width="' + 16 * k + '" height="' + (Y(21.5) - Y(29.5)) + '"/>';
     g += '<rect class="f" x="' + X(-11) + '" y="' + Y(26) + '" width="' + 22 * k + '" height="' + (Y(21.5) - Y(26)) + '"/>';
-    g += '<rect class="f" x="' + X(-22) + '" y="' + Y(36.5) + '" width="' + 44 * k + '" height="' + (Y(26.5) - Y(36.5)) + '"/>';
-    g += '<rect class="m" x="' + X(-6.35) + '" y="' + Y(32.1) + '" width="' + 12.7 * k + '" height="' + (Y(26.5) - Y(32.1)) + '"/>';
-    g += '<rect class="f" x="' + X(-3.3) + '" y="' + Y(36.5) + '" width="' + 6.6 * k + '" height="' + (Y(32.4) - Y(36.5)) + '"/>';
+    g += '<rect class="f" x="' + X(-22) + '" y="' + Y(39.5) + '" width="' + 44 * k + '" height="' + (Y(29.5) - Y(39.5)) + '"/>';
+    g += '<rect class="m" x="' + X(-6.35) + '" y="' + Y(35.1) + '" width="' + 12.7 * k + '" height="' + (Y(29.5) - Y(35.1)) + '"/>';
+    g += '<rect class="f" x="' + X(-3.3) + '" y="' + Y(39.5) + '" width="' + 6.6 * k + '" height="' + (Y(35.4) - Y(39.5)) + '"/>';
     g += '<rect class="m" x="' + X(-2.5) + '" y="' + Y(22) + '" width="' + 5 * k + '" height="' + (Y(10) - Y(22)) + '"/>';
-    g += lead(X(6.35), Y(29.5), 262, 60, '1/4"-20 nut, 5.9 deep pocket');
-    g += lead(X(3.3), Y(35), 262, 30, 'camera screw hole');
+    g += lead(X(6.35), Y(32.5), 262, 60, '1/4"-20 nut, 5.9 deep pocket');
+    g += lead(X(3.3), Y(38), 262, 30, 'camera screw hole');
     g += lead(X(-2.5), Y(22), 40, 110, 'shaft top z 22');
-    g += T(X(0), Y(18) + 4, 'lower hub, grub at z 17.5', { size: 11 }) + T(X(19), Y(24) + 4, 'wheel', { size: 10 });
+    g += T(X(0), Y(18) + 4, 'lower hub, grub at z 17.5', { size: 11 }) + T(X(19), Y(25.5) + 4, 'wheel (Rev D: 8)', { size: 10 });
     return flat(s, 300, 230, g);
   };
   FIG.head_clash = function (s) {

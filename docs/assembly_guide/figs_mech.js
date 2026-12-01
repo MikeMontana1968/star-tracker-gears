@@ -157,15 +157,30 @@
     for (var i = 0; i < 6; i++) { var a = rad(i * 60); s.hole(x + 18 * Math.cos(a), y + 18 * Math.sin(a), 21.5 + dz, 1.35, 2); }
     s.cyl(x, y, 21.5 + dz, 11, 4.5, { hole: o.shaft ? null : 2.6 });
   }
-  function wheel96(s, dz) {
-    s.gear(S4[0], S4[1], 21.5 + (dz || 0), 96, 2, 5, { bolts: [6, 18], bore: 11 });
+  // Rev D (2026-11-30): teeth stay 5 mm; the body inside them is 8 mm, so the
+  // face is at 29.5, with the raised 24 h dial in its outer 1" (r 67.1..92)
+  function wheel96(s, dz, o) {
+    o = o || {}; dz = dz || 0;
+    var x = S4[0], y = S4[1], zf = 29.5 + dz;
+    s.gear(x, y, 21.5 + dz, 96, 2, 5, { bolts: [6, 18], bore: 11 });
+    s.cyl(x, y, 26.5 + dz, 92.5, 3, { hole: 11, rings: [67.1] });
+    for (var i = 0; i < 6; i++) { var a = rad(i * 60); s.hole(x + 18 * Math.cos(a), y + 18 * Math.sin(a), zf, 1.6, 2); }
+    if (o.dial !== false) {
+      for (var q = 0; q < 96; q++) {                                  // ticks: hour long, 15 min short
+        var b = rad(q * 3.75 + 90), r1 = q % 4 ? 87 : 79.5, c = q % 4 ? 'lt' : 'l';
+        if (q === 0) continue;
+        s.line([x + r1 * Math.cos(b), y + r1 * Math.sin(b), zf], [x + 92 * Math.cos(b), y + 92 * Math.sin(b), zf], c);
+      }
+      var h = rad(90);                                                 // HOME arrow, pointing at shaft 3 (+Y)
+      s.poly([[x + 92 * Math.cos(h), y + 92 * Math.sin(h), zf], [x - 8, y + 76, zf], [x + 8, y + 76, zf]], 'k');
+    }
   }
   function hubUpper(s, dz, o) {
     o = o || {}; dz = dz || 0;
     var x = S4[0], y = S4[1];
-    var zt = 36.5 + dz;                // Rev B: 10 mm thick
-    s.cyl(x, y, 26.5 + dz, 22, 10);
-    for (var i = 0; i < 6; i++) { var a = rad(i * 60); if (o.heads) { s.cyl(x + 18 * Math.cos(a), y + 18 * Math.sin(a), zt, 2.75, 3, { cls: 'm' }); s.socket(x + 18 * Math.cos(a), y + 18 * Math.sin(a), zt + 3, 1.3); } else s.hole(x + 18 * Math.cos(a), y + 18 * Math.sin(a), zt, 1.7, 3); }
+    var zt = 39.5 + dz;                // Rev B: 10 mm thick; Rev D: on the 29.5 face, heads in 3 mm counterbores
+    s.cyl(x, y, 29.5 + dz, 22, 10);
+    for (var i = 0; i < 6; i++) { var a = rad(i * 60); if (o.heads) { s.hole(x + 18 * Math.cos(a), y + 18 * Math.sin(a), zt, 3.1, 0.4); s.socket(x + 18 * Math.cos(a), y + 18 * Math.sin(a), zt, 1.3); } else s.hole(x + 18 * Math.cos(a), y + 18 * Math.sin(a), zt, 3.1, 3); }
     s.hole(x, y, zt, 3.3, 4);
   }
   function camera(s, z) {
@@ -447,19 +462,42 @@
     return { w: 230 };
   };
 
-  FIG.wheel = function (s) {
-    towerLower(s, 0); plateSlice(s); towerUpper(s, 0, { bearing: true });
+  // Rev D: the dial index. A cap over shaft 3's shoulder-bolt head (head top
+  // 35.5, never turns), arm towards the output axis, blade at r 90 over the ticks
+  function dialPointer(s, dz, at) {
+    dz = dz || 0; at = at || SH[3];
+    var x = at[0], y = at[1];
+    s.cyl(x, y, 31.5 + dz, 7.2, 6);
+    s.prism([[x - 4, y], [x + 4, y], [x + 0.8, y - 29], [x - 0.8, y - 29]], 34 + dz, 3.5);
+    s.box(x - 0.6, y - 30, 32 + dz, 1.2, 4, 5.5);
+  }
+  FIG.pointer = function (s) {
+    var x = SH[3][0], y = SH[3][1];
+    wheel96(s, 0);
+    s.gear(x, y, 20, 24, 2, 7, { hub: 9, bore: 3.25 });
+    s.cyl(x, y, 27, 4.25, 4, { cls: 'f', hole: 3 });
+    s.cyl(x, y, 31, 5, 4.5, { cls: 'm' }); s.socket(x, y, 35.5, 1.75);
+    s.guide([x, y, 36], [x, y, 48]);
+    dialPointer(s, 18);
+    s.arrow([x + 12, y, 60], 'down', 14, 4);
+    s.label([x + 7, y, 52], 'dial_pointer:\npush over the head', 70, -14);
+    s.label([x, y - 30, 50], 'blade over the\nHOME arrow', -96, -10);
+    s.label([S4[0], S4[1] + 84, 29.5], 'HOME', -70, 22, { cls: 'cnt', size: 14 });
+    return { w: 420 };
+  };
+
+  FIG.wheel = function (s) {    towerLower(s, 0); plateSlice(s); towerUpper(s, 0, { bearing: true });
     hubLower(s, 0, { shaft: true });
     wheel96(s, 16);
-    s.guide([S4[0], S4[1], 26], [S4[0], S4[1], 37.5]);
+    s.guide([S4[0], S4[1], 45.5], [S4[0], S4[1], 47]);
     s.nut(S4[0], S4[1], 50, 11.1, 5.6, 3.3);
     s.arrow([S4[0], S4[1], 48], 'up', 22, 4);
     hubUpper(s, 40);
-    for (var i = 0; i < 2; i++) { var a = rad(i * 60); s.guide([S4[0] + 18 * Math.cos(a), S4[1] + 18 * Math.sin(a), 76.5], [S4[0] + 18 * Math.cos(a), S4[1] + 18 * Math.sin(a), 98]); }
+    for (var i = 0; i < 2; i++) { var a = rad(i * 60); s.guide([S4[0] + 18 * Math.cos(a), S4[1] + 18 * Math.sin(a), 79.5], [S4[0] + 18 * Math.cos(a), S4[1] + 18 * Math.sin(a), 98]); }
     for (i = 0; i < 6; i++) { a = rad(i * 60); s.screw(S4[0] + 18 * Math.cos(a), S4[1] + 18 * Math.sin(a), 118, 20); }
     s.count([S4[0] + 18, S4[1], 124], '6x', 70, -12);
     s.label([S4[0] + 5, S4[1] + 5, 53], '1/4"-20 nut', -96, 8);
-    s.label([S4[0] + 70, S4[1] + 20, 42], '96T', 40, 10, { cls: 'cnt', size: 15 });
+    s.label([S4[0] + 70, S4[1] + 20, 45.5], '96T, dial up', 40, 10, { cls: 'cnt', size: 15 });
     return { w: 460 };
   };
 
@@ -500,7 +538,7 @@
   FIG.camera = function (s) {
     towerUpper(s, 0, { noFl: true });
     hubLower(s, 0, { shaft: true }); wheel96(s, 0); hubUpper(s, 0, { heads: true });
-    s.guide([S4[0], S4[1], 36.5], [S4[0], S4[1], 50]);
+    s.guide([S4[0], S4[1], 39.5], [S4[0], S4[1], 50]);
     s.cyl(S4[0], S4[1], 50, 15.9, 8.9, { hole: 3.3 });                       // gopro_base_adapter: 1.25" x 0.35"
     s.label([S4[0] + 15.9, S4[1], 54], 'gopro_base_adapter', 96, 6);
     s.guide([S4[0], S4[1], 58.9], [S4[0], S4[1], 70]);
@@ -623,7 +661,8 @@
   FIG.pp_pinion = function (s) { s.gear(0, 0, 0, 15, 1, 7, { bore: 2.7 }); return { w: 80, max: 5 }; };
   FIG.pp_stage = function (s) { s.gear(0, 0, 0, 120, 1, 5, { hub: 4.75 }); s.gear(0, 0, 5, 15, 1, 7, { bore: 2.6 }); return { w: 190 }; };
   FIG.pp_final = function (s) { s.gear(0, 0, 0, 120, 1, 5, { hub: 4.75 }); s.gear(0, 0, 5, 24, 2, 7, { hub: 9, bore: 2.6 }); return { w: 190 }; };
-  FIG.pp_wheel = function (s) { s.gear(0, 0, 0, 96, 2, 5, { bolts: [6, 18], bore: 11 }); return { w: 250 }; };
+  FIG.pp_wheel = function (s) { S4 = [0, 0]; wheel96(s, -21.5); S4 = SH[4]; return { w: 250 }; };
+  FIG.pp_pointer = function (s) { dialPointer(s, -31.5, [0, 0]); return { w: 90, max: 4 }; };
   FIG.pp_tower = function (s) {
     s.cyl(0, 0, 0, 11, 10.2); s.cyl(0, 0, 10.2, 20.5, 6.5, { hole: 2.9 });
     for (var i = 0; i < 3; i++) { var a = rad(i * 120); s.hole(8 * Math.cos(a), 8 * Math.sin(a), 16.7, 1.6, 3); }
@@ -690,7 +729,7 @@
       { i: 1, name: 'S1', w: [2, 5, '120T'], p: [7, 7, '15T'] },
       { i: 2, name: 'S2', w: [8.5, 5, '120T'], p: [13.5, 7, '15T'] },
       { i: 3, name: 'S3', w: [15, 5, '120T'], p: [20, 7, '24T m2'] },
-      { i: 4, name: 'S4 output', w: [21.5, 5, '96T m2'], p: null }
+      { i: 4, name: 'S4 output', w: [21.5, 5, '96T m2'], p: null, b: [26.5, 3, 'body to 29.5'] }
     ];
     st.forEach(function (c) {
       var x = col(c.i), ax = x + 44, wb = WB[c.i];
@@ -700,6 +739,7 @@
         if (wb.sp) svg += R(ax - 18, 1, 36, wb.sp, 'sp');                     // printed spacer
       }
       if (c.w) svg += '<rect class="f" x="' + (x - 10) + '" y="' + Y(c.w[0] + c.w[1]) + '" width="62" height="' + (c.w[1] * k) + '"/><text class="tx" x="' + (x + 12) + '" y="' + (Y(c.w[0] + c.w[1] / 2) + 4) + '" font-size="11" text-anchor="middle">' + c.w[2] + '</text>';
+      if (c.b) svg += '<rect class="f" x="' + (x - 10) + '" y="' + Y(c.b[0] + c.b[1]) + '" width="62" height="' + (c.b[1] * k) + '"/><text class="tx" x="' + (x + 60) + '" y="' + (Y(c.b[0] + c.b[1] / 2) + 4) + '" font-size="10">' + c.b[2] + '</text>';
       if (c.p) svg += '<rect class="f" x="' + (x + 52) + '" y="' + Y(c.p[0] + c.p[1]) + '" width="' + (c.p[2].indexOf('24') === 0 ? 52 : 40) + '" height="' + (c.p[1] * k) + '"/><text class="tx" x="' + (x + 52 + (c.p[2].indexOf('24') === 0 ? 26 : 20)) + '" y="' + (Y(c.p[0] + c.p[1] / 2) + 4) + '" font-size="11" text-anchor="middle">' + c.p[2] + '</text>';
       if (wb) {
         wb.brg.forEach(function (bz) { svg += '<rect class="dl" x="' + (ax - 15) + '" y="' + Y(bz + 5) + '" width="30" height="' + (5 * k) + '" fill="none"/>'; });

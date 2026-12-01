@@ -1,0 +1,13 @@
+﻿2026-11-29 20:29:32  [0/start]  endurance start: legs sidereal:690, for 34 h; csv C:\Users\mikem\claude\star-tracker-gears\firmware\tools\..\..\docs\calibration\endurance\endurance_2026-11-29_2029.csv
+2026-11-29 20:29:32  [1/rehome]  before re-home: pos 0.0000 enc 0.8333 -> counter minus encoder -0.8333 deg
+2026-11-29 20:29:53  [1/rehome]  re-seeded from the encoder: pos 0.8333 enc 0.8333
+2026-11-29 20:30:19  [1/rehome]  homed: pos -0.0001 enc 0.0000 (enc-err 0.0001) vbat 12.23
+2026-11-29 20:30:20  [1/sidereal]  test track: sidereal for 690 min
+2026-11-29 20:35:21  [1/sidereal]  FATAL: timed out after 5 min: the sidereal night to start
+2026-11-29 20:35:22  [1/sidereal]  final: state CONFIG_AP fault 'none' pos 0.000 enc 0.000 guard '' vbat 12.27
+2026-11-29 20:35:22  [1/sidereal]    fsm: 1796013022 [BOOT] position moved while asleep: saved 0.333, encoder 0.833 deg
+2026-11-29 20:35:22  [1/sidereal]    fsm: 1796013041 [CONFIG_AP] manual move to 0.000 deg
+2026-11-29 20:35:22  [1/sidereal]    fsm: 1796013050 [CONFIG_AP] manual move arrived, -0.000 deg
+2026-11-29 20:35:22  [1/sidereal]    fsm: 1796013068 [CONFIG_AP] night 1796013088..1796054488 from 0.00 deg
+2026-11-29 20:35:22  [1/sidereal]    fsm: 1796013068 [PREFLIGHT] skip night: RTC lost power and GPS is off
+2026-11-29 20:35:22  [1/sidereal]  ran 0.10 h

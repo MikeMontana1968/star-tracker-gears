@@ -67,6 +67,9 @@ $targets = @(
   @{ g='gears'; f='SPACER_KIT_6mm_shoulder.stl';    p='wbkit';      d=@() }
   @{ g='gears'; f='final_wheel_96T_m2_PRINTED.stl'; p='finalwheel';
      d=@("bore=$OutBore", "bc_holes=$OutBolts", "bc_r=$OutBoltR") }
+  # Rev D: fixed index for the wheel's 24 h dial, a cap over shaft 3's
+  # shoulder-bolt head. Exported roof-down, as it prints.
+  @{ g='gears'; f='dial_pointer.stl';               p='dialpointer'; d=@() }
 
   # --- output shaft + AS5600 encoder ------------------------------------
   # The tower is two halves that clamp the baseplate between them -- see

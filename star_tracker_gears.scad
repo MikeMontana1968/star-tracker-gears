@@ -25,7 +25,7 @@
 
 /* [What to render] */
 // train = layout check, plate = ready to slice, test_pair = check the mesh
-part = "test_pair";  // [train, plate, stage, output, pinion, testwheel, testplate, fitgauge, boregauge, spacers, assembly, encoder, tower, hublower, hubupper, magnetcap, as5600bracket, bearinggauge, baseplate, baseplatecut, towerlower, towerupper, towerdowels, towersplit, finalwheel, finalstage, finalpinion, laserwheel, lasercut, dxf, test_pair]
+part = "test_pair";  // [train, plate, stage, output, pinion, testwheel, testplate, fitgauge, boregauge, spacers, assembly, encoder, tower, hublower, hubupper, magnetcap, as5600bracket, bearinggauge, baseplate, baseplatecut, towerlower, towerupper, towerdowels, towersplit, finalwheel, dialpointer, finalstage, finalpinion, laserwheel, lasercut, dxf, test_pair]
 
 /* [Gear cutting] */
 mod_      = 1.0;    // transverse module, mm
@@ -79,6 +79,36 @@ lw_bore  = 20;    // central clearance hole in the laser wheel
 lw_bolts = 6;     // clamp bolts holding it to the printed carrier
 lw_bc_r  = 35;    // clamp bolt circle radius
 lw_bc_d  = 3.2;   // M3 clearance
+
+/* [Final wheel body + 24 h dial (Rev D, 2026-11-30)] */
+// The printed 96T keeps its 5 mm toothed ring (the 7 mm 24T pinion covers it),
+// but the body inside the teeth is thickened UPWARD only -- shaft 1's head is
+// 2 mm under the wheel, so nothing can grow down. 5 -> 8 is ~4x the bending
+// stiffness. The upper hub rides up with the face (os_ztop) and gets a
+// counterbore of the same depth, so the six clamp screws stay M3x20.
+out_t      = 8.0;    // body thickness inside the teeth (teeth stay fw_wheel)
+out_body_r = 92.5;   // raised body radius: 1.0 inside the 93.5 root, 1.5 inside
+                     // the 24T pinion's tips (r 94 from the wheel centre)
+// Solid 1" band at the rim for the dial: the lightening holes stop 2 mm inside it.
+dial_on    = true;
+dial_band  = 25.4;   // band width, inward from out_body_r
+dial_h     = 0.6;    // marks stand this proud of the face (paint the tops)
+dial_home_h = 1.0;   // the HOME arrow stands taller, so it can be found by feel
+dial_tick_w  = 1.2;  // 15-min ticks: 3 lines of a 0.4 nozzle
+dial_tick_l  = 5.0;
+dial_hour_w  = 2.0;  // hour lines
+dial_hour_l  = 12.5;
+dial_num_h   = 11;   // numeral cap height, mm
+dial_font  = "Liberation Sans:style=Bold";
+dial_ccw   = true;   // numerals increase CCW seen from the camera end: the wheel
+                     // turns CW from there, so they come up in order past the pointer
+// Fixed index: a cap pressed over shaft 3's shoulder-bolt head (which never
+// turns), with an arm reaching over the 24T pinion to a blade above the ticks.
+ptr_cap_id = 10.4;   // over the 10.0 ISO 7379 head (+0.4: snug, not a hole rule)
+ptr_wall   = 2.0;
+ptr_roof   = 2.0;
+ptr_reach  = 90;     // blade tip radius from the OUTPUT axis
+ptr_clear  = 1.5;    // blade underside above the tallest mark (HOME arrow)
 
 /* [Backlash test jig] */
 tp_zw       = 30;    // wheel teeth used on the test plate
@@ -281,10 +311,10 @@ function web_r() = max(hub_d/2,
                             ? brg_od/2 + 2.5 : 0,
                        (bc_holes > 0) ? bc_r + bc_d : 0);
 
-module lightening_2d(z, m=mod_) {
+module lightening_2d(z, m=mod_, ro_max=1e9) {
     if (lighten && z >= 60) {
         ri = web_r() + 5;
-        ro = g_rf(z,m) - 7;
+        ro = min(g_rf(z,m) - 7, ro_max);
         rr = (ri+ro)/2;
         dd = (ro-ri)*0.78;
         if (ro > ri + 6)
@@ -293,8 +323,8 @@ module lightening_2d(z, m=mod_) {
     }
 }
 
-module lightening(z, h, m=mod_) {
-    translate([0,0,-1]) linear_extrude(h+2) lightening_2d(z, m);
+module lightening(z, h, m=mod_, ro_max=1e9) {
+    translate([0,0,-1]) linear_extrude(h+2) lightening_2d(z, m, ro_max);
 }
 
 // ---------------------------------------------------------------------
@@ -417,6 +447,83 @@ module stage_gear(zw_=zw, zp_=zp) {
 
 // final output wheel -- the only one whose accuracy really matters
 module output_wheel(z=zf, m=mod_) {
+    // the 96T module-2 final wheel gets the thick body and the dial
+    if (z == zwf && m == mod_f) final_wheel_dial();
+    else output_wheel_plain(z, m);
+}
+
+function dial_r_out() = out_body_r - 0.5;            // marks start 0.5 in from the edge
+function dial_r_in()  = out_body_r - dial_band;      // 67.1
+function dial_dir()   = dial_ccw ? 1 : -1;
+
+// The 24 h sidereal dial, 2D, at the face. 1 h = 15 deg, 15 min = 3.75 deg =
+// one tooth of the 96T. HOME (0 h) is a big outward arrow at +X, on a spoke,
+// with HOME spelled up the spoke; it replaces the "0" numeral.
+module dial_marks_2d() {
+    ro = dial_r_out();
+    for (q = [1:95]) if (q % 4 != 0)                                // 15-min ticks
+        rotate(dial_dir()*q*3.75) translate([ro - dial_tick_l, -dial_tick_w/2])
+            square([dial_tick_l, dial_tick_w]);
+    for (h = [1:23]) rotate(dial_dir()*h*15) {                       // hour lines + numerals
+        translate([ro - dial_hour_l, -dial_hour_w/2]) square([dial_hour_l, dial_hour_w]);
+        // tangential, tops outward, centred in the band inside the hour line
+        translate([(ro - dial_hour_l + dial_r_in())/2, 0]) rotate(-90)
+            text(str(h), size = dial_num_h, font = dial_font, halign = "center", valign = "center");
+    }
+}
+module dial_home_2d() {
+    ro = dial_r_out();
+    polygon([[ro, 0], [ro - 16, 8], [ro - 16, -8]]);                // the arrow, tip on the rim
+    // HOME up the spoke at 0 deg (the lightening holes sit at 30 + 60i), reading outward
+    translate([(web_r() + 5 + dial_r_in() - 3)/2, 0])
+        text("HOME", size = 9, font = dial_font, halign = "center", valign = "center");
+}
+
+module final_wheel_dial() {
+    z = zwf; m = mod_f;
+    difference() {
+        union() {
+            gear3d(z, fw_wheel, 1, m);                               // teeth: 5 mm, unchanged mesh
+            cylinder(r = out_body_r, h = out_t, $fn = 192);          // body: thickened upward
+        }
+        center_mount(out_t, out_mount);
+        bolt_circle(out_t, bc_on != "none");
+        lightening(z, out_t, m, dial_on ? dial_r_in() - 2 : 1e9);
+    }
+    if (dial_on) {
+        translate([0,0,out_t - 0.01]) linear_extrude(dial_h + 0.01) dial_marks_2d();
+        translate([0,0,out_t - 0.01]) linear_extrude(dial_home_h + 0.01) dial_home_2d();
+    }
+}
+
+// Fixed index for the dial, in its own frame: shaft 3's axis at the origin,
+// z = baseplate top (as in the assembly), the arm along -X towards the output axis.
+function ptr_s3_dist() = cdist(zpf, zwf, mod_f);                     // 120
+function ptr_head_top() = wb_head_z(3) + 4.5;                       // 35.5
+function ptr_blade_z() = os_zw() + out_t + dial_home_h + ptr_clear;  // underside of the blade
+module dial_pointer() {
+    od = ptr_cap_id + 2*ptr_wall;
+    top = ptr_head_top() + ptr_roof;
+    L = ptr_s3_dist() - ptr_reach;                                   // 30: S3 axis to blade tip
+    arm_z0 = ptr_blade_z() + 2;                                       // arm underside
+    difference() {
+        union() {
+            translate([0,0, ptr_head_top() - 4.0]) cylinder(d = od, h = 4.0 + ptr_roof, $fn = 64);
+            // arm: from the cap to the blade, tapering
+            hull() {
+                translate([0, -4, arm_z0]) cube([0.1, 8, top - arm_z0]);
+                translate([-L + 1, -0.8, arm_z0]) cube([0.1, 1.6, top - arm_z0]);
+            }
+            // blade: a thin radial fin hanging down to just above the marks
+            translate([-L, -0.6, ptr_blade_z()]) cube([4, 1.2, top - ptr_blade_z()]);
+        }
+        translate([0,0, ptr_head_top() - 4.0 - 1]) cylinder(d = ptr_cap_id, h = 4.0 + 1, $fn = 64);
+        // M3 grub, thread-forming: lock it once it points at HOME
+        translate([0,0, ptr_head_top() - 2]) rotate([0, 90, 0]) cylinder(d = 2.7, h = od, $fn = 24);
+    }
+}
+
+module output_wheel_plain(z=zf, m=mod_) {
     // boss must be wide enough for whatever mount was chosen
     hd = max(hub_d + 6,
              (out_mount == "bearing")  ? brg_od + 6 : 0,
@@ -850,7 +957,7 @@ module bearing_gauge() {
 //  stack and the camera platform.
 // ---------------------------------------------------------------------
 function os_zw()  = sp_clr + 3*sp_step();          // wheel underside, 21.5
-function os_ztop() = os_zw() + fw_wheel;           // wheel top face, 26.5
+function os_ztop() = os_zw() + out_t;              // wheel body top face, 29.5 (Rev D; was 26.5)
 
 // Section cut is applied at the call site rather than through a children()
 // wrapper: children() nested inside union() inside difference() inside if()
@@ -969,6 +1076,9 @@ module output_hub_upper() {
         translate([0,0, os_ztop()-1]) cylinder(d = 13.2, h = 6.9, $fn = 6);  // captive nut, 5.9 deep
         for (i=[0:bc_holes-1]) rotate([0,0, i*360/bc_holes])
             translate([bc_r, 0, os_ztop()-1]) cylinder(d = 3.4, h = os_uhub_h + 2, $fn = 24);
+        // counterbore by the wheel's extra thickness, so the clamp screws stay M3x20
+        if (out_t > fw_wheel) for (i=[0:bc_holes-1]) rotate([0,0, i*360/bc_holes])
+            translate([bc_r, 0, os_ztop() + os_uhub_h - (out_t - fw_wheel)]) cylinder(d = 6.2, h = out_t, $fn = 32);
     }
 }
 
@@ -1597,6 +1707,8 @@ else if (part == "hubwasher")      hub_washer();
 else if (part == "towersplit")     tower_split_view();
 // all-printed module-2 final wheel -- 196 mm OD, fits a 220x220 bed
 else if (part == "finalwheel")     output_wheel(zwf, mod_f);
+// fixed dial index over shaft 3's head -- print it roof-down (flipped)
+else if (part == "dialpointer")    translate([0,0,ptr_head_top() + ptr_roof]) rotate([180,0,0]) dial_pointer();
 else                          test_pair(zp, zw, $t*360);
 
 echo(str("--- printed stages 1-3:  ", zw, "/", zp, " module ", mod_,
@@ -1622,5 +1734,8 @@ if (wb_on) for (i = [1:3])
                       : str("  shims under head ", wb_shim(i), " (play ", wb_play, ")")));
 if (wb_on) echo(str("WB shaft 1 head top ", wb_head_z(1) + 4.5, " vs output wheel underside ",
                     os_zw(), " -> clearance ", os_zw() - wb_head_z(1) - 4.5, " mm"));
+echo(str("FINAL WHEEL Rev D: body ", out_t, " (teeth ", fw_wheel, ")  face z ", os_ztop(), "  dial band r ", dial_r_in(), "..", dial_r_out(),
+         "  holes end r ", dial_r_in() - 2, "  marks top z ", os_ztop() + dial_h, "  HOME top z ", os_ztop() + dial_home_h,
+         "  pointer blade z ", ptr_blade_z(), "  arm z ", ptr_blade_z() + 2, "..", ptr_head_top() + ptr_roof));
 echo(str("spacer OD = ", sp_od, " mm   clearance to neighbouring wheel = ",
          cdist(zp,zw) - g_ra(zw) - sp_od/2, " mm"));

@@ -1,0 +1,183 @@
+2026-11-29 20:29:33  ser  restarting into CONFIG_AP
+2026-11-29 20:29:33  ser  ets Jul 29 2019 12:21:46
+2026-11-29 20:29:33  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-11-29 20:29:33  ser  configsip: 0, SPIWP:0xee
+2026-11-29 20:29:33  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-11-29 20:29:33  ser  mode:DIO, clock div:2
+2026-11-29 20:29:33  ser  load:0x3fff0030,len:1184
+2026-11-29 20:29:33  ser  load:0x40078000,len:13232
+2026-11-29 20:29:33  ser  load:0x40080400,len:3028
+2026-11-29 20:29:33  ser  entry 0x400805e4
+2026-11-29 20:29:34  ser  === star tracker :: night FSM ===
+2026-11-29 20:29:34  ser  schedule: /schedule.json (1 nights listed)
+2026-11-29 20:29:34  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-11-29 20:29:34  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-11-29 20:29:34  ser  1796013022 [BOOT] position moved while asleep: saved 0.333, encoder 0.833 deg
+2026-11-29 20:29:34  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-11-29 20:29:34  ser  state CONFIG_AP  fault none  utc 11-30 04:30Z (RTC LOST POWER)  STAY-AWAKE
+2026-11-29 20:29:34  ser  pos 0.8333 deg  enc 0.8333 (map)  1/8  guard ''  vbat 12.32 V  schedule /schedule.json
+2026-11-29 20:29:39  fsm  04:30:22Z [BOOT] position moved while asleep: saved 0.333, encoder 0.833 deg
+2026-11-29 20:29:53  ser  1796013041 [CONFIG_AP] manual move to 0.000 deg
+2026-11-29 20:29:54  fsm  04:30:41Z [CONFIG_AP] manual move to 0.000 deg
+2026-11-29 20:30:01  ser  1796013050 [CONFIG_AP] manual move arrived, -0.000 deg
+2026-11-29 20:30:09  fsm  04:30:50Z [CONFIG_AP] manual move arrived, -0.000 deg
+2026-11-29 20:30:20  ser  1796013068 [CONFIG_AP] night 1796013088..1796054488 from 0.00 deg
+2026-11-29 20:30:20  ser  1796013068 [PREFLIGHT] skip night: RTC lost power and GPS is off
+2026-11-29 20:30:20  ser  NIGHT REPORT {"day":0,"plan_start":1796013088,"plan_stop":1796054488,"start_deg":0.000,"outcome":"skipped","reason":"RTC lost power and GPS is off","track_start":0,"track_stop":0,"max_div_deg":0.000,"min_battery_v":12.28,"camera":"not_tried","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
+2026-11-29 20:30:25  fsm  04:31:08Z [CONFIG_AP] night 1796013088..1796054488 from 0.00 deg
+2026-11-29 20:30:25  fsm  04:31:08Z [PREFLIGHT] skip night: RTC lost power and GPS is off
+2026-11-29 20:36:06  ser  restarting into CONFIG_AP
+2026-11-29 20:36:06  ser  ets Jul 29 2019 12:21:46
+2026-11-29 20:36:06  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-11-29 20:36:06  ser  configsip: 0, SPIWP:0xee
+2026-11-29 20:36:06  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-11-29 20:36:06  ser  mode:DIO, clock div:2
+2026-11-29 20:36:06  ser  load:0x3fff0030,len:1184
+2026-11-29 20:36:06  ser  load:0x40078000,len:13232
+2026-11-29 20:36:06  ser  load:0x40080400,len:3028
+2026-11-29 20:36:06  ser  entry 0x400805e4
+2026-11-29 20:36:07  ser  === star tracker :: night FSM ===
+2026-11-29 20:36:07  ser  schedule: /schedule.json (1 nights listed)
+2026-11-29 20:36:07  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-11-29 20:36:07  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-11-29 20:36:07  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-11-29 20:36:07  ser  state CONFIG_AP  fault none  utc 11-30 04:36Z  STAY-AWAKE
+2026-11-29 20:36:07  ser  pos 0.0000 deg  enc 0.0833 (map)  1/8  guard ''  vbat 12.27 V  schedule /schedule.json
+2026-11-29 20:36:26  ser  1796013384 [CONFIG_AP] manual move to 0.000 deg
+2026-11-29 20:36:30  fsm  04:36:24Z [CONFIG_AP] manual move to 0.000 deg
+2026-11-29 20:36:31  ser  1796013389 [CONFIG_AP] manual move arrived, 0.000 deg
+2026-11-29 20:36:42  ser  1796013400 [CONFIG_AP] night 1796013420..1796054820 from 0.00 deg
+2026-11-29 20:36:45  fsm  04:36:29Z [CONFIG_AP] manual move arrived, 0.000 deg
+2026-11-29 20:36:45  fsm  04:36:40Z [CONFIG_AP] night 1796013420..1796054820 from 0.00 deg
+2026-11-29 20:37:02  ser  1796013420 [WAIT_START] tracking from 0.000 deg
+2026-11-29 20:37:16  fsm  04:37:00Z [WAIT_START] tracking from 0.000 deg
+2026-11-29 21:12:36  ser  1796015554 [TRACK] divergence 0.50 deg
+2026-11-29 21:12:48  fsm  05:12:34Z [TRACK] divergence 0.50 deg
+2026-11-30 08:07:02  ser  1796054820 [TRACK] stop time reached, 172.975 deg
+2026-11-30 08:07:07  fsm  16:07:00Z [TRACK] stop time reached, 172.975 deg
+2026-11-30 08:20:15  ser  1796055613 [REWIND] parked
+2026-11-30 08:20:15  ser  NIGHT REPORT {"day":0,"plan_start":1796013420,"plan_stop":1796054820,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796013420,"track_stop":1796054820,"max_div_deg":0.903,"min_battery_v":12.13,"camera":"not_tried","gps":"not_tried","rtc_drift_s":0,"warnings":1,"resumes":0,"fallback":0,"test":true}
+2026-11-30 08:20:18  fsm  16:20:13Z [REWIND] parked
+2026-11-30 08:20:36  ser  restarting into CONFIG_AP
+2026-11-30 08:20:36  ser  ets Jul 29 2019 12:21:46
+2026-11-30 08:20:36  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-11-30 08:20:36  ser  configsip: 0, SPIWP:0xee
+2026-11-30 08:20:36  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-11-30 08:20:36  ser  mode:DIO, clock div:2
+2026-11-30 08:20:36  ser  load:0x3fff0030,len:1184
+2026-11-30 08:20:36  ser  load:0x40078000,len:13232
+2026-11-30 08:20:36  ser  load:0x40080400,len:3028
+2026-11-30 08:20:36  ser  entry 0x400805e4
+2026-11-30 08:20:37  ser  === star tracker :: night FSM ===
+2026-11-30 08:20:37  ser  schedule: /schedule.json (1 nights listed)
+2026-11-30 08:20:37  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-11-30 08:20:37  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-11-30 08:20:37  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-11-30 08:20:37  ser  state CONFIG_AP  fault none  utc 11-30 16:20Z  STAY-AWAKE
+2026-11-30 08:20:37  ser  pos 0.0000 deg  enc 0.0000 (map)  1/8  guard ''  vbat 12.24 V  schedule /schedule.json
+2026-11-30 08:20:56  ser  1796055654 [CONFIG_AP] manual move to 0.000 deg
+2026-11-30 08:21:01  ser  1796055659 [CONFIG_AP] manual move arrived, 0.000 deg
+2026-11-30 08:21:04  fsm  16:20:54Z [CONFIG_AP] manual move to 0.000 deg
+2026-11-30 08:21:04  fsm  16:20:59Z [CONFIG_AP] manual move arrived, 0.000 deg
+2026-11-30 08:21:12  ser  1796055670 [CONFIG_AP] night 1796055690..1796097090 from 0.00 deg
+2026-11-30 08:21:19  fsm  16:21:10Z [CONFIG_AP] night 1796055690..1796097090 from 0.00 deg
+2026-11-30 08:21:31  ser  1796055690 [WAIT_START] tracking from 0.000 deg
+2026-11-30 08:21:35  fsm  16:21:30Z [WAIT_START] tracking from 0.000 deg
+2026-11-30 09:25:03  ser  1796059501 [TRACK] divergence 0.51 deg
+2026-11-30 09:25:17  fsm  17:25:01Z [TRACK] divergence 0.51 deg
+2026-11-30 19:51:32  ser  1796097090 [TRACK] stop time reached, 172.974 deg
+2026-11-30 19:51:41  fsm  03:51:30Z [TRACK] stop time reached, 172.974 deg
+2026-11-30 20:04:44  ser  1796097882 [REWIND] parked
+2026-11-30 20:04:44  ser  NIGHT REPORT {"day":0,"plan_start":1796055690,"plan_stop":1796097090,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796055690,"track_stop":1796097090,"max_div_deg":0.839,"min_battery_v":12.15,"camera":"not_tried","gps":"not_tried","rtc_drift_s":0,"warnings":1,"resumes":0,"fallback":0,"test":true}
+2026-11-30 20:04:53  fsm  04:04:42Z [REWIND] parked
+2026-11-30 20:05:10  ser  restarting into CONFIG_AP
+2026-11-30 20:05:10  ser  ets Jul 29 2019 12:21:46
+2026-11-30 20:05:10  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-11-30 20:05:10  ser  configsip: 0, SPIWP:0xee
+2026-11-30 20:05:10  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-11-30 20:05:10  ser  mode:DIO, clock div:2
+2026-11-30 20:05:10  ser  load:0x3fff0030,len:1184
+2026-11-30 20:05:10  ser  load:0x40078000,len:13232
+2026-11-30 20:05:10  ser  load:0x40080400,len:3028
+2026-11-30 20:05:10  ser  entry 0x400805e4
+2026-11-30 20:05:11  ser  === star tracker :: night FSM ===
+2026-11-30 20:05:11  ser  schedule: /schedule.json (1 nights listed)
+2026-11-30 20:05:11  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-11-30 20:05:11  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-11-30 20:05:11  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-11-30 20:05:11  ser  state CONFIG_AP  fault none  utc 12-01 04:05Z  STAY-AWAKE
+2026-11-30 20:05:11  ser  pos 0.0000 deg  enc -0.0833 (map)  1/8  guard ''  vbat 12.26 V  schedule /schedule.json
+2026-11-30 20:05:31  ser  1796097929 [CONFIG_AP] manual move to 0.000 deg
+2026-11-30 20:05:35  ser  1796097934 [CONFIG_AP] manual move arrived, 0.000 deg
+2026-11-30 20:05:39  fsm  04:05:29Z [CONFIG_AP] manual move to 0.000 deg
+2026-11-30 20:05:39  fsm  04:05:34Z [CONFIG_AP] manual move arrived, 0.000 deg
+2026-11-30 21:17:54  ser  camera profile stored: HERO5 Black, ssid 'HERO5 Black'
+2026-11-30 21:32:59  ser  1796103177 [CONFIG_AP] night 1796103357..1796103537 from 0.00 deg
+2026-11-30 21:32:59  ser  radio: STA joining camera 'HERO5 Black'
+2026-11-30 21:33:01  ser  [5270560][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:03  fsm  05:32:57Z [CONFIG_AP] night 1796103357..1796103537 from 0.00 deg
+2026-11-30 21:33:04  ser  [5272993][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:06  ser  [5275426][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:09  ser  [5277859][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:11  ser  [5280292][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:13  ser  [5282725][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:16  ser  [5285157][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:18  ser  [5287590][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:21  ser  [5290023][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:23  ser  [5292457][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:26  ser  [5294890][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:28  ser  [5297322][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:30  ser  [5299755][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:33  ser  [5302190][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:35  ser  [5304623][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:38  ser  [5307055][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:40  ser  [5309488][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:43  ser  [5311921][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:45  ser  [5314353][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-11-30 21:33:47  ser  camera wake: FAILED -- could not join the camera AP 'HERO5 Black'
+2026-11-30 21:33:47  ser  1796103225 [CAM_WAKE] camera: wake failed
+2026-11-30 21:33:47  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-11-30 21:33:48  fsm  05:33:45Z [CAM_WAKE] camera: wake failed
+2026-11-30 21:35:58  ser  1796103357 [WAIT_START] tracking from 0.000 deg
+2026-11-30 21:36:05  fsm  05:35:57Z [WAIT_START] tracking from 0.000 deg
+2026-11-30 21:38:59  ser  1796103537 [TRACK] stop time reached, 0.753 deg
+2026-11-30 21:39:07  ser  1796103545 [REWIND] parked
+2026-11-30 21:39:07  ser  NIGHT REPORT {"day":0,"plan_start":1796103357,"plan_stop":1796103537,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796103357,"track_stop":1796103537,"max_div_deg":0.123,"min_battery_v":12.17,"camera":"fail","gps":"not_tried","rtc_drift_s":0,"warnings":1,"resumes":0,"fallback":0,"test":true}
+2026-11-30 21:39:09  fsm  05:38:57Z [TRACK] stop time reached, 0.753 deg
+2026-11-30 21:39:09  fsm  05:39:05Z [REWIND] parked
+2026-11-30 21:56:07  ser  1796104564 [CONFIG_AP] night 1796104744..1796104924 from 0.00 deg
+2026-11-30 21:56:07  ser  radio: STA joining camera 'HERO5 Black'
+2026-11-30 21:56:09  fsm  05:56:04Z [CONFIG_AP] night 1796104744..1796104924 from 0.00 deg
+2026-11-30 21:56:11  ser  camera wake: ok
+2026-11-30 21:56:16  ser  camera config: ok
+2026-11-30 21:56:16  ser  camera start: ok
+2026-11-30 21:56:16  ser  1796104574 [CAM_START] camera recording
+2026-11-30 21:56:25  fsm  05:56:14Z [CAM_START] camera recording
+2026-11-30 21:59:05  ser  1796104744 [WAIT_START] tracking from -0.000 deg
+2026-11-30 21:59:12  fsm  05:59:04Z [WAIT_START] tracking from -0.000 deg
+2026-11-30 22:02:06  ser  1796104924 [TRACK] stop time reached, 0.756 deg
+2026-11-30 22:02:07  ser  camera stop: ok
+2026-11-30 22:02:07  ser  [7016066][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-11-30 22:02:07  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-11-30 22:02:15  ser  1796104934 [REWIND] parked
+2026-11-30 22:02:15  ser  NIGHT REPORT {"day":0,"plan_start":1796104744,"plan_stop":1796104924,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796104744,"track_stop":1796104924,"max_div_deg":0.119,"min_battery_v":12.22,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
+2026-11-30 22:02:15  fsm  06:02:04Z [TRACK] stop time reached, 0.756 deg
+2026-11-30 22:02:15  fsm  06:02:14Z [REWIND] parked
+2026-11-30 22:02:59  ser  1796104978 [CONFIG_AP] night 1796105158..1796105218 from 0.00 deg
+2026-11-30 22:02:59  ser  radio: STA joining camera 'HERO5 Black'
+2026-11-30 22:03:01  fsm  06:02:58Z [CONFIG_AP] night 1796105158..1796105218 from 0.00 deg
+2026-11-30 22:03:04  ser  camera wake: ok
+2026-11-30 22:03:08  ser  camera config: ok
+2026-11-30 22:03:08  ser  camera start: ok
+2026-11-30 22:03:08  ser  1796104987 [CAM_START] camera recording
+2026-11-30 22:03:16  fsm  06:03:07Z [CAM_START] camera recording
+2026-11-30 22:05:59  ser  1796105158 [WAIT_START] tracking from -0.000 deg
+2026-11-30 22:06:04  fsm  06:05:58Z [WAIT_START] tracking from -0.000 deg
+2026-11-30 22:06:59  ser  1796105218 [TRACK] stop time reached, 0.252 deg
+2026-11-30 22:07:00  ser  camera stop: ok
+2026-11-30 22:07:00  ser  [7309670][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-11-30 22:07:01  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-11-30 22:07:05  fsm  06:06:58Z [TRACK] stop time reached, 0.252 deg
+2026-11-30 22:07:06  ser  1796105225 [REWIND] parked
+2026-11-30 22:07:06  ser  NIGHT REPORT {"day":0,"plan_start":1796105158,"plan_stop":1796105218,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796105158,"track_stop":1796105218,"max_div_deg":0.142,"min_battery_v":12.23,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
+2026-11-30 22:07:20  fsm  06:07:05Z [REWIND] parked

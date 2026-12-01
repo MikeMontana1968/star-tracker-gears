@@ -264,7 +264,7 @@ p{margin:0}
       <div class="part"><figure class="fig" data-fig="hw_m3x8f"></figure><span class="code">ISO 10642 M3×8</span><span class="q">4x</span><span class="d">countersunk, motor</span></div>
       <div class="part"><figure class="fig" data-fig="hw_m3x14"></figure><span class="code">ISO 4762 M3×14</span><span class="q">3x</span><span class="d">tower, into the disc</span></div>
      <div class="part"><figure class="fig" data-fig="hw_m3x20"></figure><span class="code">ISO 4762 M3×20</span><span class="q">6x</span><span class="d">wheel clamp</span></div>
-      <div class="part"><figure class="fig" data-fig="hw_grub"></figure><span class="code">ISO 4029 M3×4</span><span class="q">2x</span><span class="d">pinion, lower hub</span></div>
+      <div class="part"><figure class="fig" data-fig="hw_grub"></figure><span class="code">ISO 4029 M3×4</span><span class="q">3x</span><span class="d">pinion, lower hub, dial pointer</span></div>
       <div class="part"><figure class="fig" data-fig="hw_qnut"></figure><span class="code">1/4"-20 UNC hex</span><span class="q">2x</span><span class="d">7/16" AF: camera, tripod base</span></div>
       <div class="part"><figure class="fig" data-fig="hw_sbolt"></figure><span class="code">ISO 7379 6 mm, M5</span><span class="q">3x</span><span class="d">shoulders 14, 20, 30</span></div>
       <div class="part"><figure class="fig" data-fig="hw_m5w"></figure><span class="code">DIN 125 M5 5.3×10×1</span><span class="q">6x</span><span class="d">one on, one under the plate</span></div>
@@ -299,7 +299,8 @@ p{margin:0}
       <div class="part"><figure class="fig" data-fig="pp_pinion"></figure><span class="code">pinion.stl</span><span class="q">1x</span><span class="d">15T, D-bore variant</span></div>
       <div class="part"><figure class="fig" data-fig="pp_stage"></figure><span class="code">stage.stl</span><span class="q">2x</span><span class="d">120T + 15T, 696 pocket</span></div>
       <div class="part"><figure class="fig" data-fig="pp_final"></figure><span class="code">final_stage_gear.stl</span><span class="q">1x</span><span class="d">120T + 24T m2, two pockets</span></div>
-      <div class="part"><figure class="fig" data-fig="pp_wheel"></figure><span class="code">final_wheel_96T_m2</span><span class="q">1x</span><span class="d">196 mm OD</span></div>
+      <div class="part"><figure class="fig" data-fig="pp_wheel"></figure><span class="code">final_wheel_96T_m2</span><span class="q">1x</span><span class="d">196 mm OD, 8 mm body, 24 h dial (Rev D)</span></div>
+      <div class="part"><figure class="fig" data-fig="pp_pointer"></figure><span class="code">dial_pointer.stl</span><span class="q">1x</span><span class="d">dial index over shaft 3 (Rev D)</span></div>
       <div class="part"><figure class="fig" data-fig="pp_tower"></figure><span class="code">output_tower_*.stl</span><span class="q">1+1</span><span class="d">3 dowels, 11.9 long</span></div>
       <div class="part"><figure class="fig" data-fig="pp_hubs"></figure><span class="code">output_hub_*.stl</span><span class="q">1+1</span><span class="d">lower, upper</span></div>
       <div class="part"><figure class="fig" data-fig="pp_small"></figure><span class="code">cap, washer, bracket</span><span class="q">1+1+1</span><span class="d">+ gopro_base_adapter</span></div>
@@ -338,6 +339,16 @@ p{margin:0}
     <li id="k11"><span class="ki">KI 11</span><p><b>The motor connector moved.</b> The stand tube's tab notch is on its −X face, away from S1, facing the controller box. Fit the motor with its connector that way. <a href="#s5">Step 5</a>, <a href="#st1">the stand</a>.</p></li>
     <li id="k12"><span class="ki">KI 12</span><p><b>The AS5600 board tilted when screwed down.</b> Its chip and parts stand proud of the board, and a solid floor rocked it. <b>Now:</b> the board glues into a 24.0 mm recess and bears on a 1.7 mm ledge only. The two M3×6 screws are gone. <a href="#s18">Step 18</a>.</p></li>
     <li id="k13"><span class="ki">KI 13</span><p><b>Check: the nylocks may not lock.</b> Found drawing this guide. An ISO 7379 6 mm bolt has 9.5 mm of thread. Top washer 1.0 + plate 4.3 + bottom washer 1.0 leaves <b>3.2 mm</b> in a 5 mm nylock, whose nylon ring is at the far end. If the bolt end doesn't reach the ring, leave out the bottom washer (4.2 mm in the nut) or add a drop of medium threadlocker. <a href="#s6">Step 6</a>.</p></li>
+  </ol>
+  <footer><span>ST-2048:1</span><span>6</span></footer>
+</section>
+
+<section class="sheet wide" id="issues-d">
+  <div class="head"><h3>What changed in mechanical Rev D</h3><span class="tag pill">designed 2026-11-30</span></div>
+  <p class="lead-in">The output wheel became a dial. Only three printed parts change: the 96T wheel, the upper hub and a new pointer. The mesh, the shafts and every screw stay the same.</p>
+  <ol class="issues">
+    <li id="k14"><span class="ki">KI 14</span><p><b>The output wheel was a thin 5 mm disc, and nothing showed where the arm was.</b> <b>Rev D:</b> the teeth stay 5 mm, but the body inside them is <b>8 mm</b> (about 4× stiffer). It grows upward only: shaft 1's head is 2 mm under the wheel. Its outer 1" is solid, carrying a raised 24 h dial with hour numerals, 15-minute marks and a HOME arrow. The upper hub now sits on the 29.5 mm face and has 3 mm counterbores, so the clamp screws stay <b>M3×20</b>. <a href="#s17">Step 17</a>.</p></li>
+    <li id="k15"><span class="ki">KI 15</span><p><b>Nothing marked home.</b> <b>Rev D:</b> <span class="hw">dial_pointer.stl</span> caps shaft 3's bolt head, which stands still, and hangs a blade over the dial where the wheel meets the 24T pinion. <a href="#s48">Step 59</a> zeroes the encoder with the HOME arrow under it. <a href="#s17d">The dial sheet</a>.</p></li>
   </ol>
   <footer><span>ST-2048:1</span><span>6</span></footer>
 </section>
@@ -510,7 +521,7 @@ p{margin:0}
   <figure class="fig" data-fig="shaft_nut" data-alt="Section: the 55 mm shaft ends at z 22, below the camera nut"></figure>
   <ul class="do">
     <li>Ground 5 mm stock. This one turns in bearings and carries the magnet.</li>
-    <li><b>55 mm</b>: bottom end in the magnet cap at z −33, top end at z 22, above the hub grub (z 17.5) and below the camera nut (z 26.5). Chamfer both ends lightly.</li>
+    <li><b>55 mm</b>: bottom end in the magnet cap at z −33, top end at z 22, above the hub grub (z 17.5) and below the camera nut (z 29.5 since Rev D). Chamfer both ends lightly.</li>
   </ul>
   <footer><span>ST-2048:1</span><span>20</span></footer>
 </section>
@@ -541,14 +552,28 @@ p{margin:0}
 </section>
 
 <section class="sheet" id="s17">
-  <div class="head"><span class="no-">17</span><h3>Output wheel and camera platform</h3><span class="tag"><a class="ki" href="#k8">KI 8</a></span></div>
-  <figure class="fig" data-fig="wheel" data-alt="96T wheel onto the register, nut into the upper hub, upper hub and six M3x20 screws"></figure>
+  <div class="head"><span class="no-">17</span><h3>Output wheel and camera platform</h3><span class="tag"><a class="ki" href="#k8">KI 8</a> <a class="ki" href="#k14">KI 14</a></span></div>
+  <figure class="fig" data-fig="wheel" data-alt="96T wheel, dial up, onto the register, nut into the upper hub, upper hub and six M3x20 screws"></figure>
   <ul class="do">
-    <li>96T wheel over the 22 mm register. It is located by the register, not by its own bore.</li>
+    <li>Paint the dial first (<a href="#s17d">next sheet</a>): it is easier with the wheel on the bench.</li>
+    <li>96T wheel, <b>dial up</b>, over the 22 mm register. It is located by the register, not by its own bore.</li>
     <li>Full-height ¼"-20 nut into the hex pocket under the upper hub, then the hub on top.</li>
-    <li><span class="hw">6 × M3×20</span> through hub and wheel into the lower hub (thread-forming, 5 mm engagement). Tighten in a star pattern.</li>
-    <li>The wheel face must sit inside the 24T pinion's face: 21.5 to 26.5 mm inside 20 to 27 mm.</li>
+    <li><span class="hw">6 × M3×20</span> into the hub's counterbores, through hub and wheel into the lower hub (thread-forming, 5 mm engagement). Tighten in a star pattern.</li>
+    <li>The wheel's <b>teeth</b> must sit inside the 24T pinion's face: 21.5 to 26.5 mm inside 20 to 27 mm. The 8 mm body rises to 29.5 inside the teeth, clear of the pinion's tips.</li>
   </ul>
+  <footer><span>ST-2048:1</span><span>23</span></footer>
+</section>
+
+<section class="sheet" id="s17d">
+  <div class="head"><h3>Paint the dial, fit the pointer</h3><span class="tag"><a class="ki" href="#k14">KI 14</a> <a class="ki" href="#k15">KI 15</a></span></div>
+  <figure class="fig" data-fig="pointer" data-alt="The dial pointer pushed down over shaft 3's bolt head, its blade over the HOME arrow on the 96T's dial"></figure>
+  <ul class="do">
+    <li><b>The dial reads sidereal hours.</b> The wheel turns once a sidereal day, so 1 h = 15° and each 15-minute mark is 3.75°, exactly one tooth. Numerals run 1 to 23 counter-clockwise from HOME, so they come past the pointer in order as the wheel turns.</li>
+    <li><b>Paint the tops</b> of the raised marks: they stand 0.6 mm proud, the HOME arrow 1.0 mm. A paint pen, or a little paint on a flat sponge drawn across them. Light on dark reads best under a red light.</li>
+    <li><span class="hw">dial_pointer.stl</span>, printed roof-down, pushes over <b>shaft 3's bolt head</b>, which never turns. Point the arm at the output axis so the blade hangs over the dial's ticks, 1.5 mm above the HOME arrow.</li>
+    <li><span class="hw">M3×4 grub</span> into the side of the cap, finger-tight: <a href="#s48">step 59</a> lines it up, then lock it.</li>
+  </ul>
+  <div class="note"><svg class="ico"><use href="#i-info"/></svg><p>The hub's grub sets the wheel's angle on the shaft, so the HOME arrow will not land under the pointer by itself. <a href="#s48">Step 59</a> parks the arm with the arrow under the blade and zeroes the encoder there.</p></div>
   <footer><span>ST-2048:1</span><span>23</span></footer>
 </section>
 
@@ -1208,7 +1233,7 @@ p{margin:0}
   <div class="head"><span class="no-">59</span><h3>Encoder zero</h3><span class="tag pill now">today</span></div>
   <figure class="fig" data-fig="dial" data-alt="Encoder dial: the night's sweep runs from 1024 to about 3080 counts and never crosses the 0/4095 seam"></figure>
   <ul class="do">
-    <li>Same sketch. Park the platform at the start angle. Turn the magnet cap on the shaft until the big number on the OLED reads <b>ZERO OK</b>, which means raw is within ±12 counts (1°) of <b>1024</b>.</li>
+    <li>Same sketch. Park the platform at the start angle: the <b>HOME arrow</b> under the pointer's blade (<a href="#s17d">the dial</a>). Twist the pointer a little to put the blade exactly on the arrow's tip, then lock its grub. Turn the magnet cap on the shaft until the big number on the OLED reads <b>ZERO OK</b>, which means raw is within ±12 counts (1°) of <b>1024</b>.</li>
     <li><b>SEAM!</b> in the corner means the night would cross 4095 → 0. Keep turning toward 1024.</li>
     <li>The 180.5° sweep then ends near 3080 and never crosses the 0 / 4095 seam, so the firmware needs no wrap handling.</li>
   </ul>
