@@ -181,3 +181,1130 @@
 2026-11-30 22:07:06  ser  1796105225 [REWIND] parked
 2026-11-30 22:07:06  ser  NIGHT REPORT {"day":0,"plan_start":1796105158,"plan_stop":1796105218,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796105158,"track_stop":1796105218,"max_div_deg":0.142,"min_battery_v":12.23,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
 2026-11-30 22:07:20  fsm  06:07:05Z [REWIND] parked
+2026-12-01 06:40:03  ser  1796136002 [CONFIG_AP] a scheduled night is due: leaving config
+2026-12-01 06:40:03  ser  radio: off
+2026-12-01 06:40:03  ser  1796136002 [IDLE] night 1796136600..1796176260 from 15.00 deg
+2026-12-01 06:40:17  fsm  14:40:02Z [CONFIG_AP] a scheduled night is due: leaving config
+2026-12-01 06:40:17  fsm  14:40:02Z [IDLE] night 1796136600..1796176260 from 15.00 deg
+2026-12-01 06:41:12  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 06:41:15  ser  [38163656][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:17  ser  [38166089][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:19  ser  [38168521][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:22  ser  [38170953][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:24  ser  [38173385][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:27  ser  [38175817][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:29  ser  [38178249][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:32  ser  [38180681][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:34  ser  [38183113][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:36  ser  [38185546][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:39  ser  [38187978][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:41  ser  [38190410][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:44  ser  [38192843][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:46  ser  [38195275][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:49  ser  [38197707][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:51  ser  [38200140][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:53  ser  [38202572][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:56  ser  [38205005][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:41:58  ser  [38207437][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 06:42:00  ser  camera wake: FAILED -- could not join the camera AP 'HERO5 Black'
+2026-12-01 06:42:00  ser  1796136118 [CAM_WAKE] camera: wake failed
+2026-12-01 06:42:00  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 06:42:04  fsm  14:41:58Z [CAM_WAKE] camera: wake failed
+2026-12-01 06:50:02  ser  1796136600 [WAIT_START] tracking from 15.000 deg
+2026-12-01 06:50:11  fsm  14:50:00Z [WAIT_START] tracking from 15.000 deg
+2026-12-01 10:46:31  ser  1796150790 [TRACK] divergence 0.50 deg
+2026-12-01 10:46:43  fsm  18:46:30Z [TRACK] divergence 0.50 deg
+2026-12-01 12:53:29  ser  GUARD slip: pos 106.114 deg, encoder-minus-counter drifted -2.000 deg this move
+2026-12-01 12:53:30  ser  1796158409 [TRACK] SAFE_STOP: motion stopped (jam/slip guard)
+2026-12-01 12:53:30  ser  radio: off
+2026-12-01 12:53:30  ser  1796158409 [SAFE_STOP] FAULT: motion stopped (jam/slip guard)
+2026-12-01 12:53:30  ser  NIGHT REPORT {"day":20787,"plan_start":1796136600,"plan_stop":1796176260,"start_deg":15.000,"outcome":"faulted","reason":"motion stopped (jam/slip guard)","track_start":1796136600,"track_stop":1796158409,"max_div_deg":1.996,"min_battery_v":12.15,"camera":"fail","gps":"not_tried","rtc_drift_s":0,"warnings":2,"resumes":0,"fallback":0,"test":false}
+2026-12-01 12:53:30  ser  1796158409 [FAULT] sleep, wake on button only 0
+2026-12-01 12:53:30  ser  (stay-awake: holding until 0 or the button, then restarting)
+2026-12-01 12:53:37  fsm  20:53:29Z [TRACK] SAFE_STOP: motion stopped (jam/slip guard)
+2026-12-01 12:53:37  fsm  20:53:29Z [SAFE_STOP] FAULT: motion stopped (jam/slip guard)
+2026-12-01 12:53:37  fsm  20:53:29Z [FAULT] sleep, wake on button only 0
+2026-12-01 16:43:49  ser  [74317692][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:49  ser  [74318194][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:50  ser  [74318696][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:50  ser  [74319197][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:51  ser  [74319699][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:51  ser  [74320200][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:52  ser  [74320702][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:52  ser  [74321203][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:53  ser  [74321705][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:53  ser  [74322206][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:54  ser  [74322707][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:54  ser  [74323209][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:55  ser  [74323712][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:55  ser  [74324212][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:56  ser  [74324714][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:56  ser  [74325215][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:57  ser  [74325717][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:57  ser  [74326218][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:58  ser  [74326720][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:58  ser  [74327221][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:59  ser  [74327722][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:43:59  ser  [74328224][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:00  ser  [74328725][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:00  ser  [74329227][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:01  ser  [74329729][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:01  ser  [74330230][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:02  ser  [74330732][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:02  ser  [74331233][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:03  ser  [74331735][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:03  ser  [74332236][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:04  ser  [74332737][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:04  ser  [74333238][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:05  ser  [74333742][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:05  ser  [74334242][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:06  ser  [74334744][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:06  ser  [74335245][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:07  ser  [74335747][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:07  ser  [74336248][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:08  ser  [74336750][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:08  ser  [74337251][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:09  ser  [74337752][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:09  ser  [74338254][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:10  ser  [74338755][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:10  ser  [74339257][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:11  ser  [74339759][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:11  ser  [74340260][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:12  ser  [74340762][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:12  ser  [74341263][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:13  ser  [74341765][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:13  ser  [74342266][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:14  ser  [74342767][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:14  ser  [74343269][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:15  ser  [74343772][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:15  ser  [74344272][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:16  ser  [74344774][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:16  ser  [74345275][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:17  ser  [74345777][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:17  ser  [74346278][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:18  ser  [74346780][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:18  ser  [74347281][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:19  ser  [74347782][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:19  ser  [74348283][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:20  ser  [74348785][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:20  ser  [74349287][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:21  ser  [74349789][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:21  ser  [74350290][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:22  ser  [74350792][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:22  ser  [74351293][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:23  ser  [74351795][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:23  ser  [74352296][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:24  ser  [74352797][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:24  ser  [74353299][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:25  ser  [74353802][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:25  ser  [74354302][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:26  ser  [74354804][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:26  ser  [74355305][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:27  ser  [74355807][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:27  ser  [74356308][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:28  ser  [74356810][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:28  ser  [74357311][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:29  ser  [74357812][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:29  ser  [74358314][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:30  ser  [74358815][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:30  ser  [74359317][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:31  ser  [74359819][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:31  ser  [74360320][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:32  ser  [74360822][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:32  ser  [74361323][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:33  ser  [74361825][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:33  ser  [74362326][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:34  ser  [74362827][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:34  ser  [74363328][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:35  ser  [74363832][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:35  ser  [74364332][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:36  ser  [74364833][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:36  ser  [74365334][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:37  ser  [74365836][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:37  ser  [74366337][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:38  ser  [74366839][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:38  ser  [74367340][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:39  ser  [74367841][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:39  ser  [74368343][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:40  ser  [74368844][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:40  ser  [74369346][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:41  ser  [74369848][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:41  ser  [74370349][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:42  ser  [74370851][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:42  ser  [74371352][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:43  ser  [74371854][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:43  ser  [74372355][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:44  ser  [74372856][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:44  ser  [74373358][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:45  ser  [74373861][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:45  ser  [74374361][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:46  ser  [74374863][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:46  ser  [74375364][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:47  ser  [74375866][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:47  ser  [74376367][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:48  ser  [74376869][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:48  ser  [74377370][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:49  ser  [74377871][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:49  ser  [74378373][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:50  ser  [74378875][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:50  ser  [74379376][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:51  ser  [74379878][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:51  ser  [74380379][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:52  ser  [74380881][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:52  ser  [74381382][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:53  ser  [74381884][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:53  ser  [74382385][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:54  ser  [74382886][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:54  ser  [74383388][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:55  ser  [74383891][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:55  ser  [74384391][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:56  ser  [74384893][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:56  ser  [74385394][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:57  ser  [74385896][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:57  ser  [74386397][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:58  ser  [74386899][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:58  ser  [74387400][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:59  ser  [74387901][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:44:59  ser  [74388403][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:00  ser  [74388904][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:00  ser  [74389406][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:01  ser  [74389908][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:01  ser  [74390409][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:02  ser  [74390911][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:02  ser  [74391412][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:03  ser  [74391914][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:03  ser  [74392415][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:04  ser  [74392916][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:04  ser  [74393418][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:05  ser  [74393921][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:05  ser  [74394420][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:06  ser  [74394921][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:06  ser  [74395422][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:07  ser  [74395924][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:07  ser  [74396425][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:08  ser  [74396927][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:08  ser  [74397428][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:09  ser  [74397929][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:09  ser  [74398431][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:10  ser  [74398932][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:10  ser  [74399434][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:11  ser  [74399936][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:11  ser  [74400437][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:12  ser  [74400939][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:12  ser  [74401440][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:13  ser  [74401942][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:13  ser  [74402443][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:14  ser  [74402944][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:14  ser  [74403446][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:15  ser  [74403949][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:15  ser  [74404449][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:16  ser  [74404951][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:16  ser  [74405452][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:17  ser  [74405954][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:18  ser  [74406656][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:18  ser  [74406958][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:18  ser  [74406967][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:18  ser  [74406975][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:18  ser  [74407157][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:19  ser  [74407658][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:19  ser  [74408160][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:20  ser  [74408661][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:20  ser  [74409163][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:21  ser  [74409664][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:21  ser  [74410166][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:22  ser  [74410668][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:22  ser  [74411169][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:23  ser  [74411670][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:23  ser  [74412172][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:24  ser  [74412673][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:24  ser  [74413174][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:25  ser  [74413676][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:25  ser  [74414179][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:26  ser  [74414679][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:26  ser  [74415180][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:27  ser  [74415682][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:27  ser  [74416183][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:28  ser  [74416684][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:28  ser  [74417186][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:29  ser  [74417687][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:29  ser  [74418189][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:30  ser  [74418691][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:30  ser  [74419192][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:31  ser  [74419694][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:31  ser  [74420195][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:32  ser  [74420697][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:32  ser  [74421198][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:33  ser  [74421699][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:33  ser  [74422201][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:34  ser  [74422702][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:34  ser  [74423204][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:35  ser  [74423706][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:35  ser  [74424209][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:36  ser  [74424708][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:36  ser  [74425209][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:37  ser  [74425710][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:37  ser  [74426212][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:38  ser  [74426714][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:38  ser  [74427216][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:39  ser  [74427718][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:39  ser  [74428219][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:40  ser  [74428721][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:40  ser  [74429222][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:41  ser  [74429724][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:41  ser  [74430225][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:42  ser  [74430727][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:42  ser  [74431228][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:43  ser  [74431729][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:43  ser  [74432231][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:44  ser  [74432732][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:44  ser  [74433234][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:45  ser  [74433736][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:45  ser  [74434239][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:46  ser  [74434739][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:46  ser  [74435240][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:47  ser  [74435742][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:47  ser  [74436243][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:48  ser  [74436744][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:48  ser  [74437246][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:49  ser  [74437747][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:49  ser  [74438249][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:50  ser  [74438751][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:50  ser  [74439252][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:51  ser  [74439754][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:51  ser  [74440256][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:52  ser  [74440757][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:52  ser  [74441258][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:53  ser  [74441759][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:53  ser  [74442261][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:54  ser  [74442762][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:54  ser  [74443264][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:55  ser  [74443766][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:55  ser  [74444269][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:56  ser  [74444769][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:56  ser  [74445270][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:57  ser  [74445772][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:57  ser  [74446273][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:58  ser  [74446774][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:58  ser  [74447276][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:59  ser  [74447777][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:45:59  ser  [74448279][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:00  ser  [74448781][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:00  ser  [74449282][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:01  ser  [74449784][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:01  ser  [74450285][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:02  ser  [74450787][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:02  ser  [74451288][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:03  ser  [74451789][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:03  ser  [74452291][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:04  ser  [74452792][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:04  ser  [74453294][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:05  ser  [74453796][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:05  ser  [74454299][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:06  ser  [74454799][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:06  ser  [74455301][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:07  ser  [74455802][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:07  ser  [74456303][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:08  ser  [74456804][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:08  ser  [74457306][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:09  ser  [74457807][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:09  ser  [74458309][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:10  ser  [74458811][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:10  ser  [74459312][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:11  ser  [74459814][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:11  ser  [74460315][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:12  ser  [74460817][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:12  ser  [74461318][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:13  ser  [74461819][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:13  ser  [74462321][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:14  ser  [74462822][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:14  ser  [74463324][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:15  ser  [74463826][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:15  ser  [74464329][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:16  ser  [74464829][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:16  ser  [74465330][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:17  ser  [74465832][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:17  ser  [74466333][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:18  ser  [74466834][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:18  ser  [74467336][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:19  ser  [74467837][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:19  ser  [74468339][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:20  ser  [74468841][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:20  ser  [74469342][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:21  ser  [74469844][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:21  ser  [74470345][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:22  ser  [74470846][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:22  ser  [74471347][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:23  ser  [74471849][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:23  ser  [74472351][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:24  ser  [74472853][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:24  ser  [74473354][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:25  ser  [74473856][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:25  ser  [74474359][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:26  ser  [74474859][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:26  ser  [74475360][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:27  ser  [74475862][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:27  ser  [74476363][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:28  ser  [74476864][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:28  ser  [74477366][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:29  ser  [74477867][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:29  ser  [74478369][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:30  ser  [74478871][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:30  ser  [74479372][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:31  ser  [74479874][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:31  ser  [74480375][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:32  ser  [74480877][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:32  ser  [74481378][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:33  ser  [74481879][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:33  ser  [74482381][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:34  ser  [74482882][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:34  ser  [74483384][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:35  ser  [74483886][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:35  ser  [74484389][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:36  ser  [74484889][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:36  ser  [74485390][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:37  ser  [74485891][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:37  ser  [74486392][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:38  ser  [74486894][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:38  ser  [74487396][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:39  ser  [74487898][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:39  ser  [74488399][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:40  ser  [74488901][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:40  ser  [74489402][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:41  ser  [74489904][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:41  ser  [74490405][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:42  ser  [74490907][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:42  ser  [74491408][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:43  ser  [74491909][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:43  ser  [74492411][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:44  ser  [74492912][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:44  ser  [74493414][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:45  ser  [74493916][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:45  ser  [74494419][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:46  ser  [74494919][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:46  ser  [74495420][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:47  ser  [74495922][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:47  ser  [74496423][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:48  ser  [74496924][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:48  ser  [74497426][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:49  ser  [74497927][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:49  ser  [74498429][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:50  ser  [74498931][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:50  ser  [74499432][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:51  ser  [74499934][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:51  ser  [74500435][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:52  ser  [74500937][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:52  ser  [74501439][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:53  ser  [74501940][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:53  ser  [74502441][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:54  ser  [74502943][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:54  ser  [74503444][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:55  ser  [74503946][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:55  ser  [74504449][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:56  ser  [74504949][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:56  ser  [74505450][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:57  ser  [74505952][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:57  ser  [74506453][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:58  ser  [74506954][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:58  ser  [74507456][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:59  ser  [74507957][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:46:59  ser  [74508459][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:00  ser  [74508961][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:00  ser  [74509462][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:01  ser  [74509964][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:01  ser  [74510465][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:02  ser  [74510967][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:02  ser  [74511468][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:03  ser  [74511969][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:03  ser  [74512471][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:04  ser  [74512972][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:04  ser  [74513474][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:05  ser  [74513976][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:05  ser  [74514479][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:06  ser  [74514979][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:06  ser  [74515480][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:07  ser  [74515982][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:07  ser  [74516484][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:08  ser  [74516985][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:08  ser  [74517486][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:09  ser  [74517988][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:09  ser  [74518489][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:10  ser  [74518991][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:10  ser  [74519492][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:11  ser  [74519994][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:11  ser  [74520495][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:12  ser  [74520997][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:12  ser  [74521498][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:13  ser  [74521999][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:13  ser  [74522501][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:14  ser  [74523002][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:14  ser  [74523504][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:15  ser  [74524006][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:15  ser  [74524509][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:16  ser  [74525009][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:16  ser  [74525510][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:17  ser  [74526012][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:17  ser  [74526513][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:18  ser  [74527014][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:18  ser  [74527516][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:19  ser  [74528017][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:19  ser  [74528519][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:20  ser  [74529021][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:20  ser  [74529522][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:21  ser  [74530024][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:21  ser  [74530525][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:22  ser  [74531027][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:23  ser  [74531528][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:23  ser  [74532030][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:23  ser  [74532532][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:24  ser  [74533034][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:25  ser  [74533535][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:25  ser  [74534037][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:26  ser  [74534540][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:26  ser  [74535040][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:27  ser  [74535541][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:27  ser  [74536043][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:28  ser  [74536544][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:28  ser  [74537045][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:29  ser  [74537547][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:29  ser  [74538048][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:30  ser  [74538550][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:30  ser  [74539052][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:31  ser  [74539553][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:31  ser  [74540055][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:32  ser  [74540556][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:32  ser  [74541058][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:33  ser  [74541559][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:33  ser  [74542060][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:34  ser  [74542562][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:34  ser  [74543063][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:35  ser  [74543565][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:35  ser  [74544067][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:36  ser  [74544570][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:36  ser  [74545070][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:37  ser  [74545571][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:37  ser  [74546073][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:38  ser  [74546574][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:38  ser  [74547076][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:39  ser  [74547578][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:39  ser  [74548080][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:40  ser  [74548581][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:40  ser  [74549083][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:41  ser  [74549584][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:41  ser  [74550086][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:42  ser  [74550587][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:42  ser  [74551089][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:43  ser  [74551590][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:43  ser  [74552091][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:44  ser  [74552593][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:44  ser  [74553094][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:45  ser  [74553596][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:45  ser  [74554098][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:46  ser  [74554601][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:46  ser  [74555101][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:47  ser  [74555602][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:47  ser  [74556104][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:48  ser  [74556605][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:48  ser  [74557106][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:49  ser  [74557608][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:49  ser  [74558109][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:50  ser  [74558611][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:50  ser  [74559113][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:51  ser  [74559614][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:51  ser  [74560116][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:52  ser  [74560617][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:52  ser  [74561119][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:53  ser  [74561620][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:53  ser  [74562121][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:54  ser  [74562622][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:54  ser  [74563124][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:55  ser  [74563626][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:55  ser  [74564128][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:56  ser  [74564631][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:56  ser  [74565131][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:57  ser  [74565632][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:57  ser  [74566134][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:58  ser  [74566635][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:58  ser  [74567136][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:59  ser  [74567638][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:47:59  ser  [74568139][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:00  ser  [74568641][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:00  ser  [74569143][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:01  ser  [74569644][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:01  ser  [74570146][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:02  ser  [74570647][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:02  ser  [74571149][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:03  ser  [74571650][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:03  ser  [74572151][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:04  ser  [74572653][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:04  ser  [74573154][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:05  ser  [74573656][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:05  ser  [74574158][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:06  ser  [74574661][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:06  ser  [74575161][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:07  ser  [74575662][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:07  ser  [74576164][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:08  ser  [74576665][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:08  ser  [74577166][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:09  ser  [74577667][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:09  ser  [74578169][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:10  ser  [74578671][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:10  ser  [74579173][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:11  ser  [74579674][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:11  ser  [74580176][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:12  ser  [74580677][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:12  ser  [74581179][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:13  ser  [74581680][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:13  ser  [74582181][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:14  ser  [74582683][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:14  ser  [74583184][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:15  ser  [74583686][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:15  ser  [74584188][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:16  ser  [74584691][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:16  ser  [74585191][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:17  ser  [74585692][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:17  ser  [74586194][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:18  ser  [74586695][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:18  ser  [74587196][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:19  ser  [74587698][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:19  ser  [74588199][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:20  ser  [74588701][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:20  ser  [74589203][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:21  ser  [74589704][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:21  ser  [74590206][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:22  ser  [74590707][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:22  ser  [74591209][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:23  ser  [74591710][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:23  ser  [74592211][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:24  ser  [74592713][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:24  ser  [74593215][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:25  ser  [74593716][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:25  ser  [74594218][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:26  ser  [74594721][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:26  ser  [74595221][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:27  ser  [74595722][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:27  ser  [74596224][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:28  ser  [74596725][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:28  ser  [74597226][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:29  ser  [74597728][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:29  ser  [74598229][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:30  ser  [74598731][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:30  ser  [74599233][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:31  ser  [74599734][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:31  ser  [74600236][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:32  ser  [74600737][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:32  ser  [74601239][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:33  ser  [74601740][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:33  ser  [74602241][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:34  ser  [74602743][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:34  ser  [74603244][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:35  ser  [74603746][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:35  ser  [74604248][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:36  ser  [74604751][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:36  ser  [74605251][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:37  ser  [74605752][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:37  ser  [74606254][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:38  ser  [74606755][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:38  ser  [74607256][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:39  ser  [74607758][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:39  ser  [74608260][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:40  ser  [74608761][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:40  ser  [74609263][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:41  ser  [74609764][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:41  ser  [74610266][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:42  ser  [74610767][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:42  ser  [74611269][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:43  ser  [74611770][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:43  ser  [74612271][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:44  ser  [74612773][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:44  ser  [74613274][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:45  ser  [74613776][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:45  ser  [74614278][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:46  ser  [74614781][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:46  ser  [74615281][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:47  ser  [74615782][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:47  ser  [74616284][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:48  ser  [74616785][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:51  ser  === star tracker :: night FSM ===
+2026-12-01 16:48:51  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 16:48:51  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 16:48:51  ser  wake: power-on/reset   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 16:48:51  ser  [   438][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:51  ser  1796172529 [BOOT] FAULT: encoder not answering at boot
+2026-12-01 16:48:51  ser  state FAULT  fault encoder at boot  utc 12-02 00:48Z  STAY-AWAKE
+2026-12-01 16:48:51  ser  [   541][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:51  ser  pos 0.0000 deg  enc --- nan (map)  1/8  guard ''  vbat 4.29 V  schedule /schedule.json
+2026-12-01 16:48:51  ser  1796172529 [FAULT] sleep, wake on button only 0
+2026-12-01 16:48:51  ser  (stay-awake: holding until 0 or the button, then restarting)
+2026-12-01 16:48:51  ser  [   572][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:51  ser  [  1073][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:52  ser  [  1575][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:52  ser  [  2076][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:53  ser  [  2578][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:53  ser  [  3080][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:54  ser  [  3581][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:54  ser  [  4083][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:55  ser  [  4584][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:55  ser  [  5086][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:56  ser  [  5588][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:56  ser  [  6089][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:57  ser  [  6591][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:57  ser  [  7093][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:58  ser  [  7594][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:58  ser  [  8096][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:59  ser  [  8598][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:48:59  ser  [  9099][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:00  ser  [  9600][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:00  ser  [ 10102][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:01  ser  [ 10605][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:01  ser  [ 11105][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:02  ser  [ 11607][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:02  ser  [ 12108][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:03  ser  [ 12610][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:03  ser  [ 13112][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:04  ser  [ 13613][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:04  ser  [ 14115][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:05  ser  [ 14617][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:05  ser  [ 15119][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:06  ser  [ 15620][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:06  ser  [ 16122][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:07  ser  [ 16624][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:07  ser  [ 17125][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:08  ser  [ 17627][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:08  ser  [ 18129][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:09  ser  [ 18630][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:09  ser  [ 19132][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:10  ser  [ 19634][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:10  fsm  00:48:49Z [BOOT] FAULT: encoder not answering at boot
+2026-12-01 16:49:10  fsm  00:48:49Z [FAULT] sleep, wake on button only 0
+2026-12-01 16:49:10  ser  [ 20135][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:11  ser  [ 20638][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:11  ser  [ 21015][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:11  ser  [ 21023][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:11  ser  [ 21031][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:11  ser  [ 21190][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:12  ser  [ 21691][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:12  ser  [ 22192][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:13  ser  [ 22694][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:13  ser  [ 23196][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:14  ser  [ 23698][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:14  ser  [ 24199][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:15  ser  [ 24701][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:15  ser  [ 25203][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:16  ser  [ 25704][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:16  ser  [ 26206][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:17  ser  [ 26708][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:17  ser  [ 27209][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:18  ser  [ 27711][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:18  ser  [ 28212][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:19  ser  [ 28714][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:19  ser  [ 29216][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:20  ser  [ 29717][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:20  ser  [ 30219][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:21  ser  [ 30722][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:21  ser  [ 31222][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:22  ser  [ 31724][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:22  ser  [ 32226][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:23  ser  [ 32727][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:23  ser  [ 33228][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:24  ser  [ 33730][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:24  ser  [ 34231][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:25  ser  [ 34733][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:25  ser  [ 35234][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:26  ser  [ 35735][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:26  ser  [ 36237][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:27  ser  [ 36739][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:27  ser  [ 37240][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:28  ser  [ 37742][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:28  ser  [ 38244][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:29  ser  [ 38746][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:29  ser  [ 39247][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:30  ser  [ 39749][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:30  ser  [ 40251][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:31  ser  [ 40754][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:31  ser  [ 41254][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:32  ser  [ 41756][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:32  ser  [ 42257][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:33  ser  [ 42759][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:33  ser  [ 43260][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:34  ser  [ 43762][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:34  ser  [ 44264][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:35  ser  [ 44765][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:35  ser  [ 45267][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:36  ser  [ 45769][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:36  ser  [ 46270][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:37  ser  [ 46772][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:37  ser  [ 47274][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:38  ser  [ 47775][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:38  ser  [ 48276][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:39  ser  [ 48778][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:39  ser  [ 49279][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:40  ser  [ 49781][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:40  ser  [ 50282][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:41  ser  [ 50785][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:41  ser  [ 51285][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:42  ser  [ 51787][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:42  ser  [ 52288][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:43  ser  [ 52790][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:43  ser  [ 53291][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:44  ser  [ 53793][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:44  ser  [ 54295][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:45  ser  [ 54796][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:45  ser  [ 55298][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:46  ser  [ 55800][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:46  ser  [ 56301][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:47  ser  [ 56803][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:47  ser  [ 57305][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:48  ser  [ 57806][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:48  ser  [ 58307][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:49  ser  [ 58809][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:49  ser  [ 59310][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:50  ser  [ 59812][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:50  ser  [ 60314][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:51  ser  [ 60817][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:51  ser  [ 61317][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:52  ser  [ 61819][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:52  ser  [ 62320][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:53  ser  [ 62822][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:53  ser  [ 63324][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:54  ser  [ 63826][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:54  ser  [ 64327][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:55  ser  [ 64829][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:56  ser  [ 65331][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:56  ser  [ 65833][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:56  ser  [ 66334][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:57  ser  [ 66836][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:57  ser  [ 67337][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:58  ser  [ 67839][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:58  ser  [ 68340][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:59  ser  [ 68842][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:49:59  ser  [ 69344][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:00  ser  [ 69845][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:00  ser  [ 70347][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:01  ser  [ 70850][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:01  ser  [ 71350][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:02  ser  [ 71852][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:02  ser  [ 72354][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:03  ser  [ 72855][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:03  ser  [ 73356][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:04  ser  [ 73858][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:04  ser  [ 74359][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:05  ser  [ 74861][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:05  ser  [ 75363][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:06  ser  [ 75864][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:06  ser  [ 76366][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:07  ser  [ 76868][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:07  ser  [ 77369][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:08  ser  [ 77871][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:09  ser  [ 78372][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:09  ser  [ 78874][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:09  ser  [ 79376][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:10  ser  [ 79877][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:11  ser  [ 80379][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:11  ser  [ 80882][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:11  ser  [ 81381][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:12  ser  [ 81883][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:13  ser  [ 82385][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:13  ser  [ 82886][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:14  ser  [ 83387][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:15  ser  [ 84748][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error 263
+2026-12-01 16:50:17  ser  [ 86995][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:18  ser  [ 87496][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:18  ser  [ 87998][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:19  ser  [ 88500][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:19  ser  [ 89001][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:20  ser  [ 89503][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:20  ser  [ 90005][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:21  ser  [ 90506][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:21  ser  [ 91010][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:22  ser  [ 91509][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:22  ser  [ 92010][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:23  ser  [ 92512][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:23  ser  [ 93013][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:24  ser  [ 93515][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:24  ser  [ 94017][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:25  ser  [ 94518][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:25  ser  [ 95020][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:26  ser  [ 95522][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:26  ser  [ 96023][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:27  ser  [ 96524][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:27  ser  [ 97025][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:28  ser  [ 97526][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:28  ser  [ 98028][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:29  ser  [ 98530][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:29  ser  [ 99031][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:30  ser  [ 99533][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:30  ser  [100035][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:31  ser  [100536][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:31  ser  [101040][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:32  ser  [101539][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:32  ser  [102040][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:33  ser  [102542][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:33  ser  [103043][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:34  ser  [103545][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:34  ser  [104047][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:35  ser  [104548][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:35  ser  [105050][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:36  ser  [105552][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:36  ser  [106053][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:37  ser  [106555][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:37  ser  [107057][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:38  ser  [107559][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:38  ser  [108060][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:39  ser  [108562][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:39  ser  [109064][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:40  ser  [109565][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:40  ser  [110067][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:41  ser  [110569][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:41  ser  [111072][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:42  ser  [111571][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:42  ser  [112072][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:43  ser  [112573][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:50:43  ser  [113075][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+2026-12-01 16:51:05  ser  === star tracker :: night FSM ===
+2026-12-01 16:51:05  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 16:51:05  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 16:51:05  ser  wake: power-on/reset   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 16:51:05  ser  1796172664 [BOOT] FAULT: fault persists across boot
+2026-12-01 16:51:05  ser  state FAULT  fault encoder at boot  utc 12-02 00:51Z  STAY-AWAKE
+2026-12-01 16:51:05  ser  pos 105.0003 deg  enc 105.0003 (map)  1/8  guard ''  vbat 12.28 V  schedule /schedule.json
+2026-12-01 16:51:05  ser  1796172664 [FAULT] sleep, wake on button only 0
+2026-12-01 16:51:05  ser  (stay-awake: holding until 0 or the button, then restarting)
+2026-12-01 16:51:36  ser  restarting into CONFIG_AP
+2026-12-01 16:51:36  ser  ets Jul 29 2019 12:21:46
+2026-12-01 16:51:36  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-01 16:51:36  ser  configsip: 0, SPIWP:0xee
+2026-12-01 16:51:36  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-01 16:51:36  ser  mode:DIO, clock div:2
+2026-12-01 16:51:36  ser  load:0x3fff0030,len:1184
+2026-12-01 16:51:36  ser  load:0x40078000,len:13232
+2026-12-01 16:51:36  ser  load:0x40080400,len:3028
+2026-12-01 16:51:36  ser  entry 0x400805e4
+2026-12-01 16:51:37  ser  === star tracker :: night FSM ===
+2026-12-01 16:51:37  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 16:51:37  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 16:51:37  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 16:51:37  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 16:51:37  ser  state CONFIG_AP  fault encoder at boot  utc 12-02 00:51Z  STAY-AWAKE
+2026-12-01 16:51:37  ser  pos 105.0003 deg  enc 105.0003 (map)  1/8  guard ''  vbat 12.27 V  schedule /schedule.json
+2026-12-01 16:51:42  ser  1796172700 [CONFIG_AP] fault cleared from the web UI
+2026-12-01 16:51:48  ser  1796172707 [CONFIG_AP] manual move to 0.000 deg
+2026-12-01 16:51:58  fsm  00:51:40Z [CONFIG_AP] fault cleared from the web UI
+2026-12-01 16:51:58  fsm  00:51:47Z [CONFIG_AP] manual move to 0.000 deg
+2026-12-01 16:59:51  ser  1796173189 [CONFIG_AP] manual move arrived, -0.000 deg
+2026-12-01 17:00:05  fsm  00:59:49Z [CONFIG_AP] manual move arrived, -0.000 deg
+2026-12-01 17:02:33  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 17:02:33  ser  1796173351 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 17:02:38  fsm  01:02:31Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 17:02:39  ser  camera discover: ok
+2026-12-01 17:02:39  ser  [662552][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-01 17:02:40  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 17:02:40  ser  1796173357 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 17:02:53  fsm  01:02:37Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:15:41  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 18:15:41  ser  1796177740 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:15:43  fsm  02:15:40Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:15:47  ser  camera discover: ok
+2026-12-01 18:15:47  ser  [5050752][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-01 18:15:48  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 18:15:48  ser  1796177746 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:15:58  fsm  02:15:46Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:16:12  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 18:16:12  ser  1796177770 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:16:14  fsm  02:16:10Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:16:18  ser  camera discover: ok
+2026-12-01 18:16:18  ser  [5081149][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-01 18:16:18  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 18:16:18  ser  1796177776 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:16:29  fsm  02:16:16Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:16:32  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 18:16:32  ser  1796177791 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:16:39  ser  camera discover: ok
+2026-12-01 18:16:39  ser  [5101913][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-01 18:16:39  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 18:16:39  ser  1796177797 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:16:44  fsm  02:16:31Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:16:44  fsm  02:16:37Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:22:33  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 18:22:33  ser  1796178151 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:22:34  fsm  02:22:31Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:22:39  ser  camera discover: ok
+2026-12-01 18:22:39  ser  [5462368][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-01 18:22:39  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 18:22:39  ser  1796178157 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:22:50  fsm  02:22:37Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:22:53  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 18:22:53  ser  1796178171 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:22:59  ser  camera discover: ok
+2026-12-01 18:22:59  ser  [5482004][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-01 18:22:59  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 18:22:59  ser  1796178177 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:23:05  fsm  02:22:51Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:23:05  fsm  02:22:57Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:31:42  ser  === star tracker :: night FSM ===
+2026-12-01 18:31:42  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 18:31:42  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 18:31:42  ser  wake: power-on/reset   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 18:31:42  ser  1796178700 [BOOT] position moved while asleep: saved 105.000, encoder 0.083 deg
+2026-12-01 18:31:42  ser  state HOME  fault none  utc 12-02 02:31Z  STAY-AWAKE
+2026-12-01 18:31:42  ser  pos 0.0833 deg  enc 0.0833 (map)  1/8  guard ''  vbat 12.34 V  schedule /schedule.json
+2026-12-01 18:31:56  fsm  02:31:40Z [BOOT] position moved while asleep: saved 105.000, encoder 0.083 deg
+2026-12-01 18:36:05  ser  === star tracker :: night FSM ===
+2026-12-01 18:36:05  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 18:36:05  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 18:36:05  ser  wake: power-on/reset   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 18:36:05  ser  state HOME  fault none  utc 12-02 02:36Z  STAY-AWAKE
+2026-12-01 18:36:05  ser  pos 0.0833 deg  enc 0.0833 (map)  1/8  guard ''  vbat 12.29 V  schedule /schedule.json
+2026-12-01 18:41:57  ser  === star tracker :: night FSM ===
+2026-12-01 18:41:57  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 18:41:57  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 18:41:57  ser  wake: power-on/reset   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 18:41:57  ser  state HOME  fault none  utc 12-02 02:41Z  STAY-AWAKE
+2026-12-01 18:41:57  ser  pos 0.0833 deg  enc 0.0833 (map)  1/8  guard ''  vbat 12.27 V  schedule /schedule.json
+2026-12-01 18:44:55  ser  1796179498 [LOCATE] located: 32.9303, -117.1348 after 177 s, RTC was -5 s off
+2026-12-01 18:44:55  ser  1796179498 [IDLE] nothing scheduled
+2026-12-01 18:44:55  ser  1796179498 [IDLE] sleep, wake at 1796201098
+2026-12-01 18:44:55  ser  (stay-awake: holding until 1796201098 or the button, then restarting)
+2026-12-01 18:45:00  fsm  02:44:58Z [LOCATE] located: 32.9303, -117.1348 after 177 s, RTC was -5 s off
+2026-12-01 18:45:00  fsm  02:44:58Z [IDLE] nothing scheduled
+2026-12-01 18:45:00  fsm  02:44:58Z [IDLE] sleep, wake at 1796201098
+2026-12-01 18:46:38  ser  restarting into CONFIG_AP
+2026-12-01 18:46:38  ser  ets Jul 29 2019 12:21:46
+2026-12-01 18:46:38  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-01 18:46:38  ser  configsip: 0, SPIWP:0xee
+2026-12-01 18:46:38  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-01 18:46:38  ser  mode:DIO, clock div:2
+2026-12-01 18:46:38  ser  load:0x3fff0030,len:1184
+2026-12-01 18:46:38  ser  load:0x40078000,len:13232
+2026-12-01 18:46:38  ser  load:0x40080400,len:3028
+2026-12-01 18:46:38  ser  entry 0x400805e4
+2026-12-01 18:46:40  ser  === star tracker :: night FSM ===
+2026-12-01 18:46:40  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 18:46:40  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 18:46:40  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 18:46:40  ser  1796179602 [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-01 18:46:40  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 18:46:40  ser  state CONFIG_AP  fault none  utc 12-02 02:46Z  STAY-AWAKE
+2026-12-01 18:46:40  ser  pos 0.0833 deg  enc 0.0000 (map)  1/8  guard ''  vbat 12.27 V  schedule /schedule.json
+2026-12-01 18:46:44  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 18:46:44  ser  1796179606 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:46:47  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-01 18:46:47  ser  [  8397][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:46:51  ser  [ 11803][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:46:54  ser  [ 15211][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:46:57  ser  E NimBLEClient: secureConnection: failed rc=7
+2026-12-01 18:46:57  ser  [ 18138][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:46:59  ser  [ 19862][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:01  ser  [ 21586][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:02  ser  [ 23308][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:02  fsm  02:46:42Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-01 18:47:02  fsm  02:46:46Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:47:04  ser  [ 25032][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:06  ser  [ 26755][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:08  ser  [ 28478][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:09  ser  [ 30202][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:11  ser  [ 31926][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:13  ser  [ 33650][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:14  ser  [ 35374][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:16  ser  [ 37097][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:18  ser  [ 38820][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:20  ser  [ 40544][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:21  ser  [ 42269][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:24  ser  [ 45436][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:26  ser  E NimBLEClient: serviceDiscoveredCB() rc=7 
+2026-12-01 18:47:26  ser  E NimBLEClient: Could not retrieve services
+2026-12-01 18:47:27  ser  [ 47881][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:29  ser  [ 49606][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:30  ser  [ 51335][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:32  ser  [ 53061][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:34  ser  [ 54791][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:36  ser  [ 56514][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:37  ser  [ 58238][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:39  ser  [ 59963][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:41  ser  [ 61687][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-01 18:47:42  ser  camera discover: FAILED -- could not join the camera AP 'HERO5 Black'
+2026-12-01 18:47:42  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 18:47:42  ser  1796179664 [CONFIG_AP] camera discover failed
+2026-12-01 18:47:48  fsm  02:47:44Z [CONFIG_AP] camera discover failed
+2026-12-01 18:49:08  ser  === star tracker :: night FSM ===
+2026-12-01 18:49:08  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 18:49:08  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 18:49:08  ser  camera BLE: paired
+2026-12-01 18:49:08  ser  wake: power-on/reset   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 18:49:08  ser  1796179750 [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-01 18:49:08  ser  state HOME  fault none  utc 12-02 02:49Z  STAY-AWAKE
+2026-12-01 18:49:08  ser  pos 0.0833 deg  enc 0.0000 (map)  1/8  guard ''  vbat 12.34 V  schedule /schedule.json
+2026-12-01 18:49:20  ser  restarting into CONFIG_AP
+2026-12-01 18:49:20  ser  ets Jul 29 2019 12:21:46
+2026-12-01 18:49:20  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-01 18:49:20  ser  configsip: 0, SPIWP:0xee
+2026-12-01 18:49:20  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-01 18:49:20  ser  mode:DIO, clock div:2
+2026-12-01 18:49:20  ser  load:0x3fff0030,len:1184
+2026-12-01 18:49:20  ser  load:0x40078000,len:13232
+2026-12-01 18:49:20  ser  load:0x40080400,len:3028
+2026-12-01 18:49:20  ser  entry 0x400805e4
+2026-12-01 18:49:21  ser  === star tracker :: night FSM ===
+2026-12-01 18:49:21  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 18:49:21  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 18:49:21  ser  camera BLE: paired
+2026-12-01 18:49:21  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 18:49:21  ser  1796179763 [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-01 18:49:21  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 18:49:21  ser  state CONFIG_AP  fault none  utc 12-02 02:49Z  STAY-AWAKE
+2026-12-01 18:49:21  ser  pos 0.0833 deg  enc 0.0000 (map)  1/8  guard ''  vbat 12.29 V  schedule /schedule.json
+2026-12-01 18:49:22  fsm  02:49:23Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-01 18:49:25  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 18:49:25  ser  1796179767 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:49:28  ser  ble: camera AP on (acknowledged) in 2420 ms
+2026-12-01 18:49:34  ser  camera discover: ok
+2026-12-01 18:49:34  ser  [ 14251][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-01 18:49:35  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 18:49:35  ser  1796179777 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 18:49:38  fsm  02:49:27Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 18:49:38  fsm  02:49:37Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 19:24:33  fsm  02:49:23Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-01 19:24:33  fsm  02:49:27Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-01 19:24:33  fsm  02:49:37Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-01 19:24:33  fsm  03:09:49Z [IDLE] nothing scheduled
+2026-12-01 19:24:33  fsm  03:09:49Z [IDLE] sleep, wake at 1796202589
+2026-12-01 19:24:35  ser  restarting into CONFIG_AP
+2026-12-01 19:24:35  ser  ets Jul 29 2019 12:21:46
+2026-12-01 19:24:35  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-01 19:24:35  ser  configsip: 0, SPIWP:0xee
+2026-12-01 19:24:35  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-01 19:24:35  ser  mode:DIO, clock div:2
+2026-12-01 19:24:35  ser  load:0x3fff0030,len:1184
+2026-12-01 19:24:35  ser  load:0x40078000,len:13232
+2026-12-01 19:24:35  ser  load:0x40080400,len:3028
+2026-12-01 19:24:35  ser  entry 0x400805e4
+2026-12-01 19:24:36  ser  === star tracker :: night FSM ===
+2026-12-01 19:24:36  ser  schedule: /schedule.json (1 nights listed)
+2026-12-01 19:24:36  ser  camera profile: HERO5 Black, ssid 'HERO5 Black', 11 settings
+2026-12-01 19:24:37  ser  camera BLE: paired
+2026-12-01 19:24:37  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-01 19:24:37  ser  1796181879 [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-01 19:24:37  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 19:24:37  ser  state CONFIG_AP  fault none  utc 12-02 03:24Z  STAY-AWAKE
+2026-12-01 19:24:37  ser  pos 0.0000 deg  enc 0.0833 (map)  1/8  guard ''  vbat 12.30 V  schedule /schedule.json
+2026-12-01 19:24:41  ser  1796181883 [CONFIG_AP] night 1796182063..1796182123 from 0.00 deg
+2026-12-01 19:24:46  ser  E (19780) wifi:timeout when WiFi un-init, type=4
+2026-12-01 19:24:46  ser  radio: STA joining camera 'HERO5 Black'
+2026-12-01 19:24:49  ser  [ 12711][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-01 19:24:56  ser  ble: camera AP on (acknowledged) in 7136 ms
+2026-12-01 19:24:59  ser  camera wake: ok
+2026-12-01 19:25:02  ser  camera config: ok
+2026-12-01 19:25:02  ser  camera start: ok
+2026-12-01 19:25:02  ser  1796181905 [CAM_START] camera recording
+2026-12-01 19:25:03  fsm  03:24:39Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-01 19:25:03  fsm  03:24:43Z [CONFIG_AP] night 1796182063..1796182123 from 0.00 deg
+2026-12-01 19:25:03  fsm  03:25:05Z [CAM_START] camera recording
+2026-12-01 19:27:41  ser  1796182063 [WAIT_START] tracking from 0.000 deg
+2026-12-01 19:27:51  fsm  03:27:43Z [WAIT_START] tracking from 0.000 deg
+2026-12-01 19:28:41  ser  1796182123 [TRACK] stop time reached, 0.253 deg
+2026-12-01 19:28:42  ser  camera stop: ok
+2026-12-01 19:28:42  ser  [246090][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-01 19:28:42  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-01 19:28:48  ser  1796182130 [REWIND] parked
+2026-12-01 19:28:48  ser  NIGHT REPORT {"day":0,"plan_start":1796182063,"plan_stop":1796182123,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796182063,"track_stop":1796182123,"max_div_deg":0.093,"min_battery_v":12.21,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
+2026-12-01 19:28:52  fsm  03:28:43Z [TRACK] stop time reached, 0.253 deg
+2026-12-01 19:28:52  fsm  03:28:50Z [REWIND] parked

@@ -92,7 +92,8 @@ struct IGps {
 };
 
 // Discover: wake + dump the camera's settings tree (CONFIG_AP only, slice 6)
-enum class CamStep : uint8_t { Wake, Config, Start, Stop, Discover };
+// Pair: the one-time GoPro App pairing over Bluetooth (CONFIG_AP only, 2026-12-01)
+enum class CamStep : uint8_t { Wake, Config, Start, Stop, Discover, Pair };
 struct ICamera {
   virtual void power(bool on) = 0;           // GPIO 32 load switch
   virtual void begin(CamStep s) = 0;         // start one step...

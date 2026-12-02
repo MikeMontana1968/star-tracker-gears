@@ -5,7 +5,9 @@
 //  rail switch (src/EspCamera.cpp, run in a task on core 0: these calls
 //  BLOCK for up to http_timeout_ms each, which the FSM never may).
 //
-//    wake()       wait for the STA join; status answers -> awake. Else
+//    wake()       Bluetooth first (profile ble_wake + a stored bond): switch the
+//                 camera's AP on, which also boots a camera that is off. Then
+//                 wait for the STA join; status answers -> awake. Else
 //                 wake-on-LAN x3 (UDP 9, unicast + broadcast) and poll; still
 //                 nothing -> cycle the camera rail (GPIO 32) and try once more
 //    configure()  mode command, every profile setting, then READ BACK the
@@ -19,7 +21,9 @@
 //  forever. Camera status is kept in state() for /api/status.
 // =====================================================================
 #pragma once
+#include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string>
 #include "CamProfile.h"
 #include "Platform.h"
@@ -36,6 +40,14 @@ struct Io {
   virtual long     save(const char *path, const char *file, uint32_t timeout_ms) = 0;
   virtual bool     wol(const uint8_t mac[6]) = 0;
   virtual void     rail(bool on) = 0;
+  // Bluetooth: reconnect with the stored bond and switch the camera's Wi-Fi AP on.
+  // true = the camera acknowledged. Default: no BLE (host tests, no bond).
+  virtual bool     bleApOn(char *err, size_t n) { (void)err; (void)n; return false; }
+  virtual bool     bleBonded() { return false; }
+  // Bluetooth pairing (camera in Connect > Connect New Device > GoPro App): bond, keep
+  // the link open, and return once bonded; blePairEnd() drops the link afterwards.
+  virtual bool     blePairBegin(char *err, size_t n) { snprintf(err, n, "no Bluetooth"); return false; }
+  virtual void     blePairEnd() {}
   virtual bool     cancelled() { return false; }
   virtual ~Io() {}
 };
@@ -48,6 +60,8 @@ struct State {
   long     sd_free_kb = -1;
   int      mode = -1, submode = -1;
   uint32_t wakes_by_wol = 0, wakes_by_rail = 0;
+  uint32_t ble_ap_on = 0, ble_fails = 0;     // BLE AP-on acknowledged / failed
+  char     ble_error[64] = {};
   char     error[80] = {};
 };
 
@@ -61,11 +75,14 @@ class GoPro {
   app::Op start();
   app::Op stop();
   app::Op discover(long *bytes);
+  // one-time GoPro App pairing: BLE bond, join the camera AP, /wireless/pair/complete
+  app::Op pair();
   const State &state() const { return st_; }
   bool status();                 // one status read into state(); false if no answer
 
  private:
   bool waitJoin(uint64_t until);
+  void bleWake();
   bool waitAwake(uint64_t until);
   bool awakeNow();
   bool waitRecording(bool want, uint32_t within_ms);

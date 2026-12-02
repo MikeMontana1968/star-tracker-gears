@@ -363,18 +363,22 @@ CmdResult Fsm::command(Cmd c, double arg) {
       log("fault cleared from the web UI");
       return {true, "fault cleared"};
 
-    case Cmd::Discover:
+    case Cmd::Discover: case Cmd::CamPair: {
+      bool pair = c == Cmd::CamPair;
       if (!cfg) return {false, "only in CONFIG_AP"};
       if (discover_ == 1) return {false, "already discovering"};
       if (p_.motion.moving() || diag_.running) return {false, "still moving"};
       discover_ = 1;
       p_.camera.power(true);
       setRadio(Radio::Sta);                 // the phone loses the AP until this ends
-      p_.camera.begin(CamStep::Discover);
+      p_.camera.begin(pair ? CamStep::Pair : CamStep::Discover);
       cam_seq_ms_ = p_.clock.ms();
       touch();
-      log("camera discover: joining the camera (the tracker's AP is down meanwhile)");
-      return {true, "discovering: the tracker's Wi-Fi drops for up to 2 minutes"};
+      log(pair ? "camera pair: Bluetooth bond + joining the camera (the tracker's AP is down meanwhile)"
+               : "camera discover: joining the camera (the tracker's AP is down meanwhile)");
+      return {true, pair ? "pairing: the camera must show Connect New Device > GoPro App; the tracker's Wi-Fi drops for up to 2 minutes"
+                         : "discovering: the tracker's Wi-Fi drops for up to 2 minutes"};
+    }
 
     case Cmd::TestTrack: case Cmd::TestTrackCamera: {
       if (!cfg) return {false, "only in CONFIG_AP"};

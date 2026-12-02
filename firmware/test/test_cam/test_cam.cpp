@@ -30,8 +30,26 @@ struct FakeHero : Io {
   uint64_t wake_at = 0, rail_on_at = 0;
   int  wols = 0, rails = 0, sleeps = 0;
   uint64_t cancel_at = 0;
+  // Bluetooth (2026-12-01): a bonded camera switches its AP on (and boots) on 03 17 01 01
+  bool ble_bond = false, ble_works = true, ble_ap = false, pair_ok = true;
+  int  ble_calls = 0, pair_begins = 0, pair_ends = 0, pair_completes = 0;
 
-  bool apUp() { return powered && (awake || ap_in_sleep) && !(drop_ap_recording && recording); }
+  bool apUp() { return powered && (awake || ap_in_sleep || ble_ap) && !(drop_ap_recording && recording); }
+  bool bleBonded() override { return ble_bond; }
+  bool bleApOn(char *err, size_t n) override {
+    ble_calls++; t += 3000; tick();
+    if (!ble_works) { snprintf(err, n, "camera not reachable over BLE"); return false; }
+    ble_ap = true;
+    if (!awake && !wake_at) wake_at = t + 5000;          // it boots
+    return true;
+  }
+  bool blePairBegin(char *err, size_t n) override {
+    pair_begins++; t += 8000;
+    if (!pair_ok) { snprintf(err, n, "no GoPro accepted pairing"); return false; }
+    ble_bond = true;
+    return true;
+  }
+  void blePairEnd() override { pair_ends++; }
   void tick() {
     if (wake_at && t >= wake_at) { awake = true; wake_at = 0; }
     if (off_at && t >= off_at) { recording = false; off_at = 0; }
@@ -70,6 +88,7 @@ struct FakeHero : Io {
     if (p == "/gp/gpControl/command/shutter?p=1") { recording = true; return 200; }
     if (p == "/gp/gpControl/command/shutter?p=0") { if (finish_ms) off_at = t + finish_ms; else recording = false; return 200; }
     if (p == "/gp/gpControl/command/system/sleep") { awake = false; sleeps++; return 200; }
+    if (p.rfind("/gp/gpControl/command/wireless/pair/complete?success=1", 0) == 0) { pair_completes++; return 200; }
     return 404;
   }
   long save(const char *path, const char *, uint32_t) override {
@@ -177,6 +196,49 @@ void test_wake_gives_up_inside_its_deadline(void) {
   TEST_ASSERT_EQUAL_STRING("could not join the camera AP 'GP-test'", g2.state().error);
 }
 
+void test_ble_wakes_a_camera_whose_ap_is_gone(void) {
+  // Dec 1 2026: idle HERO5, AP off, WoL and the rail useless; BLE brings it back
+  Profile p = prof(); FakeHero h; h.awake = false; h.ap_in_sleep = false; h.wol_works = false; h.ble_bond = true;
+  GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.wake());
+  TEST_ASSERT_EQUAL(1, h.ble_calls);
+  TEST_ASSERT_EQUAL(1u, g.state().ble_ap_on);
+  TEST_ASSERT_EQUAL(0, h.rails);
+}
+
+void test_ble_skipped_without_a_bond_or_when_disabled(void) {
+  Profile p = prof(); FakeHero h; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.wake());
+  TEST_ASSERT_EQUAL(0, h.ble_calls);
+  p.ble_wake = false; FakeHero h2; h2.ble_bond = true; GoPro g2(h2, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g2.wake());
+  TEST_ASSERT_EQUAL(0, h2.ble_calls);
+  const char *off = "{\"wifi\":{\"ssid\":\"x\",\"password\":\"12345678\"},\"commands\":{\"shutter_on\":\"/a\",\"shutter_off\":\"/b\"},\"ble_wake\":false}";
+  Profile q; app::Messages e;
+  parseProfile(off, strlen(off), &q, &e);
+  TEST_ASSERT_FALSE(q.ble_wake);
+}
+
+void test_ble_failure_falls_back_to_wifi(void) {
+  Profile p = prof(); FakeHero h; h.awake = false; h.ble_bond = true; h.ble_works = false; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.wake());
+  TEST_ASSERT_EQUAL(1u, g.state().ble_fails);
+  TEST_ASSERT_EQUAL(1u, g.state().wakes_by_wol);
+  TEST_ASSERT_EQUAL_STRING("camera not reachable over BLE", g.state().ble_error);
+}
+
+void test_pair_does_the_three_app_steps(void) {
+  Profile p = prof(); FakeHero h; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.pair());
+  TEST_ASSERT_EQUAL(1, h.pair_begins);
+  TEST_ASSERT_EQUAL(1, h.pair_completes);
+  TEST_ASSERT_EQUAL(1, h.pair_ends);
+  FakeHero n; n.pair_ok = false; GoPro g2(n, p);
+  TEST_ASSERT_EQUAL(Op::Fail, g2.pair());
+  TEST_ASSERT_EQUAL(0, n.pair_completes);
+  TEST_ASSERT_EQUAL_STRING("BLE pairing: no GoPro accepted pairing", g2.state().error);
+}
+
 void test_configure_applies_and_reads_back(void) {
   Profile p = prof(); FakeHero h; GoPro g(h, p);
   TEST_ASSERT_EQUAL(Op::Ok, g.configure());
@@ -282,6 +344,10 @@ int main(int, char **) {
   RUN_TEST(test_wake_a_sleeping_hero5_that_still_answers);
   RUN_TEST(test_wake_falls_back_to_the_rail);
   RUN_TEST(test_wake_gives_up_inside_its_deadline);
+  RUN_TEST(test_ble_wakes_a_camera_whose_ap_is_gone);
+  RUN_TEST(test_ble_skipped_without_a_bond_or_when_disabled);
+  RUN_TEST(test_ble_failure_falls_back_to_wifi);
+  RUN_TEST(test_pair_does_the_three_app_steps);
   RUN_TEST(test_configure_applies_and_reads_back);
   RUN_TEST(test_presets_apply_on_top_of_the_shared_settings);
   RUN_TEST(test_start_and_stop);

@@ -49,7 +49,9 @@ enum class Cmd : uint8_t {
   SleepNow,    // CONFIG_AP: leave now (HOME -> IDLE -> sleep)
   TestTrackCamera, // CONFIG_AP: as TestTrack, but the camera runs (best_effort): wake, config, record, stop
   Discover,    // CONFIG_AP: join the camera, dump its settings tree (the AP drops meanwhile)
-  Coils        // CONFIG_AP: arg 1 = driver enabled (holding), 0 = released
+  Coils,       // CONFIG_AP: arg 1 = driver enabled (holding), 0 = released
+  CamPair      // CONFIG_AP: one-time Bluetooth pairing with the camera (in its GoPro App
+               // pairing screen); runs like Discover, so the AP drops meanwhile
 };
 struct CmdResult { bool ok; const char *msg; };
 

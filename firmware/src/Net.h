@@ -53,6 +53,8 @@ namespace web {
 void begin(net::Api &api);
 void radio(app::Radio r);      // ISystem::radio lands here
 void setStaCredentials(const char *ssid, const char *pass);   // the camera's AP (profile)
+void staPause();                 // stop the STA join while BLE talks to the camera
+void staResume();                // ...and start it again
 void service();                // every loop
 bool apOn();
 const char *ssid();

@@ -33,6 +33,7 @@ hardware/star_tracker_ctrl/*-backups/
 .history/
 
 firmware/.pio/
+firmware/*/.pio/
 
 # generated at build time by firmware/tools/embed_ui.py
 firmware/include/ui_gz.h

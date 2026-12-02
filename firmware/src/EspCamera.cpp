@@ -4,6 +4,7 @@
 #include <HTTPClient.h>
 #include <LittleFS.h>
 #include "Board.h"
+#include "EspBle.h"
 #include "Net.h"
 
 namespace esp {
@@ -60,6 +61,21 @@ class EspCamIo : public cam::Io {
     return ok;
   }
   void rail(bool on) override { board::camera(on); }
+  // the STA join is paused around BLE: both share the radio (src/Net.cpp staPause)
+  bool bleApOn(char *err, size_t n) override {
+    web::staPause();
+    bool ok = ble::apOn(err, n);
+    web::staResume();
+    return ok;
+  }
+  bool bleBonded() override { return ble::bonded(); }
+  bool blePairBegin(char *err, size_t n) override {
+    web::staPause();
+    bool ok = ble::pairBegin(err, n);
+    web::staResume();
+    return ok;
+  }
+  void blePairEnd() override { ble::pairEnd(); }
   bool cancelled() override { return cam_.cancel_; }
  private:
   EspCamera &cam_;
@@ -94,6 +110,7 @@ void EspCamera::begin() {
     Serial.println("camera profile: none (upload one; camera steps fail until then)");
   }
   applyProfile();
+  Serial.printf("camera BLE: %s\n", ble::bonded() ? "paired" : "not paired (cam_pair)");   // also starts BLE, here, once
   s_io = new EspCamIo(*this);
   gp_ = new cam::GoPro(*s_io, prof_);
   xTaskCreatePinnedToCore(taskMain, "camera", 8192, this, 1, &task_, 0);   // core 0, with WiFi
@@ -153,7 +170,7 @@ void EspCamera::preset(const char *name) {
 void EspCamera::power(bool on) { powered_ = on; board::camera(on); }
 
 void EspCamera::begin(app::CamStep s) {
-  static const char *const names[] = {"wake", "config", "start", "stop", "discover"};
+  static const char *const names[] = {"wake", "config", "start", "stop", "discover", "pair"};
   strncpy(last_step_, names[(int)s], sizeof last_step_ - 1);
   if (!prof_.valid) { result_ = (uint8_t)app::Op::Fail; return; }
   cancel_ = false;
@@ -182,6 +199,7 @@ void EspCamera::run() {
         r = gp_->wake();
         if (r == app::Op::Ok) r = gp_->discover(&bytes);
         break;
+      case app::CamStep::Pair:     r = gp_->pair(); break;
     }
     busy_ = false;
     Serial.printf("camera %s: %s%s%s\n", last_step_, r == app::Op::Ok ? "ok" : "FAILED",
@@ -208,6 +226,12 @@ void EspCamera::status(JsonObject o) {
   if (s.sd_free_kb >= 0) o["sd_free_mb"] = s.sd_free_kb / 1024;
   o["wakes_by_wol"] = s.wakes_by_wol;
   o["wakes_by_rail"] = s.wakes_by_rail;
+  JsonObject b = o["ble"].to<JsonObject>();
+  b["wake"] = prof_.ble_wake;
+  b["bonded"] = ble::bonded();
+  b["ap_on_ok"] = s.ble_ap_on;
+  b["ap_on_fail"] = s.ble_fails;
+  b["last_error"] = (const char *)s.ble_error;
   o["last_error"] = (const char *)s.error;
 }
 

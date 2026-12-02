@@ -13,7 +13,7 @@
 //    GET  /api/schedule/nights?n=14   the nights the stored schedule resolves
 //    POST /api/command         {"cmd": halt | end_night | goto | jog | home |
 //                               clear_fault | test_track | sleep_now | extend |
-//                               discover | test_track {minutes, camera} |
+//                               discover | cam_pair | test_track {minutes, camera} |
 //                               coils {on} | diag {kind: wiggle|sweep|repeat,
 //                               deg, cycles, overshoot_deg},
 //                               "deg": n, "minutes": n}

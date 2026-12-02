@@ -196,6 +196,7 @@ Response Api::command(const Request &r) {
     }
   }
   else if (!strcmp(c, "discover"))    res = fsm_->command(Cmd::Discover);
+  else if (!strcmp(c, "cam_pair"))    res = fsm_->command(Cmd::CamPair);
   else if (!strcmp(c, "sleep_now"))   res = fsm_->command(Cmd::SleepNow);
   else if (!strcmp(c, "coils"))       res = fsm_->command(Cmd::Coils, (in["on"] | false) ? 1 : 0);
   else if (!strcmp(c, "diag")) {

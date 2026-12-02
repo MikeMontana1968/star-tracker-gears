@@ -134,6 +134,7 @@ ul.list{margin:4px 0;padding-left:18px;font-size:13px}
     <div class="grid" id="cam"></div>
     <div class="row">
       <button id="discover">Discover camera</button>
+      <button id="campair">Pair camera (Bluetooth)</button>
       <button id="testcam">Test track + camera</button>
       <span class="conn">uses the minutes above</span>
     </div>
@@ -295,9 +296,11 @@ function render(){
     kv("SD free", c.sd_free_mb != null ? (c.sd_free_mb / 1024).toFixed(1) + " GB" : "—") +
     kv("last step", esc((c.last_step || "—") + (c.busy ? " (running)" : ""))) +
     kv("wakes", `${c.wakes_by_wol ?? 0} WoL · ${c.wakes_by_rail ?? 0} rail`) +
+    kv("Bluetooth", c.ble ? (c.ble.bonded ? `paired · ${c.ble.ap_on_ok} on / ${c.ble.ap_on_fail} failed` : "not paired") + (c.ble.wake ? "" : " (off)") : "—") +
     kv("discover", esc(s.camera_discover || "—"));
   if (c.last_error) say("cammsg", "last error: " + c.last_error, "err");
   $("discover").disabled = !cfg || s.camera_discover === "running" || c.profile === "none";
+  $("campair").disabled = $("discover").disabled;
   $("testcam").disabled = !cfg || !!s.fault_code || c.profile === "none";
 
   // diagnostics
@@ -408,6 +411,12 @@ $("discover").onclick = async () => {
   const r = await api("POST", "/api/command", {cmd: "discover"});
   say("cammsg", r.json ? (r.json.msg || r.json.error) : `HTTP ${r.code}`, r.code === 200 ? "" : "err");
 };
+$("campair").onclick = async () => {
+  if (!confirm("On the camera: Connect > Connect New Device > GoPro App, and leave it on that screen.\n\n" +
+               "Then OK: the tracker pairs over Bluetooth and joins the camera, so this page loses the tracker for up to 2 minutes.")) return;
+  const r = await api("POST", "/api/command", {cmd: "cam_pair"});
+  say("cammsg", r.json ? (r.json.msg || r.json.error) : `HTTP ${r.code}`, r.code === 200 ? "" : "err");
+};
 $("testcam").onclick = async () => {
   const m = parseFloat($("testmin").value);
   if (!confirm(`Wake the camera, configure it, record while tracking ${m} min from park, then stop it?`)) return;
@@ -480,6 +489,7 @@ function mock(method, path, body){
         M.diag = {kind: b.kind, t0: Date.now(), t1: Date.now() + 2500 * n, n, base: b.kind === "wiggle" ? M.pos : 0, out: b.kind === "wiggle" ? 2 : b.deg};
         M.coils = true; mlog(`diag ${b.kind} started`); return yes("diagnostic started"); }
       case "clear_fault": if (!cfg) return no("only in CONFIG_AP"); M.fault = 0; return yes("fault cleared");
+      case "cam_pair": if (!cfg) return no("only in CONFIG_AP"); return yes("pairing: the camera must show Connect New Device > GoPro App");
       case "sleep_now": if (!cfg) return no("only in CONFIG_AP"); return yes("leaving config: home, then sleep");
     }
     return ok({ok: false, error: "unknown cmd"}, 400);

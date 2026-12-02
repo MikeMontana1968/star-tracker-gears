@@ -141,6 +141,7 @@ bool parseProfile(const char *json, size_t len, Profile *p, app::Messages *err) 
     p->key_sd_kb = intOr(k["sd_free_kb"], p->key_sd_kb, "status_keys.sd_free_kb", 1, 999, err);
   }
   if (!o["sleep_after_stop"].isNull()) p->sleep_after_stop = o["sleep_after_stop"] | true;
+  if (!o["ble_wake"].isNull()) p->ble_wake = o["ble_wake"] | true;
 
   JsonObjectConst t = o["timing"];
   if (!t.isNull()) {

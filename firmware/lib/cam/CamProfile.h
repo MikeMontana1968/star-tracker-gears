@@ -70,6 +70,11 @@ struct Profile {
   const Preset *preset(const char *name) const;
   int      key_recording = 10, key_battery = 70, key_sd_kb = 54;
   bool     sleep_after_stop = true;
+  // BLE wake (2026-12-01): before every wake, reconnect over Bluetooth with the stored
+  // bond and switch the camera's Wi-Fi AP on -- an idle HERO5 drops its AP for good, and
+  // a powered-off one still listens on BLE. Needs a one-time `cam_pair`. "ble_wake": false
+  // skips it; with no bond it is skipped anyway.
+  bool     ble_wake = true;
   uint32_t join_ms = 20000, wake_ms = 45000, http_timeout_ms = 2500;
   uint32_t stop_ms = 45000;   // shutter off -> not recording: a night lapse finishes its exposure first
 };

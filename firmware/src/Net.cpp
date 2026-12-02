@@ -205,6 +205,20 @@ void radio(app::Radio r) {
     Serial.println("radio: off");
   }
 }
+// BLE and Wi-Fi share the radio: an STA hunting for a missing camera AP scans
+// non-stop and starved the BLE service discovery (2026-12-01, "no GoPro command
+// characteristic"). The camera task pauses the join around its BLE exchange.
+void staPause() {
+  if (mode_ != app::Radio::Sta) return;
+  WiFi.setAutoReconnect(false);
+  WiFi.disconnect(false);
+}
+void staResume() {
+  if (mode_ != app::Radio::Sta || !sta_ssid_[0]) return;
+  WiFi.setAutoReconnect(true);
+  WiFi.begin(sta_ssid_, sta_pass_);
+}
+
 void service() {
   if (!ap_) return;
   dns.processNextRequest();

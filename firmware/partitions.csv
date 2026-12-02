@@ -1,0 +1,11 @@
+# Star tracker flash map (4 MB), 2026-12-01: bigger app slots for BLE camera wake.
+# nvs (encoder map, settings, BLE bonds) and otadata keep their default offsets.
+# LittleFS ("spiffs" label, what LittleFS.begin() mounts) holds the schedule, camera
+# profile, nights log and the ~150 KB camera dump: 384 KB leaves room.
+# Name,   Type, SubType,  Offset,   Size
+nvs,      data, nvs,      0x9000,   0x5000,
+otadata,  data, ota,      0xe000,   0x2000,
+app0,     app,  ota_0,    0x10000,  0x1C0000,
+app1,     app,  ota_1,    0x1D0000, 0x1C0000,
+spiffs,   data, spiffs,   0x390000, 0x60000,
+coredump, data, coredump, 0x3F0000, 0x10000,

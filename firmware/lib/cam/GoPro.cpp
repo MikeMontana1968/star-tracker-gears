@@ -70,14 +70,23 @@ bool GoPro::waitAwake(uint64_t until) {
   return false;
 }
 
+// BLE AP-on, best effort: a failure is recorded and the Wi-Fi-only wake carries on
+void GoPro::bleWake() {
+  if (!p_.ble_wake || !io_.bleBonded()) return;
+  if (io_.bleApOn(st_.ble_error, sizeof st_.ble_error)) { st_.ble_ap_on++; st_.ble_error[0] = 0; }
+  else st_.ble_fails++;
+}
+
 Op GoPro::wake() {
   st_.error[0] = 0;
   if (!p_.valid) return fail("no camera profile");
+  bleWake();                                     // before the clock starts: it has its own timeouts
   uint64_t t0 = io_.ms(), until = t0 + p_.wake_ms;
   for (int attempt = 0; attempt < 2; attempt++) {
     if (attempt == 1) {                          // second try: cycle the rail first
       if (io_.cancelled()) return fail("cancelled");
       io_.rail(false); io_.delay(2000); io_.rail(true); io_.delay(3000);
+      bleWake();
     }
     uint64_t join_until = io_.ms() + p_.join_ms;
     if (join_until > until) join_until = until;
@@ -176,6 +185,23 @@ Op GoPro::stop() {
   if (!waitRecording(false, p_.stop_ms)) return fail("shutter off, but it is still recording");
   if (p_.sleep_after_stop) cmd(p_.cmd_sleep);    // best effort; the rail goes off next anyway
   return Op::Ok;
+}
+
+// The GoPro App's pairing, three steps inside the camera's pairing window (~3 min):
+// a BLE bond, the app joining the camera AP, then /wireless/pair/complete over HTTP.
+// Without the last step the camera says "pairing failed" and drops the bond.
+Op GoPro::pair() {
+  st_.error[0] = 0;
+  if (!p_.valid) return fail("no camera profile");
+  char e[64] = {};
+  if (!io_.blePairBegin(e, sizeof e)) return fail("BLE pairing: %s", e);
+  Op r = Op::Ok;
+  if (!waitJoin(io_.ms() + p_.join_ms + 10000)) r = fail("bonded, but could not join the camera AP '%s'", p_.ssid);
+  else if (!cmd("/gp/gpControl/command/wireless/pair/complete?success=1&deviceName=StarTracker"))
+    r = fail("bonded and joined, but pair/complete was refused");
+  io_.blePairEnd();
+  if (r == Op::Ok) status();
+  return r;
 }
 
 Op GoPro::discover(long *bytes) {
