@@ -1,6 +1,6 @@
 # RESUME — where this stands and what is next
 
-Last touched 2026-10-01.
+Last touched 2026-12-03 (latest: note 31, camera BLE bond + HERO6 test plan).
 
 > **PCB FROZEN — Rev C Gerbers were sent to the fab house (2026-10-01).**
 > Do NOT modify `hardware/star_tracker_ctrl/`, `design.py`, `gen_board.py`,
@@ -318,6 +318,30 @@ regenerate.
     recheck after the bearing rebuild + recalibration. Runner:
     tools/Run-EnduranceLoop.ps1 restarts runs after a fault (gives up after 3
     quick fails); STOP file in docs/calibration/endurance ends it.
+31. **Camera BLE wake: the HERO5 loses the bond; next, a HERO6 (2026-12-02).**
+    Firmware d9a8b5c: BLE AP-on before every wake (4 tries in ~30 s), a failed
+    best_effort camera retried every 5 min while tracking, stop brings a dropped
+    AP back over BLE (BLE shutter-off as the last resort, untested), configure()
+    ends a leftover recording. Bench 18:49 Dec 2: all of it worked. BUT the HERO5
+    (wall power, untouched; Wi-Fi name unchanged, so no connections reset) refused
+    the bond at the 21:50 wake (rc=7, encryption), then went silent on BLE
+    (status=13) -- under 3 h after the last contact. The same happened overnight
+    Dec 1-2. Its screen still said Wi-Fi On, but no HERO5 network was on the air.
+    Tracking itself was fine (22:00 test: max div 0.163 deg).
+    **Next: the same tests with a HERO6** (no firmware change needed; the camera is
+    data):
+    1. Bridge up; Studio > Camera > "HERO6 example"; the user types the SSID and
+       password into the form (never in chat); MAC from Camera Info; save.
+    2. Camera in Connect > Connect Device > GoPro App; `cam_pair`.
+    3. `discover`; check every profile id/value against /camera/dump.json (the
+       example is the HERO5's ids, UNVERIFIED on a HERO6).
+    4. A camera test track (20 min, preset daylapse_auto_1m): wake, record,
+       mid-record AP drop?, stop.
+    5. `tools/Run-BondSoak.ps1` right after pairing: discover probes at growing
+       gaps (10 min .. 12 h, ~38 h) until the bond is lost; CSV + log in
+       docs/calibration/camera. Answers "how long does the bond live".
+    If the HERO6 keeps its bond: use it. If not: the camera's AP has to be kept
+    on some other way (BLE is the only thing that brought an idle HERO5 back).
 30. **DEFERRED until after field trials: GPS warm-start aiding (noted 2026-11-29).**
     Today the firmware only reads NMEA; nothing is sent to the NEO-6M, so any
     "hot fix" is the module's own battery-backed RAM -- and the GY-NEO6MV2's

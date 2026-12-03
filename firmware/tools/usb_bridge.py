@@ -245,8 +245,8 @@ def make_handler(board):
                 return self._static("index.html")
             if self.path.startswith("/studio"):
                 return self._static("studio.html")
-            if self.path == "/camera_profile.example.json":
-                with open(os.path.join(WEB, "camera_profile.example.json"), "rb") as f:
+            if self.path in ("/camera_profile.example.json", "/camera_profile.hero6.json"):
+                with open(os.path.join(WEB, self.path[1:]), "rb") as f:
                     return self._send(200, f.read())
             self._send(404, "not found", "text/plain")
 

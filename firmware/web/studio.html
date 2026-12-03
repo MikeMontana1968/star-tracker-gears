@@ -147,6 +147,7 @@ ul.errs{margin:6px 0;padding-left:18px} ul.errs li.e{color:var(--bad)} ul.errs l
       <div class="row">
         <button id="camload">Load from device</button>
         <button id="camexample">Start from the example</button>
+        <button id="camexample6">HERO6 example</button>
         <button id="camsave" class="primary">Save to device</button>
       </div>
       <textarea id="camjson" spellcheck="false" style="min-height:180px" placeholder="camera_profile.json"></textarea>
@@ -501,11 +502,13 @@ $("camload").onclick = async () => {
   if (r.code === 200) { CP = r.json; cpToForm(); say("cammsg", "loaded from the device", "ok"); }
   else say("cammsg", (r.json && r.json.error) || `HTTP ${r.code}`, "err");
 };
-$("camexample").onclick = async () => {
-  try{ const r = await fetch("/camera_profile.example.json"); CP = await r.json(); cpToForm();
+async function cpExample(file){
+  try{ const r = await fetch(file); CP = await r.json(); cpToForm();
     say("cammsg", "example loaded: UNVERIFIED ids -- check them against the camera's settings below", ""); }
   catch(e){ say("cammsg", "example not found", "err"); }
-};
+}
+$("camexample").onclick = () => cpExample("/camera_profile.example.json");
+$("camexample6").onclick = () => cpExample("/camera_profile.hero6.json");
 $("camsave").onclick = async () => {
   if (!cpFromForm()) return;
   const r = await api("PUT", "/api/camera/profile", JSON.stringify(CP));
