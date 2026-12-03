@@ -24,6 +24,7 @@ namespace ble {
 
 bool bonded();
 bool apOn(char *err, size_t n);
+bool shutter(bool on, char *err, size_t n);   // 03 01 01 0x, ack 02 01 00
 bool pairBegin(char *err, size_t n);
 void pairEnd();
 

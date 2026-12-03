@@ -117,6 +117,7 @@ Response Api::status() {
     o["start_deg"] = n.plan.start_deg;
     o["camera_policy"] = policyName(n.plan.cam);
     o["camera"] = opName(n.camera);
+    o["camera_retries"] = f.camRetries();
     o["gps"] = opName(n.gps);
     o["max_div_deg"] = n.max_div_deg;
     o["min_battery_v"] = n.min_battery_v;

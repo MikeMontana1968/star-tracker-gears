@@ -144,6 +144,12 @@ Op GoPro::configure(const char *preset) {
     pre = p_.preset(preset);
     if (!pre) return fail("no camera preset '%s' in the profile", preset);
   }
+  // a leftover recording (Dec 2 18:23: a test whose stop never reached the camera)
+  // keeps its old settings and refuses the shutter: end it first
+  if (status() && st_.recording) {
+    cmd(p_.cmd_shutter_off);
+    if (!waitRecording(false, p_.stop_ms)) return fail("a leftover recording would not stop");
+  }
   if (!cmd(p_.cmd_mode)) return fail("mode command refused");
   io_.delay(500);
   if (apply(p_.settings, p_.n_settings) != Op::Ok) return Op::Fail;
@@ -178,7 +184,19 @@ Op GoPro::start() {
 Op GoPro::stop() {
   st_.error[0] = 0;
   // the camera AP may need a moment to take us back after hours away
-  if (!waitJoin(io_.ms() + p_.join_ms)) return fail("could not rejoin the camera AP to stop it");
+  if (!waitJoin(io_.ms() + p_.join_ms)) {
+    // Dec 2 18:19: the AP went while it recorded. Bring it back over BLE...
+    bool ble = p_.ble_wake && io_.bleBonded();
+    if (ble) bleWake();
+    if (!ble || !waitJoin(io_.ms() + p_.join_ms)) {
+      // ...or, failing that, stop the shutter over BLE itself (unverified: no status without Wi-Fi)
+      if (ble && io_.bleShutter(false, st_.ble_error, sizeof st_.ble_error)) {
+        st_.recording = false;
+        return Op::Ok;
+      }
+      return fail("could not rejoin the camera AP to stop it");
+    }
+  }
   bool sent = false;
   for (int i = 0; i < 3 && !sent; i++) { sent = cmd(p_.cmd_shutter_off); if (!sent) io_.delay(1000); }
   if (!sent) return fail("shutter off not answered");

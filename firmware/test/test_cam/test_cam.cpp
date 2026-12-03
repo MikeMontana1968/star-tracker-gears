@@ -34,8 +34,18 @@ struct FakeHero : Io {
   bool ble_bond = false, ble_works = true, ble_ap = false, pair_ok = true;
   int  ble_calls = 0, pair_begins = 0, pair_ends = 0, pair_completes = 0;
 
-  bool apUp() { return powered && (awake || ap_in_sleep || ble_ap) && !(drop_ap_recording && recording); }
+  bool ble_ap_revives = true;     // BLE AP-on brings back an AP that went while recording
+  int  ble_shutters = 0;
+  bool apUp() {
+    return powered && (awake || ap_in_sleep || ble_ap) && !(drop_ap_recording && recording && !(ble_ap && ble_ap_revives));
+  }
   bool bleBonded() override { return ble_bond; }
+  bool bleShutter(bool on, char *err, size_t n) override {
+    ble_shutters++; t += 3000; tick();
+    if (!ble_works) { snprintf(err, n, "camera not reachable over BLE"); return false; }
+    if (on) recording = true; else recording = false;
+    return true;
+  }
   bool bleApOn(char *err, size_t n) override {
     ble_calls++; t += 3000; tick();
     if (!ble_works) { snprintf(err, n, "camera not reachable over BLE"); return false; }
@@ -85,7 +95,7 @@ struct FakeHero : Io {
       settings[id] = id == clamp_id ? clamp_to : val;
       return 200;
     }
-    if (p == "/gp/gpControl/command/shutter?p=1") { recording = true; return 200; }
+    if (p == "/gp/gpControl/command/shutter?p=1") { if (recording) return 403; recording = true; return 200; }   // the HERO5 refuses it mid-record
     if (p == "/gp/gpControl/command/shutter?p=0") { if (finish_ms) off_at = t + finish_ms; else recording = false; return 200; }
     if (p == "/gp/gpControl/command/system/sleep") { awake = false; sleeps++; return 200; }
     if (p.rfind("/gp/gpControl/command/wireless/pair/complete?success=1", 0) == 0) { pair_completes++; return 200; }
@@ -317,6 +327,45 @@ void test_stop_when_the_ap_vanished_mid_record(void) {
   TEST_ASSERT_EQUAL_STRING("could not rejoin the camera AP to stop it", g.state().error);
 }
 
+// Dec 2 18:23: a camera still recording from an earlier run refused "shutter on"
+void test_configure_ends_a_leftover_recording(void) {
+  Profile p = prof(); FakeHero h; h.recording = true; h.finish_ms = 20000; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.wake());
+  TEST_ASSERT_EQUAL(Op::Ok, g.configure(""));
+  TEST_ASSERT_FALSE(h.recording);
+  TEST_ASSERT_EQUAL(Op::Ok, g.start());
+  TEST_ASSERT_TRUE(h.recording);
+}
+
+// Dec 2 18:19: the AP went while it recorded and the stop could not rejoin.
+void test_stop_brings_the_ap_back_over_ble(void) {
+  Profile p = prof(); FakeHero h; h.ble_bond = true; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.start());
+  h.drop_ap_recording = true; h.ble_ap = false;           // hours later: the AP is gone
+  TEST_ASSERT_FALSE(h.joined());
+  TEST_ASSERT_EQUAL(Op::Ok, g.stop());
+  TEST_ASSERT_FALSE(h.recording);
+  TEST_ASSERT_EQUAL(1, h.ble_calls);
+  TEST_ASSERT_EQUAL(0, h.ble_shutters);                   // stopped over Wi-Fi, verified
+}
+
+void test_stop_falls_back_to_the_ble_shutter(void) {
+  Profile p = prof(); FakeHero h; h.ble_bond = true; h.ble_ap_revives = false; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.start());
+  h.drop_ap_recording = true; h.ble_ap = false;
+  TEST_ASSERT_EQUAL(Op::Ok, g.stop());
+  TEST_ASSERT_FALSE(h.recording);
+  TEST_ASSERT_EQUAL(1, h.ble_shutters);
+}
+
+void test_stop_fails_when_ble_is_gone_too(void) {
+  Profile p = prof(); FakeHero h; h.ble_bond = true; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.start());
+  h.drop_ap_recording = true; h.ble_ap = false; h.ble_works = false;
+  TEST_ASSERT_EQUAL(Op::Fail, g.stop());
+  TEST_ASSERT_TRUE(h.recording);
+}
+
 void test_cancel_stops_a_wake(void) {
   Profile p = prof(); FakeHero h; h.awake = false; h.wol_works = false; h.cancel_at = 4000; GoPro g(h, p);
   TEST_ASSERT_EQUAL(Op::Fail, g.wake());
@@ -353,6 +402,10 @@ int main(int, char **) {
   RUN_TEST(test_start_and_stop);
   RUN_TEST(test_stop_waits_out_a_30s_exposure);
   RUN_TEST(test_stop_when_the_ap_vanished_mid_record);
+  RUN_TEST(test_configure_ends_a_leftover_recording);
+  RUN_TEST(test_stop_brings_the_ap_back_over_ble);
+  RUN_TEST(test_stop_falls_back_to_the_ble_shutter);
+  RUN_TEST(test_stop_fails_when_ble_is_gone_too);
   RUN_TEST(test_cancel_stops_a_wake);
   RUN_TEST(test_discover_saves_three_files);
   return UNITY_END();

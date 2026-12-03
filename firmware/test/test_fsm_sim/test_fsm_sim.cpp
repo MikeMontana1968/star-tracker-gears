@@ -98,6 +98,50 @@ void test_camera_fails_at_every_stage_night_still_tracks(void) {
   }
 }
 
+void test_camera_retry_while_tracking_recovers(void) {
+  // Dec 2: the morning wake failed and the day went without pictures. A
+  // best_effort camera is tried again while the tracker tracks.
+  Sim s;
+  NightPlan n = night(T0 + 3 * H, T0 + 9 * H);
+  s.w.nights.push_back(n);
+  s.w.cam.fail_step = (int)CamStep::Wake;
+  start(s);
+  s.run(T0 + 4 * H);
+  TEST_ASSERT_EQUAL(State::Track, s.fsm->state());
+  int tries = s.fsm->camRetries();
+  TEST_ASSERT_TRUE(tries >= 10);                        // every 5 min, still failing
+  TEST_ASSERT_FALSE(s.w.cam.powered);                   // rail off between tries
+  s.w.cam.fail_step = -1;                               // the camera comes back
+  s.run(T0 + 4 * H + 6 * 60);
+  TEST_ASSERT_EQUAL(State::Track, s.fsm->state());
+  TEST_ASSERT_EQUAL(tries + 1, s.fsm->camRetries());
+  TEST_ASSERT_TRUE(s.w.cam.powered);
+  TEST_ASSERT_EQUAL(Radio::Sta, s.w.radio_now);         // recording: keep the link
+  TEST_ASSERT_DOUBLE_WITHIN(0.01, expected(n, T0 + 4 * H + 6 * 60), s.w.step_deg);   // tracking never paused
+  s.run(T0 + 10 * H);
+  const NightReport &r = s.w.reports[0];
+  TEST_ASSERT_EQUAL(Outcome::Completed, r.outcome);
+  TEST_ASSERT_EQUAL(Op::Ok, r.camera);
+  TEST_ASSERT_EQUAL((int)CamStep::Stop, s.w.cam.done.back());   // stopped at the end
+  TEST_ASSERT_EQUAL(tries + 1, s.fsm->camRetries());    // no more once it records
+  TEST_ASSERT_FALSE(s.w.cam.powered);
+}
+
+void test_camera_retry_hang_is_cut_off_and_tracking_ends_on_time(void) {
+  Sim s;
+  NightPlan n = night(T0 + 3 * H, T0 + 5 * H);
+  s.w.nights.push_back(n);
+  s.w.cam.hang_step = (int)CamStep::Wake;               // never answers
+  start(s);
+  s.run(T0 + 6 * H);
+  const NightReport &r = s.w.reports[0];
+  TEST_ASSERT_EQUAL(Outcome::Completed, r.outcome);
+  TEST_ASSERT_EQUAL(Op::Fail, r.camera);
+  TEST_ASSERT_INT64_WITHIN(2, n.stop_utc, r.track_stop_utc);
+  TEST_ASSERT_TRUE(s.fsm->camRetries() >= 10);
+  TEST_ASSERT_FALSE(s.w.cam.powered);
+}
+
 void test_camera_required_and_failing_skips_the_night(void) {
   Sim s;
   s.w.nights.push_back(night(T0 + 3 * H, T0 + 9 * H, 5.0, CamPolicy::Required));
@@ -800,6 +844,8 @@ int main(int, char **) {
   RUN_TEST(test_a_moon_night_tracks_at_the_lunar_rate);
   RUN_TEST(test_three_nights_in_a_row);
   RUN_TEST(test_camera_fails_at_every_stage_night_still_tracks);
+  RUN_TEST(test_camera_retry_while_tracking_recovers);
+  RUN_TEST(test_camera_retry_hang_is_cut_off_and_tracking_ends_on_time);
   RUN_TEST(test_camera_required_and_failing_skips_the_night);
   RUN_TEST(test_camera_none_never_touches_the_camera);
   RUN_TEST(test_brownout_mid_track_resumes_on_the_sky);

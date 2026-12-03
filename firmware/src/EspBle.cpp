@@ -70,16 +70,46 @@ static NimBLEClient *open(const NimBLEAddress &a, char *err, size_t n) {
   return c;
 }
 
+static volatile uint8_t s_want = 0;
+
 static void onRsp(NimBLERemoteCharacteristic *, uint8_t *d, size_t len, bool) {
-  // 02 17 00 = command 0x17 (AP control), status 0 (ok)
-  if (len >= 3 && d[1] == 0x17 && d[2] == 0x00) s_ack = true;
+  // 02 <id> 00 = the command id, status 0 (ok): 0x17 AP control, 0x01 shutter
+  if (len >= 3 && d[1] == s_want && d[2] == 0x00) s_ack = true;
 }
 
-bool apOn(char *err, size_t n) {
+static bool sendOnce(const NimBLEAddress &a, const uint8_t *p, size_t len, const char *what,
+                     uint32_t t0, char *err, size_t n);
+
+// One GoPro command over BLE: p = {len, id, params...}; the ack is {2, id, 0}.
+// Dec 2 06:42: the first link to a camera idle all night dropped during
+// encryption (rc=7) and the next two never connected (574). So: several
+// tries, a pause between, within a budget.
+static bool send(const uint8_t *p, size_t len, const char *what, char *err, size_t n) {
   init();
   if (NimBLEDevice::getNumBonds() == 0) { snprintf(err, n, "not paired (cam_pair)"); return false; }
   NimBLEAddress a = NimBLEDevice::getBondedAddress(0);
   uint32_t t0 = millis();
+  for (int i = 1; i <= 4; i++) {
+    if (sendOnce(a, p, len, what, t0, err, n)) return true;
+    Serial.printf("ble: %s try %d failed: %s\n", what, i, err);
+    if (millis() - t0 > 30000) break;
+    delay(3000);                                 // let a waking camera bring its radio up
+  }
+  return false;
+}
+
+bool apOn(char *err, size_t n) {
+  static const uint8_t p[4] = {0x03, 0x17, 0x01, 0x01};
+  return send(p, sizeof p, "camera AP on", err, n);
+}
+
+bool shutter(bool on, char *err, size_t n) {
+  const uint8_t p[4] = {0x03, 0x01, 0x01, (uint8_t)(on ? 1 : 0)};
+  return send(p, sizeof p, on ? "shutter on" : "shutter off", err, n);
+}
+
+static bool sendOnce(const NimBLEAddress &a, const uint8_t *p, size_t len, const char *what,
+                     uint32_t t0, char *err, size_t n) {
   NimBLEClient *c = open(a, err, n);
   if (!c) return false;
   NimBLERemoteService *s = c->getService(GP_SVC);
@@ -92,14 +122,14 @@ bool apOn(char *err, size_t n) {
     drop(c); return false;
   }
   s_ack = false;
+  s_want = p[1];
   if (rsp && rsp->canNotify()) rsp->subscribe(true, onRsp);
-  uint8_t p[4] = {0x03, 0x17, 0x01, 0x01};
-  bool ok = cmd->writeValue(p, sizeof p, true);
+  bool ok = cmd->writeValue(p, len, true);
   uint32_t until = millis() + 3000;
   while (ok && !s_ack && millis() < until) delay(50);
   drop(c);
-  if (!ok) { snprintf(err, n, "AP-on write failed"); return false; }
-  Serial.printf("ble: camera AP on (%s) in %lu ms\n", s_ack ? "acknowledged" : "no ack", (unsigned long)(millis() - t0));
+  if (!ok) { snprintf(err, n, "%s: write failed", what); return false; }
+  Serial.printf("ble: %s (%s) in %lu ms\n", what, s_ack ? "acknowledged" : "no ack", (unsigned long)(millis() - t0));
   return true;                                   // the write went through: count it
 }
 

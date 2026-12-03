@@ -69,7 +69,8 @@ Radio Fsm::radioFor(State s) const {
   // records. That wins over the bench AP and D8 -- the USB bridge still reaches the tracker.
   bool cam_live = night_.camera == Op::Ok &&
                   (s == State::WaitStart || s == State::Track || s == State::CamStop || s == State::SafeStop);
-  if (cam_seq || cam_live) return Radio::Sta;                     // talking to the GoPro
+  bool cam_retry = cam_retry_ != 0 && s == State::Track;          // a background camera retry
+  if (cam_seq || cam_live || cam_retry) return Radio::Sta;        // talking to the GoPro
   bool winding_down = s == State::CamStop || s == State::SafeStop || s == State::Rewind;
   if (night_active_ && night_.plan.test && (activeState(s) || winding_down)) return Radio::Ap;  // bench: watch it
   if (c_.ap_during_track && (s == State::WaitStart || s == State::Track)) return Radio::Ap;
@@ -254,6 +255,7 @@ void Fsm::startNight(const NightPlan &plan) {
   night_active_ = true;
   resumed_ = false;
   pending_fault_ = Fault::None;
+  cam_retry_ = 0; cam_retry_begun_ = false; cam_retry_at_ms_ = 0; cam_retry_n_ = 0;
   log("night %lld..%lld from %.2f deg", (long long)plan.start_utc, (long long)plan.stop_utc, plan.start_deg);
   enter(State::Preflight, c_.preflight_ms);
 }
@@ -310,6 +312,7 @@ void Fsm::endNightNow(const char *why) {
     night_active_ = false;
   }
   p_.camera.power(false);
+  cam_retry_ = 0; cam_retry_begun_ = false;
   touch_ms_ = 0;
   move_pending_ = false;
   if (diag_.running) diagEnd(false, "halted");
@@ -596,6 +599,7 @@ void Fsm::doConfig() {
 
 void Fsm::safeStop(const char *why, Fault f) {
   p_.motion.stop();                                  // the motor FIRST
+  if (cam_retry_) camRetryAbort(nullptr);
   night_.track_stop_utc = p_.clock.utc();
   night_.outcome = f == Fault::None ? Outcome::SafeStopped : Outcome::Faulted;
   setReason(why);
@@ -609,6 +613,7 @@ void Fsm::camFail(const char *why) {
   p_.camera.power(false);
   night_.camera = Op::Fail;
   night_.warnings++;
+  cam_retry_at_ms_ = p_.clock.ms() + c_.cam_retry_ms;
   log("camera: %s", why);
   if (night_.plan.cam == CamPolicy::Required) { skipNight("camera required, and it failed"); return; }
   enter(State::WaitStart);
@@ -644,6 +649,7 @@ void Fsm::doTrack() {
     p_.motion.stop();
     night_.track_stop_utc = now;
     log("stop time reached, %.3f deg", p_.motion.positionDeg());
+    if (cam_retry_) camRetryAbort(nullptr);
     enter(State::CamStop, night_.camera == Op::Ok ? c_.cam_stop_ms : 1);
     return;
   }
@@ -670,6 +676,57 @@ void Fsm::doTrack() {
   } else {
     batt_low_ = 0;
   }
+  camRetryTick();
+}
+
+// A best_effort camera that failed before the start gets wake -> config ->
+// start again every cam_retry_ms while the tracker tracks (Dec 2: the morning
+// wake failed and the whole day went without pictures). Tracking never waits
+// on it; the STA link is up only while a retry runs, or once it records.
+void Fsm::camRetryTick() {
+  if (night_.plan.cam != CamPolicy::BestEffort || night_.camera != Op::Fail) return;
+  uint64_t ms = p_.clock.ms();
+  if (cam_retry_ == 0) {
+    if (ms < cam_retry_at_ms_) return;
+    cam_retry_n_++;
+    log("camera: retry %d while tracking", cam_retry_n_);
+    cam_retry_ = 1; cam_retry_begun_ = false; cam_retry_seq_ms_ = ms;
+    p_.camera.power(true);
+    setRadio(radioFor(state_));
+    return;
+  }
+  if (ms - cam_retry_seq_ms_ >= (uint64_t)c_.cam_power_ms + c_.cam_total_ms) { camRetryAbort("timed out"); return; }
+  CamStep step = cam_retry_ == 1 ? CamStep::Wake : cam_retry_ == 2 ? CamStep::Config : CamStep::Start;
+  if (!cam_retry_begun_) {
+    if (step == CamStep::Wake && ms - cam_retry_seq_ms_ < c_.cam_power_ms) return;   // rail settle
+    if (step == CamStep::Config) p_.camera.preset(night_.plan.camera);
+    p_.camera.begin(step);
+    cam_retry_begun_ = true;
+    return;
+  }
+  Op r = p_.camera.poll();
+  if (r == Op::Pending) return;
+  if (r == Op::Fail) {
+    camRetryAbort(step == CamStep::Wake ? "wake failed" : step == CamStep::Config ? "config failed" : "start failed");
+    return;
+  }
+  cam_retry_begun_ = false;
+  if (cam_retry_ < 3) { cam_retry_++; return; }
+  cam_retry_ = 0;
+  night_.camera = Op::Ok;                        // CAM_STOP stops it at the end
+  log("camera recording (retry %d)", cam_retry_n_);
+  setRadio(radioFor(state_));                    // stays STA: a recording camera keeps the link
+  persist();
+}
+
+void Fsm::camRetryAbort(const char *why) {
+  p_.camera.cancel();
+  p_.camera.power(false);
+  if (why) log("camera retry %d: %s, next in %u min", cam_retry_n_, why, c_.cam_retry_ms / 60000);
+  cam_retry_ = 0;
+  cam_retry_begun_ = false;
+  cam_retry_at_ms_ = p_.clock.ms() + c_.cam_retry_ms;
+  setRadio(radioFor(state_));
 }
 
 void Fsm::tick() {

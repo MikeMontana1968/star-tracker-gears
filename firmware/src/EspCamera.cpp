@@ -69,6 +69,12 @@ class EspCamIo : public cam::Io {
     return ok;
   }
   bool bleBonded() override { return ble::bonded(); }
+  bool bleShutter(bool on, char *err, size_t n) override {
+    web::staPause();
+    bool ok = ble::shutter(on, err, n);
+    web::staResume();
+    return ok;
+  }
   bool blePairBegin(char *err, size_t n) override {
     web::staPause();
     bool ok = ble::pairBegin(err, n);

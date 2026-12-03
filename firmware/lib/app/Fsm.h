@@ -101,8 +101,9 @@ struct FsmConfig {
   uint32_t orient_ms = 20 * 60000;   // a resume may slew most of the travel: 180 deg at 2000/s = 15.5 min
   uint32_t cam_power_ms = 3000;      // rail settle before waking the camera
   uint32_t cam_total_ms = 150000;    // the whole CAM_POWER..CAM_START sequence
-  uint32_t cam_stop_ms = 90000;      // rejoin (20 s) + the last exposure (up to 30 s) + margin
-  uint32_t safe_cam_ms = 60000;      // SAFE_STOP's camera stop: shorter, but it must outlast a 30 s exposure
+  uint32_t cam_stop_ms = 150000;     // rejoin (20 s) + BLE AP-on (<=35 s) + rejoin + the last exposure + margin
+  uint32_t safe_cam_ms = 120000;     // SAFE_STOP's camera stop: the same path, less margin
+  uint32_t cam_retry_ms = 5 * 60000; // best_effort: a failed camera is tried again this often while tracking
   uint32_t rewind_ms = 20 * 60000;   // 180 deg: 9.7 min at 3200/s, ~15.5 at 2000/s
   uint32_t home_ms = 20 * 60000;
   uint32_t config_ap_ms = 10 * 60000;   // CONFIG_AP with no client activity
@@ -176,6 +177,8 @@ class Fsm {
   void doDiag();
   void diagEnd(bool ok, const char *msg);
   void doTrack();
+  void camRetryTick();
+  void camRetryAbort(const char *why);
 
   Platform &p_;
   FsmConfig c_;
@@ -206,6 +209,14 @@ class Fsm {
   char    test_preset_[24] = "";
   TrackRate test_rate_ = TrackRate::Sidereal;
   Fault   pending_fault_ = Fault::None;   // SAFE_STOP -> FAULT instead of REWIND
+
+  // TRACK: a best_effort camera that failed is retried in the background
+  uint8_t  cam_retry_ = 0;               // 0 idle, 1 wake, 2 config, 3 start
+  bool     cam_retry_begun_ = false;     // this step's begin() has run
+  uint64_t cam_retry_at_ms_ = 0, cam_retry_seq_ms_ = 0;
+  int      cam_retry_n_ = 0;
+ public:
+  int camRetries() const { return cam_retry_n_; }
 };
 
 }  // namespace app

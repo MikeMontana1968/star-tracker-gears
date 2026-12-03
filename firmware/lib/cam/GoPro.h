@@ -44,6 +44,8 @@ struct Io {
   // true = the camera acknowledged. Default: no BLE (host tests, no bond).
   virtual bool     bleApOn(char *err, size_t n) { (void)err; (void)n; return false; }
   virtual bool     bleBonded() { return false; }
+  // Bluetooth shutter (03 01 01 0x): the stop's last resort when Wi-Fi cannot be had
+  virtual bool     bleShutter(bool on, char *err, size_t n) { (void)on; snprintf(err, n, "no Bluetooth"); return false; }
   // Bluetooth pairing (camera in Connect > Connect New Device > GoPro App): bond, keep
   // the link open, and return once bonded; blePairEnd() drops the link afterwards.
   virtual bool     blePairBegin(char *err, size_t n) { snprintf(err, n, "no Bluetooth"); return false; }
