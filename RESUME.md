@@ -342,6 +342,15 @@ regenerate.
        docs/calibration/camera. Answers "how long does the bond live".
     If the HERO6 keeps its bond: use it. If not: the camera's AP has to be kept
     on some other way (BLE is the only thing that brought an idle HERO5 back).
+    **HERO6 Black, 2026-12-03 (fw HD6.01.02.10.00):** set Wi-Fi Band to 2.4GHz
+    (the ESP32 has no 5 GHz radio); the SSID is 'HERO6 Black', case-sensitive (a
+    lower-case SSID bonded but never joined). After that half-pairing the camera
+    refused re-pairing (rc=1285) until it was power-cycled; then paired in 9 s.
+    discover: ids = the HERO5's except spot meter (33), absent in multishot --
+    removed; profile verified. 20-min camera test 18:40: recording 30 s after
+    the start, the AP dropped mid-record (as the HERO5), stop brought it back over
+    BLE (3.1 s) and stopped, verified; completed, max div 0.258 deg. Bond soak
+    running from 19:04: docs/calibration/camera/bond_soak_2026-12-03_1904.*.
 30. **DEFERRED until after field trials: GPS warm-start aiding (noted 2026-11-29).**
     Today the firmware only reads NMEA; nothing is sent to the NEO-6M, so any
     "hot fix" is the module's own battery-backed RAM -- and the GY-NEO6MV2's

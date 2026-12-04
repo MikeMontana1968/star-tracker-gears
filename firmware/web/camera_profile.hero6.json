@@ -1,5 +1,5 @@
 {
-  "_note": "HERO6 Black Night Lapse: a starting point copied from the HERO5 profile (the HERO5 and HERO6 share the gpControl ids the community documents), UNVERIFIED on a HERO6. Upload it, cam_pair, run 'discover', then check every id/value against /camera/dump.json before trusting a night: configure() reads each setting back and fails loudly on a mismatch. wifi + mac come from the camera's Connect > Name & Password / Camera Info screens and are typed by the user into the Studio form; they are NOT in the repo. Keep auto-off never and sleep_after_stop false, as on the HERO5, until the HERO6's wake behaviour is known.",
+  "_note": "HERO6 Black (firmware HD6.01.02.10.00) Night Lapse: every id/value VERIFIED against that camera's gpControl dump on 2026-12-03. Same ids as the HERO5 except spot meter (id 33), which the HERO6's multishot mode does not have: removed. The camera's Wi-Fi Band must be 2.4GHz (the ESP32 has no 5 GHz radio). The SSID is case-sensitive ('HERO6 Black'). wifi + mac come from the camera's Connect > Name & Password / Camera Info screens and are typed by the user into the Studio form; they are NOT in the repo. Keep auto-off never and sleep_after_stop false, as on the HERO5, until the HERO6's wake behaviour is known.",
   "model": "HERO6 Black",
   "wifi": { "ssid": "your-camera-name", "password": "from-the-camera-menu" },
   "mac": "00:00:00:00:00:00",
@@ -18,7 +18,6 @@
     { "name": "color_flat",     "id": 36, "value": 1 },
     { "name": "sharpness_low",  "id": 38, "value": 2 },
     { "name": "ev_0",           "id": 39, "value": 4 },
-    { "name": "spot_meter_off", "id": 33, "value": 0 },
     { "name": "mp_wide",        "id": 28, "value": 0 },
     { "name": "led_off",        "id": 91, "value": 0 },
     { "name": "auto_off_never", "id": 59, "value": 0 }

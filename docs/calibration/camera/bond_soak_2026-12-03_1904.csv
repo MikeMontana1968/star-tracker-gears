@@ -1,0 +1,4 @@
+﻿time,since_start_min,gap_min,result,ble_ok,ble_fail,ble_error,cam_error,model,battery_pct
+2026-12-03 19:04:22,0.2,0,ok,1,0,"","",HERO6 Black,100
+2026-12-03 19:14:34,10.4,10,ok,1,0,"","",HERO6 Black,100
+2026-12-03 19:34:46,30.6,20,ok,1,0,"","",HERO6 Black,100

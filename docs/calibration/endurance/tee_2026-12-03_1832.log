@@ -1,0 +1,601 @@
+2026-12-03 18:32:43  fsm  21:02:17Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-03 18:32:43  fsm  21:02:17Z [BOOT] position moved while asleep: saved 0.000, encoder -0.667 deg
+2026-12-03 18:32:43  fsm  21:02:20Z [IDLE] nothing scheduled
+2026-12-03 18:32:43  fsm  21:02:20Z [IDLE] sleep, wake at 1796353340
+2026-12-03 18:33:31  ser  camera profile stored: HERO6 Black, ssid 'Hero6 Black'
+2026-12-03 18:33:45  ser  restarting into CONFIG_AP
+2026-12-03 18:33:45  ser  ets Jul 29 2019 12:21:46
+2026-12-03 18:33:45  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-03 18:33:45  ser  configsip: 0, SPIWP:0xee
+2026-12-03 18:33:45  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-03 18:33:45  ser  mode:DIO, clock div:2
+2026-12-03 18:33:45  ser  load:0x3fff0030,len:1184
+2026-12-03 18:33:45  ser  load:0x40078000,len:13232
+2026-12-03 18:33:45  ser  load:0x40080400,len:3028
+2026-12-03 18:33:45  ser  entry 0x400805e4
+2026-12-03 18:33:46  ser  === star tracker :: night FSM ===
+2026-12-03 18:33:46  ser  schedule: /schedule.json (2 nights listed)
+2026-12-03 18:33:46  ser  camera profile: HERO6 Black, ssid 'Hero6 Black', 11 settings
+2026-12-03 18:33:46  ser  camera BLE: paired
+2026-12-03 18:33:46  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-03 18:33:46  ser  1796351628 [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-03 18:33:46  ser  1796351628 [BOOT] position moved while asleep: saved -0.000, encoder 0.500 deg
+2026-12-03 18:33:47  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 18:33:47  ser  state CONFIG_AP  fault none  utc 12-04 02:33Z  STAY-AWAKE
+2026-12-03 18:33:47  ser  pos 0.5000 deg  enc 0.6111 (map)  1/8  guard ''  vbat 12.25 V  schedule /schedule.json
+2026-12-03 18:33:48  ser  radio: STA joining camera 'Hero6 Black'
+2026-12-03 18:33:48  ser  1796351630 [CONFIG_AP] camera pair: Bluetooth bond + joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:33:54  ser  ble: bonded with de:96:ea:85:45:3c
+2026-12-03 18:33:58  ser  [ 12334][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:34:01  ser  [ 15744][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:34:05  ser  [ 19150][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:34:08  ser  [ 22554][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:34:12  ser  [ 25969][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:34:14  fsm  02:33:48Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-03 18:34:14  fsm  02:33:48Z [BOOT] position moved while asleep: saved -0.000, encoder 0.500 deg
+2026-12-03 18:34:14  fsm  02:33:50Z [CONFIG_AP] camera pair: Bluetooth bond + joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:34:15  ser  [ 29382][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:34:18  ser  [ 32800][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:34:22  ser  [ 36216][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:34:25  ser  camera pair: FAILED -- bonded, but could not join the camera AP 'Hero6 Black'
+2026-12-03 18:34:25  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 18:34:25  ser  1796351666 [CONFIG_AP] camera discover failed
+2026-12-03 18:34:30  fsm  02:34:26Z [CONFIG_AP] camera discover failed
+2026-12-03 18:34:39  ser  camera profile stored: HERO6 Black, ssid 'HERO6 Black'
+2026-12-03 18:34:59  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 18:34:59  ser  1796351701 [CONFIG_AP] camera pair: Bluetooth bond + joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:35:00  fsm  02:35:01Z [CONFIG_AP] camera pair: Bluetooth bond + joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:35:05  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:35:10  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:35:17  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:35:23  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:35:30  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:35:37  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:35:43  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:35:50  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:35:57  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:36:04  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:36:04  ser  camera pair: FAILED -- BLE pairing: no GoPro accepted pairing in 60 s (GoPro App pairing screen?)
+2026-12-03 18:36:04  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 18:36:04  ser  1796351766 [CONFIG_AP] camera discover failed
+2026-12-03 18:36:17  fsm  02:36:06Z [CONFIG_AP] camera discover failed
+2026-12-03 18:36:21  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 18:36:21  ser  1796351783 [CONFIG_AP] camera pair: Bluetooth bond + joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:36:27  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:36:32  fsm  02:36:23Z [CONFIG_AP] camera pair: Bluetooth bond + joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:36:34  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:36:39  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:36:46  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:36:51  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:36:57  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:37:04  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:37:11  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:37:17  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:37:23  ser  E NimBLEClient: secureConnection: failed rc=1285
+2026-12-03 18:37:24  ser  camera pair: FAILED -- BLE pairing: no GoPro accepted pairing in 60 s (GoPro App pairing screen?)
+2026-12-03 18:37:25  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 18:37:25  ser  1796351846 [CONFIG_AP] camera discover failed
+2026-12-03 18:37:33  fsm  02:37:26Z [CONFIG_AP] camera discover failed
+2026-12-03 18:38:44  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 18:38:44  ser  1796351927 [CONFIG_AP] camera pair: Bluetooth bond + joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:38:49  fsm  02:38:47Z [CONFIG_AP] camera pair: Bluetooth bond + joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:38:51  ser  ble: bonded with de:96:ea:85:45:3c
+2026-12-03 18:38:53  ser  camera pair: ok
+2026-12-03 18:38:53  ser  [307744][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-03 18:38:53  ser  E (311672) wifi:timeout when WiFi un-init, type=4
+2026-12-03 18:38:54  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 18:38:54  ser  1796351936 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 18:39:02  ser  E (319815) wifi:timeout when WiFi un-init, type=5
+2026-12-03 18:39:02  ser  E (319816) wifi:timeout when WiFi un-init, type=4
+2026-12-03 18:39:02  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 18:39:02  ser  1796351944 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:39:02  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:39:04  fsm  02:38:56Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 18:39:04  fsm  02:39:04Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 18:39:10  ser  ble: camera AP on (acknowledged) in 8173 ms
+2026-12-03 18:39:15  ser  camera discover: ok
+2026-12-03 18:39:15  ser  [329642][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-03 18:39:15  ser  E (333571) wifi:timeout when WiFi un-init, type=4
+2026-12-03 18:39:16  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 18:39:16  ser  1796351958 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 18:39:25  fsm  02:39:18Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 18:39:49  ser  camera profile stored: HERO6 Black, ssid 'HERO6 Black'
+2026-12-03 18:40:03  ser  1796352006 [CONFIG_AP] night 1796352186..1796353386 from 0.00 deg
+2026-12-03 18:40:10  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 18:40:11  fsm  02:40:06Z [CONFIG_AP] night 1796352186..1796353386 from 0.00 deg
+2026-12-03 18:40:13  ser  [387850][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-03 18:40:14  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:40:20  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-03 18:40:20  ser  ble: camera AP on try 1 failed: camera not reachable over BLE
+2026-12-03 18:40:25  ser  ble: camera AP on (acknowledged) in 11844 ms
+2026-12-03 18:40:28  ser  camera wake: ok
+2026-12-03 18:40:31  ser  camera config: ok
+2026-12-03 18:40:31  ser  camera start: ok
+2026-12-03 18:40:31  ser  1796352033 [CAM_START] camera recording
+2026-12-03 18:40:41  fsm  02:40:33Z [CAM_START] camera recording
+2026-12-03 18:43:03  ser  1796352186 [WAIT_START] tracking from -0.000 deg
+2026-12-03 18:43:14  fsm  02:43:06Z [WAIT_START] tracking from -0.000 deg
+2026-12-03 18:50:31  ser  [1005832][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 3 - AUTH_LEAVE
+2026-12-03 18:50:40  ser  [1014384][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 200 - BEACON_TIMEOUT
+2026-12-03 18:50:42  ser  [1016122][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:50:43  ser  [1017858][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:50:45  ser  false,"open_load":false,"standstill":false,"cs_actual":31,"mscnt":422,"microsteps":32},"guard":"","overshoot_deg":0.439453,"rtc_utc":1796352647,"rtc_lost_power":false,"rtc_temp_c":25.5,"gps":{"powered":false,"fix":false,"sats":0,"hdop":99},"battery_v":12.311,"schedule":{"valid":true,"source":"/schedule.json","next_start_utc":null},"camera":{"profile":"HERO6 Black","powered":true,"joined":false,"busy":false,"last_step":"start","preset":"daylapse_auto_1m","presets":["astro_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1019,"free_heap":51212,"littlefs_free":266240}
+2026-12-03 18:50:47  ser  [1021322][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:50:49  ser  [1023047][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:50:50  ser  [1024772][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:50:52  ser  [1026505][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:50:54  ser  [1028232][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:50:56  ser  fort","camera":"ok","camera_retries":0,"gps":"not_tried","max_div_deg":0.150622559,"min_battery_v":12.16,"warnings":0,"resumes":0,"rtc_drift_s":0,"tracking_elapsed_s":471,"tracking_remaining_s":729,"rate":"sidereal","expected_deg":1.967873148},"coils":false,"camera_discover":"ok","diag":null,"log_next":16,"pos_deg":1.973145,"encoder_deg":2.25,"encoder_err_deg":0.276855,"encoder_raw":1960,"encoder_agc":35,"encoder_magnitude":2102,"encoder_magnet":"ok","encoder_map":true,"target_minus_actual_usteps":0,"driver_uart":true,"driver":{"ot":false,"otpw":false,"s2g":false,"s2vs":false,"open_load":false,"standstill":false,"cs_actual":31,"mscnt":826,"microsteps":32},"guard":"","overshoot_deg":0.439453,"rtc_utc":1796352657,"rtc_lost_power":false,"rtc_temp_c":25.5,"gps":{"powered":false,"fix":false,"sats":0,"hdop":99},"battery_v":12.291,"schedule":{"valid":true,"source":"/schedule.json","next_start_utc":null},"camera":{"profile":"HERO6 Black","powered":true,"joined":false,"busy":false,"last_step":"start","preset":"daylapse_auto_1m","presets":["astro_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1029,"free_heap":51208,"littlefs_free":266240}
+2026-12-03 18:50:57  ser  [1031692][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:50:59  ser  [1033415][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:01  ser  [1035140][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:02  ser  [1036864][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:04  ser  [1038589][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:06  ser  [1040327][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:08  ser  [1042052][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:09  ser  [1043784][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:11  ser  [1045510][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:13  ser  [1047236][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:14  ser  [1048965][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:16  ser  [1050694][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:18  ser  [1052422][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:20  ser  [1054148][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:21  ser  [1055877][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:23  ser  [1057602][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:25  ser  [1059327][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:27  ser  [1061058][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:28  ser  [1062781][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:30  ser  [1064512][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:32  ser  [1066238][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:33  ser  [1067963][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:35  ser  [1069688][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:37  ser  [1071418][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:39  ser  [1073141][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:41  ser  [1074868][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:42  ser  [1076595][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:44  ser  [1078321][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:46  ser  [1080049][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:47  ser  [1081774][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:49  ser  [1083499][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:51  ser  [1085230][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:52  ser  [1086955][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:54  ser  [1088681][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:56  ser  [1090407][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:58  ser  [1092134][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:51:59  ser  [1093859][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:01  ser  [1095590][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:03  ser  r":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1097,"free_heap":51212,"littlefs_free":266240}
+2026-12-03 18:52:05  ser  [1099047][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:06  ser  [1100773][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:08  ser  [1102502][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:10  ser  [1104226][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:12  ser  [1105956][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:13  ser  [1107688][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:15  ser  [1109415][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:17  ser  [1111144][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:18  ser  [1112871][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:20  ser  3,"rtc_utc":1796352742,"rtc_lost_power":false,"rtc_temp_c":25.5,"gps":{"powered":false,"fix":false,"sats":0,"hdop":99},"battery_v":12.245,"schedule":{"valid":true,"source":"/schedule.json","next_start_utc":null},"camera":{"profile":"HERO6 Black","powered":true,"joined":false,"busy":false,"last_step":"start","preset":"daylapse_auto_1m","presets":["astro_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1114,"free_heap":51208,"littlefs_free":266240}
+2026-12-03 18:52:22  ser  [1116337][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:24  ser  [1118062][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:25  ser  [1119794][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:27  ser  [1121522][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:29  ser  [1123249][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:30  ser  [1124978][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:32  ser  [1126703][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:34  ser  [1128430][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:36  ser  [1130155][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:37  ser  [1131879][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:39  ser  [1133604][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:41  ser  [1135336][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:43  ser  [1137063][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:44  ser  [1138788][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:46  ser  [1140514][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:48  ser  [1142241][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:49  ser  [1143969][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:51  ser  [1145700][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:53  ser  [1147430][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:55  ser  [1149155][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:57  ser  [1150880][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:52:58  ser  [1152607][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:00  ser  [1154333][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:02  ser  [1156064][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:03  ser  [1157790][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:05  ser  [1159521][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:07  ser  [1161247][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:08  ser  [1162975][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:10  ser  [1164699][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:12  ser  [1166430][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:14  ser  [1168154][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:15  ser  [1169882][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:17  ser  [1171609][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:19  ser  [1173334][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:21  ser  [1175058][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:22  ser  [1176781][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:24  ser  [1178509][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:26  ser  [1180234][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:27  ser  [1181959][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:29  ser  [1183691][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:31  ser  [1185417][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:33  ser  [1187146][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:34  ser  [1188872][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:36  ser  [1190602][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:38  ser  [1192328][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:40  ser  [1194052][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:42  ser  [1195778][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:43  ser  [1197505][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:45  ser  [1199231][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:46  ser  [1200963][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:48  ser  [1202688][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:50  ser  [1204413][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:52  ser  [1206142][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:53  ser  [1207870][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:55  ser  [1209595][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:57  ser  [1211327][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:53:59  ser  [1213052][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:00  ser  [1214777][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:02  ser  [1216503][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:04  ser  [1218229][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:05  ser  [1219960][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:07  ser  [1221684][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:09  ser  [1223412][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:11  ser  [1225139][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:12  ser  [1226864][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:14  ser  [1228593][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:16  ser  [1230325][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:18  ser  [1232054][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:19  ser  [1233780][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:21  ser  [1235511][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:23  ser  [1237237][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:24  ser  [1238962][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:26  ser  [1240689][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:28  ser  [1242414][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:30  ser  [1244140][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:31  ser  [1245865][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:33  ser  [1247591][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:35  ser  [1249315][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:37  ser  [1251046][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:38  ser  [1252773][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:40  ser  O6 Black","powered":true,"joined":false,"busy":false,"last_step":"start","preset":"daylapse_auto_1m","presets":["astro_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1254,"free_heap":51244,"littlefs_free":266240}
+2026-12-03 18:54:42  ser  [1256229][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:43  ser  [1257955][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:45  ser  [1259687][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:47  ser  [1261412][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:49  ser  [1263138][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:50  ser  [1264871][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:52  ser  [1266599][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:54  ser  [1268329][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:56  ser  [1270056][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:57  ser  [1271781][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:54:59  ser  [1273513][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:01  ser  [1275243][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:03  ser  [1276973][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:04  ser  [1278697][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:06  ser  [1280422][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:08  ser  [1282150][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:09  ser  [1283876][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:11  ser  [1285608][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:13  ser  [1287333][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:15  ser  [1289058][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:16  ser  [1290789][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:18  ser  [1292515][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:20  ser  [1294241][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:21  ser  [1295970][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:23  ser  [1297695][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:25  ser  [1299424][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:27  ser  [1301149][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:28  ser  [1302876][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:30  ser  },"battery_v":12.219,"schedule":{"valid":true,"source":"/schedule.json","next_start_utc":null},"camera":{"profile":"HERO6 Black","powered":true,"joined":false,"busy":false,"last_step":"start","preset":"daylapse_auto_1m","presets":["astro_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1304,"free_heap":51244,"littlefs_free":266240}
+2026-12-03 18:55:32  ser  [1306335][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:34  ser  [1308059][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:35  ser  [1309791][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:37  ser  [1311514][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:39  ser  [1313239][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:40  ser  [1314969][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:42  ser  [1316694][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:44  ser  [1318421][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:46  ser  [1320145][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:47  ser  [1321871][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:49  ser  [1323597][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:51  ser  [1325327][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:53  ser  [1327054][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:54  ser  [1328780][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:56  ser  [1330504][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:58  ser  [1332230][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:55:59  ser  [1333956][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:01  ser  [1335685][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:03  ser  [1337412][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:05  ser  [1339137][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:06  ser  [1340861][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:08  ser  [1342587][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:10  ser  [1344316][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:12  ser  [1346040][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:13  ser  [1347765][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:15  ser  [1349501][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:17  ser  [1351237][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:19  ser  o_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1352,"free_heap":51240,"littlefs_free":266240}
+2026-12-03 18:56:20  ser  [1354700][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:22  ser  [1356425][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:24  ser  [1358157][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:25  ser  [1359882][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:27  ser  [1361608][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:29  ser  [1363337][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:31  ser  [1365062][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:32  ser  [1366785][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:34  ser  [1368512][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:36  ser  [1370241][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:37  ser  [1371966][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:39  ser  [1373691][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:41  ser  [1375417][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:43  ser  [1377142][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:44  ser  [1378867][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:46  ser  [1380603][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:48  ser  [1382327][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:50  ser  [1384051][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:51  ser  [1385782][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:53  ser  [1387507][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:55  ser  [1389237][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:56  ser  [1390971][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:56:58  ser  [1392696][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:00  ser  [1394421][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:02  ser  [1396146][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:04  ser  [1397873][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:05  ser  53,"rtc_utc":1796353027,"rtc_lost_power":false,"rtc_temp_c":26,"gps":{"powered":false,"fix":false,"sats":0,"hdop":99},"battery_v":12.226,"schedule":{"valid":true,"source":"/schedule.json","next_start_utc":null},"camera":{"profile":"HERO6 Black","powered":true,"joined":false,"busy":false,"last_step":"start","preset":"daylapse_auto_1m","presets":["astro_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1399,"free_heap":51240,"littlefs_free":266240}
+2026-12-03 18:57:07  ser  [1401335][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:09  ser  [1403059][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:10  ser  [1404784][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:12  ser  [1406510][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:14  ser  [1408236][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:15  ser  [1409969][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:17  ser  [1411698][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:19  ser  [1413423][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:21  ser  [1415150][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:22  ser  [1416881][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:24  ser  [1418605][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:26  ser  Black","powered":true,"joined":false,"busy":false,"last_step":"start","preset":"daylapse_auto_1m","presets":["astro_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1420,"free_heap":51244,"littlefs_free":266240}
+2026-12-03 18:57:28  ser  [1422071][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:29  ser  [1423796][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:31  ser  [1425526][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:33  ser  [1427253][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:35  ser  [1428979][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:36  ser  [1430706][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:38  ser  [1432431][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:40  ser  [1434161][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:41  ser  [1435885][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:43  ser  [1437610][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:45  ser  [1439336][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:47  ser  [1441068][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:49  ser  [1442795][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:50  ser  [1444521][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:52  ser  [1446245][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:53  ser  [1447969][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:55  ser  [1449696][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:57  ser  [1451421][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:57:59  ser  [1453149][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:00  ser  [1454874][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:02  ser  [1456602][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:04  ser  [1458329][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:06  ser  [1460055][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:07  ser  [1461782][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:09  ser  [1463508][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:11  ser  [1465239][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:12  ser  [1466964][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:14  ser  [1468691][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:16  ser  [1470419][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:18  ser  [1472143][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:19  ser  [1473867][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:21  ser  [1475597][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:23  ser  [1477324][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:25  ser  [1479049][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:26  ser  [1480779][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:28  ser  [1482503][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:30  ser  [1484228][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:31  ser  [1485961][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:33  ser  [1487686][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:35  ser  [1489410][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:37  ser  [1491134][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:38  ser  r":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1492,"free_heap":51240,"littlefs_free":266240}
+2026-12-03 18:58:40  ser  se,"open_load":false,"standstill":false,"cs_actual":31,"mscnt":945,"microsteps":32},"guard":"","overshoot_deg":0.439453,"rtc_utc":1796353122,"rtc_lost_power":false,"rtc_temp_c":26,"gps":{"powered":false,"fix":false,"sats":0,"hdop":99},"battery_v":12.232,"schedule":{"valid":true,"source":"/schedule.json","next_start_utc":null},"camera":{"profile":"HERO6 Black","powered":true,"joined":false,"busy":false,"last_step":"start","preset":"daylapse_auto_1m","presets":["astro_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1494,"free_heap":51240,"littlefs_free":266240}
+2026-12-03 18:58:42  ser  [1496321][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:44  ser  [1498050][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:45  ser  [1499774][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:47  ser  [1501499][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:49  ser  [1503228][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:50  ser  [1504952][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:52  ser  [1506683][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:54  ser  [1508409][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:56  ser  [1510139][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:57  ser  [1511869][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:58:59  ser  [1513596][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:01  ser  [1515333][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:03  ser  [1517059][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:04  ser  [1518784][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:06  ser  [1520507][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:08  ser  [1522232][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:09  ser  [1523957][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:11  ser  [1525687][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:13  ser  [1527414][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:15  ser  [1529139][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:16  ser  [1530867][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:18  ser  [1532591][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:20  ser  [1534314][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:22  ser  [1536041][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:24  ser  [1537766][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:25  ser  [1539505][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:27  ser  [1541241][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:28  ser  [1542971][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:30  ser  [1544698][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:32  ser  [1546424][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:34  ser  [1548157][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:35  ser  [1549886][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:37  ser  [1551616][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:39  ser  [1553341][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:41  ser  [1555066][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:42  ser  [1556791][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:44  ser  [1558518][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:46  ser  [1560248][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:47  ser  [1561972][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:49  ser  [1563698][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:51  ser  [1565427][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:53  ser  [1567153][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:54  ser  [1568878][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:56  ser  [1570607][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 18:59:58  ser  [1572331][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:00  ser  [1574056][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:01  ser  [1575780][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:03  ser  [1577505][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:05  ser  [1579228][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:06  ser  [1580960][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:08  ser  [1582688][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:10  ser  [1584412][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:12  ser  [1586138][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:13  ser  [1587869][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:15  ser  [1589601][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:17  ser  [1591337][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:19  ser  [1593067][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:20  ser  [1594792][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:22  ser  [1596517][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:24  ser  [1598244][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:26  ser  [1599973][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:27  ser  [1601697][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:29  ser  [1603421][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:31  ser  [1605146][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:32  ser  [1606870][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:34  ser  [1608598][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:36  ser  [1610327][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:38  ser  [1612052][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:39  ser  [1613776][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:41  ser  [1615509][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:43  ser  [1617236][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:45  ser  [1618962][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:46  ser  [1620693][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:48  ser  [1622418][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:50  ser  [1624143][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:51  ser  [1625868][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:53  ser  [1627594][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:55  ser  [1629321][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:57  ser  [1631051][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:00:58  ser  [1632775][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:00  ser  [1634500][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:02  ser  [1636230][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:03  ser  [1637956][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:05  ser  20676743},"coils":false,"camera_discover":"ok","diag":null,"log_next":16,"pos_deg":4.520516968,"encoder_deg":4.590912,"encoder_err_deg":0.070394897,"encoder_raw":1987,"encoder_agc":35,"encoder_magnitude":2100,"encoder_magnet":"ok","encoder_map":true,"target_minus_actual_usteps":0,"driver_uart":true,"driver":{"ot":false,"otpw":false,"s2g":false,"s2vs":false,"open_load":false,"standstill":false,"cs_actual":31,"mscnt":404,"microsteps":32},"guard":"","overshoot_deg":0.439453,"rtc_utc":1796353268,"rtc_lost_power":false,"rtc_temp_c":26.5,"gps":{"powered":false,"fix":false,"sats":0,"hdop":99},"battery_v":12.252,"schedule":{"valid":true,"source":"/schedule.json","next_start_utc":null},"camera":{"profile":"HERO6 Black","powered":true,"joined":false,"busy":false,"last_step":"start","preset":"daylapse_auto_1m","presets":["astro_30s","timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1639,"free_heap":51244,"littlefs_free":266240}
+2026-12-03 19:01:07  ser  ree_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1641,"free_heap":51240,"littlefs_free":266240}
+2026-12-03 19:01:09  ser  [1643143][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:10  ser  [1644869][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:12  ser  [1646598][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:14  ser  [1648324][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:16  ser  [1650049][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:17  ser  [1651780][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:19  ser  [1653505][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:21  ser  [1655240][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:22  ser  [1656965][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:24  ser  [1658690][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:26  ser  [1660419][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:28  ser  [1662143][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:29  ser  [1663872][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:31  ser  [1665597][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:33  ser  [1667322][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:35  ser  [1669049][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:36  ser  [1670775][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:38  ser  [1672502][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:40  ser  [1674226][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:41  ser  [1675951][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:43  ser  [1677675][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:45  ser  [1679401][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:47  ser  [1681125][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:48  ser  [1682849][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:50  ser  [1684575][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:52  ser  [1686303][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:54  ser  [1688028][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:55  ser  [1689753][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:57  ser  [1691481][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:01:59  ser  [1693208][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:00  ser  ,"timelapse_20s_1m","daylapse_auto_1m"],"reachable":true,"asleep":false,"recording":true,"battery_pct":97,"sd_free_mb":57631,"wakes_by_wol":2,"wakes_by_rail":0,"ble":{"wake":true,"bonded":true,"ap_on_ok":2,"ap_on_fail":0,"last_error":""},"last_error":""},"radio":{"ssid":"","clients":0},"stay_awake":true,"uptime_s":1694,"free_heap":51240,"littlefs_free":266240}
+2026-12-03 19:02:02  ser  [1696663][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:04  ser  [1698388][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:06  ser  [1700118][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:07  ser  [1701844][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:09  ser  [1703572][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:11  ser  [1705303][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:13  ser  [1707029][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:14  ser  [1708760][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:16  ser  [1710485][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:18  ser  [1712210][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:19  ser  [1713942][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:21  ser  [1715668][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:23  ser  [1717395][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:25  ser  [1719119][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:26  ser  [1720842][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:28  ser  [1722567][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:30  ser  [1724292][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:32  ser  [1726017][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:33  ser  [1727741][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:35  ser  [1729467][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:37  ser  [1731197][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:38  ser  [1732922][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:40  ser  [1734645][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:42  ser  [1736379][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:44  ser  [1738104][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:45  ser  [1739833][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:47  ser  [1741558][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:49  ser  [1743283][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:51  ser  [1745008][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:52  ser  [1746735][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:54  ser  [1748461][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:56  ser  [1750186][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:57  ser  [1751912][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:02:59  ser  [1753640][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:01  ser  [1755365][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:03  ser  [1757091][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:04  ser  1796353386 [TRACK] stop time reached, 5.017 deg
+2026-12-03 19:03:04  ser  [1758822][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:05  fsm  03:03:06Z [TRACK] stop time reached, 5.017 deg
+2026-12-03 19:03:06  ser  [1760547][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:08  ser  [1762273][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:10  ser  [1763996][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:11  ser  [1765720][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:13  ser  [1767443][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:15  ser  [1769168][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:17  ser  [1770892][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:18  ser  [1772617][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:20  ser  [1774341][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:22  ser  [1776071][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:23  ser  [1777794][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 19:03:27  ser  ble: camera AP on (acknowledged) in 3092 ms
+2026-12-03 19:03:27  ser  [1781591][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 2 - AUTH_EXPIRE
+2026-12-03 19:03:28  ser  camera stop: ok
+2026-12-03 19:03:28  ser  [1782773][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-03 19:03:29  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 19:03:56  ser  1796353438 [REWIND] parked
+2026-12-03 19:03:56  ser  NIGHT REPORT {"day":0,"plan_start":1796352186,"plan_stop":1796353386,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796352186,"track_stop":1796353386,"max_div_deg":0.258,"min_battery_v":12.16,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
+2026-12-03 19:04:06  fsm  03:03:58Z [REWIND] parked
+2026-12-03 19:04:10  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 19:04:10  ser  1796353452 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 19:04:12  ser  ble: camera AP on (acknowledged) in 1478 ms
+2026-12-03 19:04:17  ser  camera discover: ok
+2026-12-03 19:04:17  ser  [1831251][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-03 19:04:17  ser  E (1835180) wifi:timeout when WiFi un-init, type=4
+2026-12-03 19:04:17  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 19:04:17  ser  1796353459 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 19:04:22  fsm  03:04:12Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 19:04:22  fsm  03:04:19Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 19:14:23  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 19:14:23  ser  1796354064 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 19:14:24  ser  ble: camera AP on (acknowledged) in 1636 ms
+2026-12-03 19:14:30  ser  camera discover: ok
+2026-12-03 19:14:30  ser  [2444201][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-03 19:14:30  ser  E (2448129) wifi:timeout when WiFi un-init, type=4
+2026-12-03 19:14:30  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 19:14:30  ser  1796354072 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 19:14:31  fsm  03:14:24Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 19:14:31  fsm  03:14:32Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 19:34:35  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 19:34:35  ser  1796355277 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 19:34:37  ser  ble: camera AP on (acknowledged) in 1884 ms
+2026-12-03 19:34:42  ser  camera discover: ok
+2026-12-03 19:34:42  ser  [3656621][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-03 19:34:42  ser  E (3660550) wifi:timeout when WiFi un-init, type=4
+2026-12-03 19:34:42  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 19:34:42  ser  1796355284 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 19:34:49  fsm  03:34:37Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 19:34:49  fsm  03:34:44Z [CONFIG_AP] camera discover done: /api/camera/dump

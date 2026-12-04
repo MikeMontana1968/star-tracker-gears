@@ -1,0 +1,7 @@
+﻿2026-12-03 19:04:09  bond soak: gaps 10, 20, 40, 60, 90, 120, 180, 240, 360, 480, 720 min; output C:\Users\mikem\claude\star-tracker-gears\firmware\tools\..\..\docs\calibration\camera\bond_soak_2026-12-03_1904.csv
+2026-12-03 19:04:22  probe after 0 min: ok  BLE ok 1 / failed 0  
+2026-12-03 19:04:22  next probe at 19:14 (gap 10 min)
+2026-12-03 19:14:34  probe after 10 min: ok  BLE ok 1 / failed 0  
+2026-12-03 19:14:34  next probe at 19:34 (gap 20 min)
+2026-12-03 19:34:46  probe after 20 min: ok  BLE ok 1 / failed 0  
+2026-12-03 19:34:46  next probe at 20:14 (gap 40 min)
