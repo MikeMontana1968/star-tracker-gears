@@ -350,7 +350,13 @@ regenerate.
     removed; profile verified. 20-min camera test 18:40: recording 30 s after
     the start, the AP dropped mid-record (as the HERO5), stop brought it back over
     BLE (3.1 s) and stopped, verified; completed, max div 0.258 deg. Bond soak
-    running from 19:04: docs/calibration/camera/bond_soak_2026-12-03_1904.*.
+    19:04-21:07: 4 probes, all ok (gaps up to 40 min), then stopped for a real
+    night (docs/calibration/camera/bond_soak_2026-12-03_1904.*). 21:09: the
+    HERO6 woke from FULLY OFF over BLE in 12 s (camera screen confirmed on).
+    Night Dec 4 00:00-08:00 PST, sidereal from park, preset night_timelapse
+    (shutter 30 s, interval auto; in the device profile), camera off on wall power
+    until the 23:50 BLE wake (~2 h 40 after the last contact); the 08:00 stop
+    needs BLE after 8 h of recording.
 30. **DEFERRED until after field trials: GPS warm-start aiding (noted 2026-11-29).**
     Today the firmware only reads NMEA; nothing is sent to the NEO-6M, so any
     "hot fix" is the module's own battery-backed RAM -- and the GY-NEO6MV2's

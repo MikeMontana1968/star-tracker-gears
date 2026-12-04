@@ -599,3 +599,28 @@
 2026-12-03 19:34:42  ser  1796355284 [CONFIG_AP] camera discover done: /api/camera/dump
 2026-12-03 19:34:49  fsm  03:34:37Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
 2026-12-03 19:34:49  fsm  03:34:44Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 20:14:48  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 20:14:48  ser  1796357690 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 20:14:50  ser  ble: camera AP on (acknowledged) in 1687 ms
+2026-12-03 20:14:55  ser  camera discover: ok
+2026-12-03 20:14:55  ser  [6069488][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-03 20:14:55  ser  E (6073417) wifi:timeout when WiFi un-init, type=4
+2026-12-03 20:14:55  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 20:14:55  ser  1796357698 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 20:14:55  fsm  04:14:50Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 20:14:55  fsm  04:14:58Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 21:07:21  ser  camera profile stored: HERO6 Black, ssid 'HERO6 Black'
+2026-12-03 21:07:28  ser  1796360850 [CONFIG_AP] manual move to 0.000 deg
+2026-12-03 21:07:28  ser  1796360850 [CONFIG_AP] manual move arrived, -0.000 deg
+2026-12-03 21:07:43  fsm  05:07:30Z [CONFIG_AP] manual move to 0.000 deg
+2026-12-03 21:07:43  fsm  05:07:30Z [CONFIG_AP] manual move arrived, -0.000 deg
+2026-12-03 21:09:08  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 21:09:08  ser  1796360950 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 21:09:13  ser  ble: camera AP on (acknowledged) in 5226 ms
+2026-12-03 21:09:14  fsm  05:09:10Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-03 21:09:19  ser  camera discover: ok
+2026-12-03 21:09:19  ser  [9333108][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-03 21:09:19  ser  E (9337037) wifi:timeout when WiFi un-init, type=4
+2026-12-03 21:09:19  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-03 21:09:19  ser  1796360961 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 21:09:29  fsm  05:09:21Z [CONFIG_AP] camera discover done: /api/camera/dump

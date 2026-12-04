@@ -5,3 +5,6 @@
 2026-12-03 19:14:34  next probe at 19:34 (gap 20 min)
 2026-12-03 19:34:46  probe after 20 min: ok  BLE ok 1 / failed 0  
 2026-12-03 19:34:46  next probe at 20:14 (gap 40 min)
+2026-12-03 20:14:59  probe after 40 min: ok  BLE ok 1 / failed 0  
+2026-12-03 20:14:59  next probe at 21:14 (gap 60 min)
+2026-12-03 21:07:00  STOP file: ending
