@@ -1,6 +1,6 @@
 # RESUME — where this stands and what is next
 
-Last touched 2026-12-03 (latest: note 31, camera BLE bond + HERO6 test plan).
+Last touched 2026-12-04 (latest: note 31, HERO6 overnight passed: keeps the BLE bond).
 
 > **PCB FROZEN — Rev C Gerbers were sent to the fab house (2026-10-01).**
 > Do NOT modify `hardware/star_tracker_ctrl/`, `design.py`, `gen_board.py`,
@@ -357,6 +357,13 @@ regenerate.
     (shutter 30 s, interval auto; in the device profile), camera off on wall power
     until the 23:50 BLE wake (~2 h 40 after the last contact); the 08:00 stop
     needs BLE after 8 h of recording.
+    **Result: PASSED -- the HERO6 keeps the bond.** 23:50 BLE wake from off ok
+    (6.0 s AP-on), recording by 23:50:19; recorded all night (~1.9 GB); 08:00 stop
+    over BLE ok (2.1 s), verified; no retries, ble_fail 0. Tracking completed
+    0 -> 120.33 deg, max div 0.698 deg, 1 warning (divergence 0.50 at 01:56),
+    parked 08:09 with the encoder at 0.00 (the -0.75 offset is gone). No status
+    samples were teed during tracking, so how the divergence grew is unknown: log
+    them next night. The HERO6 is the deployment camera; BLE wake stays.
 30. **DEFERRED until after field trials: GPS warm-start aiding (noted 2026-11-29).**
     Today the firmware only reads NMEA; nothing is sent to the NEO-6M, so any
     "hot fix" is the module's own battery-backed RAM -- and the GY-NEO6MV2's

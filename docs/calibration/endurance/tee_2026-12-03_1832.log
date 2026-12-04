@@ -624,3 +624,39 @@
 2026-12-03 21:09:19  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
 2026-12-03 21:09:19  ser  1796360961 [CONFIG_AP] camera discover done: /api/camera/dump
 2026-12-03 21:09:29  fsm  05:09:21Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-03 23:50:02  ser  1796370604 [CONFIG_AP] a scheduled night is due: leaving config
+2026-12-03 23:50:02  ser  radio: off
+2026-12-03 23:50:02  ser  1796370604 [IDLE] night 1796371200..1796400000 from 0.00 deg
+2026-12-03 23:50:02  ser  E (18980334) wifi:timeout when WiFi un-init, type=4
+2026-12-03 23:50:02  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-03 23:50:04  ser  [18978207][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-03 23:50:09  fsm  07:50:04Z [CONFIG_AP] a scheduled night is due: leaving config
+2026-12-03 23:50:09  fsm  07:50:04Z [IDLE] night 1796371200..1796400000 from 0.00 deg
+2026-12-03 23:50:11  ser  ble: camera AP on (acknowledged) in 5981 ms
+2026-12-03 23:50:14  ser  camera wake: ok
+2026-12-03 23:50:19  ser  camera config: ok
+2026-12-03 23:50:19  ser  camera start: ok
+2026-12-03 23:50:19  ser  1796370621 [CAM_START] camera recording
+2026-12-03 23:50:24  fsm  07:50:21Z [CAM_START] camera recording
+2026-12-03 23:59:58  ser  1796371200 [WAIT_START] tracking from -0.000 deg
+2026-12-04 00:00:02  fsm  08:00:00Z [WAIT_START] tracking from -0.000 deg
+2026-12-04 00:00:20  ser  [19594244][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 3 - AUTH_LEAVE
+2026-12-04 00:00:20  ser  [19594281][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 202 - AUTH_FAIL
+2026-12-04 01:56:39  ser  1796378201 [TRACK] divergence 0.50 deg
+2026-12-04 01:56:48  fsm  09:56:41Z [TRACK] divergence 0.50 deg
+2026-12-04 07:59:59  ser  1796400000 [TRACK] stop time reached, 120.332 deg
+2026-12-04 08:00:00  fsm  16:00:00Z [TRACK] stop time reached, 120.332 deg
+2026-12-04 08:00:21  ser  ble: camera AP on (acknowledged) in 2149 ms
+2026-12-04 08:00:22  ser  [48396702][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-04 08:00:25  ser  camera stop: ok
+2026-12-04 08:00:25  ser  [48399004][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-04 08:00:25  ser  radio: off
+2026-12-04 08:00:25  ser  E (48402933) wifi:timeout when WiFi un-init, type=4
+2026-12-04 08:09:37  ser  1796400579 [REWIND] parked
+2026-12-04 08:09:37  ser  NIGHT REPORT {"day":20790,"plan_start":1796371200,"plan_stop":1796400000,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796371200,"track_stop":1796400000,"max_div_deg":0.698,"min_battery_v":12.14,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":1,"resumes":0,"fallback":0,"test":false}
+2026-12-04 08:09:38  ser  1796400580 [IDLE] nothing scheduled
+2026-12-04 08:09:38  ser  1796400580 [IDLE] sleep, wake at 1796422180
+2026-12-04 08:09:38  ser  (stay-awake: holding until 1796422180 or the button, then restarting)
+2026-12-04 08:09:39  fsm  16:09:39Z [REWIND] parked
+2026-12-04 08:09:39  fsm  16:09:40Z [IDLE] nothing scheduled
+2026-12-04 08:09:39  fsm  16:09:40Z [IDLE] sleep, wake at 1796422180
