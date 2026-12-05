@@ -1,0 +1,28 @@
+2026-12-04 20:07:23  fsm  04:58:13Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-04 20:07:23  fsm  04:58:13Z [BOOT] position moved while asleep: saved 0.000, encoder -31.025 deg
+2026-12-04 20:07:23  fsm  04:58:22Z [HOME] FAULT: home move stopped short
+2026-12-04 20:07:23  fsm  04:58:22Z [FAULT] sleep, wake on button only 0
+2026-12-04 20:08:59  ser  restarting into CONFIG_AP
+2026-12-04 20:08:59  ser  ets Jul 29 2019 12:21:46
+2026-12-04 20:08:59  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-04 20:08:59  ser  configsip: 0, SPIWP:0xee
+2026-12-04 20:08:59  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-04 20:08:59  ser  mode:DIO, clock div:2
+2026-12-04 20:08:59  ser  load:0x3fff0030,len:1184
+2026-12-04 20:08:59  ser  load:0x40078000,len:13232
+2026-12-04 20:08:59  ser  load:0x40080400,len:3028
+2026-12-04 20:08:59  ser  entry 0x400805e4
+2026-12-04 20:08:59  ser  === star tracker :: night FSM ===
+2026-12-04 20:08:59  ser  schedule: /schedule.json (1 nights listed)
+2026-12-04 20:08:59  ser  camera profile: HERO6 Black, ssid 'HERO6 Black', 10 settings
+2026-12-04 20:09:00  ser  camera BLE: paired
+2026-12-04 20:09:00  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-04 20:09:00  ser  1796443738 [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-04 20:09:00  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-04 20:09:00  ser  state CONFIG_AP  fault home failed  utc 12-05 04:08Z  STAY-AWAKE
+2026-12-04 20:09:00  ser  pos -31.6406 deg  enc -31.6406 (map)  1/8  guard ''  vbat 12.23 V  schedule /schedule.json
+2026-12-04 20:09:25  fsm  04:08:58Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-04 20:09:30  ser  1796443769 [CONFIG_AP] manual move to 0.000 deg
+2026-12-04 20:09:40  fsm  04:09:29Z [CONFIG_AP] manual move to 0.000 deg
+2026-12-04 20:11:55  ser  1796443913 [CONFIG_AP] manual move arrived, 0.000 deg
+2026-12-04 20:11:58  fsm  04:11:53Z [CONFIG_AP] manual move arrived, 0.000 deg

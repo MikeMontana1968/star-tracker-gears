@@ -660,3 +660,5 @@
 2026-12-04 08:09:39  fsm  16:09:39Z [REWIND] parked
 2026-12-04 08:09:39  fsm  16:09:40Z [IDLE] nothing scheduled
 2026-12-04 08:09:39  fsm  16:09:40Z [IDLE] sleep, wake at 1796422180
+2026-12-04 09:12:45  ser  GUARD driver reset: re-seeding the counter from the encoder
+2026-12-04 09:12:46  ser  GUARD driver reset: re-seeding the counter from the encoder

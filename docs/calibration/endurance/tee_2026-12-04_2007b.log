@@ -1,0 +1,61 @@
+2026-12-04 20:12:26  ser  GPS power ON (fix takes ~30 s warm, minutes cold; needs sky)
+2026-12-04 20:12:35  fsm  04:08:58Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-04 20:12:35  fsm  04:09:29Z [CONFIG_AP] manual move to 0.000 deg
+2026-12-04 20:12:35  fsm  04:11:53Z [CONFIG_AP] manual move arrived, 0.000 deg
+2026-12-04 20:16:34  ser  gps ON  bytes 52748  rmc 249 gga 249 bad 0  status V  q 0 sats 0 hdop 100.0  0.00000 0.00000  utc -
+2026-12-04 20:16:43  ser  GPS power off
+2026-12-04 20:17:20  ser  1796444238 [CONFIG_AP] fault cleared from the web UI
+2026-12-04 20:17:24  ser  1796444242 [CONFIG_AP] diag repeat: base 0.000, out +5.000, 4 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-04 20:17:24  fsm  04:17:18Z [CONFIG_AP] fault cleared from the web UI
+2026-12-04 20:17:24  fsm  04:17:22Z [CONFIG_AP] diag repeat: base 0.000, out +5.000, 4 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-04 20:18:03  ser  1796444280 [CONFIG_AP] diag out 1/4: encoder moved 5.311 for 5.000 (+0.311 deg)
+2026-12-04 20:18:10  fsm  04:18:00Z [CONFIG_AP] diag out 1/4: encoder moved 5.311 for 5.000 (+0.311 deg)
+2026-12-04 20:18:30  ser  1796444309 [CONFIG_AP] diag back 1/4: return error +300.0 arcsec
+2026-12-04 20:18:40  fsm  04:18:29Z [CONFIG_AP] diag back 1/4: return error +300.0 arcsec
+2026-12-04 20:18:54  ser  1796444333 [CONFIG_AP] diag out 2/4: encoder moved 5.311 for 5.000 (+0.311 deg)
+2026-12-04 20:18:56  fsm  04:18:53Z [CONFIG_AP] diag out 2/4: encoder moved 5.311 for 5.000 (+0.311 deg)
+2026-12-04 20:19:22  ser  1796444361 [CONFIG_AP] diag back 2/4: return error +300.0 arcsec
+2026-12-04 20:19:27  fsm  04:19:21Z [CONFIG_AP] diag back 2/4: return error +300.0 arcsec
+2026-12-04 20:19:45  ser  1796444384 [CONFIG_AP] diag out 3/4: encoder moved 5.311 for 5.000 (+0.311 deg)
+2026-12-04 20:19:57  fsm  04:19:44Z [CONFIG_AP] diag out 3/4: encoder moved 5.311 for 5.000 (+0.311 deg)
+2026-12-04 20:20:13  ser  1796444412 [CONFIG_AP] diag back 3/4: return error +300.0 arcsec
+2026-12-04 20:20:28  fsm  04:20:12Z [CONFIG_AP] diag back 3/4: return error +300.0 arcsec
+2026-12-04 20:20:37  ser  1796444436 [CONFIG_AP] diag out 4/4: encoder moved 5.311 for 5.000 (+0.311 deg)
+2026-12-04 20:20:43  fsm  04:20:36Z [CONFIG_AP] diag out 4/4: encoder moved 5.311 for 5.000 (+0.311 deg)
+2026-12-04 20:21:05  ser  1796444464 [CONFIG_AP] diag back 4/4: return error +300.0 arcsec
+2026-12-04 20:21:05  ser  1796444464 [CONFIG_AP] diag repeat: done: return +300" mean, 0" sd, 300" max
+2026-12-04 20:21:14  fsm  04:21:04Z [CONFIG_AP] diag back 4/4: return error +300.0 arcsec
+2026-12-04 20:21:14  fsm  04:21:04Z [CONFIG_AP] diag repeat: done: return +300" mean, 0" sd, 300" max
+2026-12-04 20:21:17  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-04 20:21:17  ser  1796444476 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-04 20:21:23  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-04 20:21:29  fsm  04:21:16Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-04 20:21:29  ser  ble: camera AP on try 1 failed: camera not reachable over BLE
+2026-12-04 20:21:39  ser  E NimBLEClient: Connect timeout - no response
+2026-12-04 20:21:45  ser  ble: camera AP on try 2 failed: camera not reachable over BLE
+2026-12-04 20:21:51  ser  ble: camera AP on (acknowledged) in 33140 ms
+2026-12-04 20:21:56  ser  camera discover: ok
+2026-12-04 20:21:56  ser  [776667][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-04 20:21:56  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-04 20:21:56  ser  1796444515 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-04 20:21:59  fsm  04:21:55Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-04 20:22:10  ser  1796444528 [CONFIG_AP] night 1796444708..1796444948 from 0.00 deg
+2026-12-04 20:22:10  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-04 20:22:13  ser  [793798][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-04 20:22:14  ser  ble: camera AP on (acknowledged) in 1578 ms
+2026-12-04 20:22:15  fsm  04:22:08Z [CONFIG_AP] night 1796444708..1796444948 from 0.00 deg
+2026-12-04 20:22:18  ser  camera wake: ok
+2026-12-04 20:22:20  ser  camera config: ok
+2026-12-04 20:22:20  ser  camera start: ok
+2026-12-04 20:22:20  ser  1796444539 [CAM_START] camera recording
+2026-12-04 20:22:30  fsm  04:22:19Z [CAM_START] camera recording
+2026-12-04 20:25:09  ser  1796444708 [WAIT_START] tracking from 0.000 deg
+2026-12-04 20:25:17  fsm  04:25:08Z [WAIT_START] tracking from 0.000 deg
+2026-12-04 20:29:10  ser  1796444948 [TRACK] stop time reached, 1.008 deg
+2026-12-04 20:29:21  fsm  04:29:08Z [TRACK] stop time reached, 1.008 deg
+2026-12-04 20:29:27  ser  camera stop: ok
+2026-12-04 20:29:27  ser  [1227441][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-04 20:29:27  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-04 20:29:36  ser  1796444974 [REWIND] parked
+2026-12-04 20:29:36  ser  NIGHT REPORT {"day":0,"plan_start":1796444708,"plan_stop":1796444948,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796444708,"track_stop":1796444948,"max_div_deg":0.167,"min_battery_v":12.18,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
+2026-12-04 20:29:36  fsm  04:29:34Z [REWIND] parked

@@ -253,14 +253,15 @@ def make_handler(board):
         def do_POST(self):
             if self.path.startswith("/bridge/console"):
                 # a few whole console commands, for test scripts: A = restart into CONFIG_AP
-                # (the boot HOME re-seeds from the encoder), Z = restart, s/g/r = reports
+                # (the boot HOME re-seeds from the encoder), Z = restart, s/g/r = reports,
+                # G on / G off = GPS power by hand (IDLE / CONFIG_AP / FAULT only)
                 n = int(self.headers.get("Content-Length") or 0)
                 try:
                     line = json.loads(self.rfile.read(n).decode("utf-8") or "{}").get("line", "")
                 except ValueError:
                     line = ""
-                if line not in ("A", "Z", "s", "g", "r"):
-                    return self._send(400, json.dumps({"ok": False, "error": "line must be one of A Z s g r"}))
+                if line not in ("A", "Z", "s", "g", "r", "G on", "G off"):
+                    return self._send(400, json.dumps({"ok": False, "error": "line must be one of A Z s g r, G on, G off"}))
                 return self._send(*board.raw(line))
             self._api() if self.path.startswith("/api/") else self._send(404, "", "text/plain")
 
