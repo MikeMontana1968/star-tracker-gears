@@ -88,6 +88,7 @@ class GoPro {
   bool waitAwake(uint64_t until);
   bool awakeNow();
   bool waitRecording(bool want, uint32_t within_ms);
+  bool bleStop();                // the shutter off over BLE, if bonded (unverified)
   bool cmd(const char *path);
   app::Op apply(const Setting *s, int n);
   app::Op readBack(const Setting *s, int n, const Preset *overrides = nullptr);

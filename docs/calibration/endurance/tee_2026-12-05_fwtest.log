@@ -1,0 +1,189 @@
+2026-12-05 08:30:43  ser  restarting into CONFIG_AP
+2026-12-05 08:30:43  ser  ets Jul 29 2019 12:21:46
+2026-12-05 08:30:43  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-05 08:30:43  ser  configsip: 0, SPIWP:0xee
+2026-12-05 08:30:43  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-05 08:30:43  ser  mode:DIO, clock div:2
+2026-12-05 08:30:43  ser  load:0x3fff0030,len:1184
+2026-12-05 08:30:43  ser  load:0x40078000,len:13232
+2026-12-05 08:30:43  ser  load:0x40080400,len:3028
+2026-12-05 08:30:43  ser  entry 0x400805e4
+2026-12-05 08:30:44  ser  === star tracker :: night FSM ===
+2026-12-05 08:30:44  ser  schedule: /schedule.json (1 nights listed)
+2026-12-05 08:30:44  ser  camera profile: HERO6 Black, ssid 'HERO6 Black', 10 settings
+2026-12-05 08:30:44  ser  camera BLE: paired
+2026-12-05 08:30:44  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-05 08:30:44  ser  1796488243 [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-05 08:30:45  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-05 08:30:45  ser  state CONFIG_AP  fault none  utc 12-05 16:30Z  STAY-AWAKE
+2026-12-05 08:30:45  ser  pos 0.0000 deg  enc 0.0000 (map)  1/8  guard ''  vbat 12.28 V  schedule /schedule.json
+2026-12-05 08:30:45  fsm  16:30:43Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-05 08:31:02  ser  1796488261 [CONFIG_AP] night 1796488441..1796488621 from 0.00 deg
+2026-12-05 08:31:07  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-05 08:31:09  ser  [ 25011][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-05 08:31:11  ser  ble: camera AP on (acknowledged) in 1576 ms
+2026-12-05 08:31:14  ser  camera wake: ok
+2026-12-05 08:31:15  fsm  16:31:01Z [CONFIG_AP] night 1796488441..1796488621 from 0.00 deg
+2026-12-05 08:31:17  ser  camera config: ok
+2026-12-05 08:31:17  ser  camera start: ok
+2026-12-05 08:31:17  ser  1796488276 [CAM_START] camera recording
+2026-12-05 08:31:17  ser  [ 33578][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-05 08:31:17  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-05 08:31:30  fsm  16:31:16Z [CAM_START] camera recording
+2026-12-05 08:34:02  ser  1796488441 [WAIT_START] tracking from 0.000 deg
+2026-12-05 08:34:03  fsm  16:34:01Z [WAIT_START] tracking from 0.000 deg
+2026-12-05 08:37:03  ser  1796488621 [TRACK] stop time reached, 0.754 deg
+2026-12-05 08:37:03  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-05 08:37:03  ser  [379123][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 203 - ASSOC_FAIL
+2026-12-05 08:37:04  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-05 08:37:06  fsm  16:37:01Z [TRACK] stop time reached, 0.754 deg
+2026-12-05 08:37:11  ser  ble: camera AP on (acknowledged) in 8693 ms
+2026-12-05 08:37:15  ser  camera stop: ok
+2026-12-05 08:37:15  ser  [391141][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-05 08:37:15  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-05 08:37:23  ser  1796488641 [REWIND] parked
+2026-12-05 08:37:23  ser  NIGHT REPORT {"day":0,"plan_start":1796488441,"plan_stop":1796488621,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796488441,"track_stop":1796488621,"max_div_deg":0.305,"min_battery_v":12.13,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
+2026-12-05 08:37:32  ser  1796488650 [CONFIG_AP] night 1796488830..1796489430 from 0.00 deg
+2026-12-05 08:37:32  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-05 08:37:35  ser  [410922][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-05 08:37:36  fsm  16:37:21Z [REWIND] parked
+2026-12-05 08:37:36  fsm  16:37:30Z [CONFIG_AP] night 1796488830..1796489430 from 0.00 deg
+2026-12-05 08:37:37  ser  ble: camera AP on (acknowledged) in 2493 ms
+2026-12-05 08:37:42  ser  camera wake: ok
+2026-12-05 08:37:48  ser  camera config: ok
+2026-12-05 08:37:49  ser  camera start: ok
+2026-12-05 08:37:49  ser  1796488666 [CAM_START] camera recording
+2026-12-05 08:37:49  ser  [424906][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-05 08:37:49  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-05 08:37:51  fsm  16:37:46Z [CAM_START] camera recording
+2026-12-05 08:40:31  ser  1796488830 [WAIT_START] tracking from -0.000 deg
+2026-12-05 08:40:39  fsm  16:40:30Z [WAIT_START] tracking from -0.000 deg
+2026-12-05 08:41:20  ser  1796488878 [TRACK] HALT: halted from the web UI
+2026-12-05 08:41:20  ser  NIGHT REPORT {"day":0,"plan_start":1796488830,"plan_stop":1796489430,"start_deg":0.000,"outcome":"safe_stopped","reason":"halted from the web UI","track_start":1796488830,"track_stop":1796488878,"max_div_deg":0.197,"min_battery_v":12.15,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
+2026-12-05 08:41:20  ser  1796488878 [TRACK] stopping the camera before its rail goes off
+2026-12-05 08:41:20  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-05 08:41:24  ser  ble: camera AP on (acknowledged) in 4210 ms
+2026-12-05 08:41:24  ser  [640483][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-05 08:41:25  fsm  16:41:18Z [TRACK] HALT: halted from the web UI
+2026-12-05 08:41:25  fsm  16:41:18Z [TRACK] stopping the camera before its rail goes off
+2026-12-05 08:41:37  ser  camera stop: ok
+2026-12-05 08:41:37  ser  [653714][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-05 08:41:38  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-05 08:41:38  ser  1796488896 [CONFIG_AP] camera stop after the halt: ok
+2026-12-05 08:41:40  fsm  16:41:36Z [CONFIG_AP] camera stop after the halt: ok
+2026-12-05 08:41:44  ser  1796488902 [CONFIG_AP] manual move to 0.000 deg
+2026-12-05 08:41:49  ser  1796488908 [CONFIG_AP] manual move arrived, -0.000 deg
+2026-12-05 08:41:55  fsm  16:41:42Z [CONFIG_AP] manual move to 0.000 deg
+2026-12-05 08:41:55  fsm  16:41:48Z [CONFIG_AP] manual move arrived, -0.000 deg
+2026-12-05 09:29:26  ser  === star tracker :: night FSM ===
+2026-12-05 09:29:26  ser  schedule: /schedule.json (1 nights listed)
+2026-12-05 09:29:26  ser  camera profile: HERO6 Black, ssid 'HERO6 Black', 10 settings
+2026-12-05 09:29:27  ser  camera BLE: paired
+2026-12-05 09:29:27  ser  wake: power-on/reset   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-05 09:29:27  ser  1796491765 [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-05 09:29:27  ser  state HOME  fault none  utc 12-05 17:29Z  STAY-AWAKE
+2026-12-05 09:29:27  ser  pos 0.4091 deg  enc 0.4091 (map)  1/8  guard ''  vbat 12.36 V  schedule /schedule.json
+2026-12-05 09:29:36  ser  restarting into CONFIG_AP
+2026-12-05 09:29:36  ser  ets Jul 29 2019 12:21:46
+2026-12-05 09:29:36  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-05 09:29:36  ser  configsip: 0, SPIWP:0xee
+2026-12-05 09:29:36  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-05 09:29:36  ser  mode:DIO, clock div:2
+2026-12-05 09:29:36  ser  load:0x3fff0030,len:1184
+2026-12-05 09:29:36  ser  load:0x40078000,len:13232
+2026-12-05 09:29:36  ser  load:0x40080400,len:3028
+2026-12-05 09:29:36  ser  entry 0x400805e4
+2026-12-05 09:29:37  ser  === star tracker :: night FSM ===
+2026-12-05 09:29:37  ser  schedule: /schedule.json (1 nights listed)
+2026-12-05 09:29:37  ser  camera profile: HERO6 Black, ssid 'HERO6 Black', 10 settings
+2026-12-05 09:29:37  ser  camera BLE: paired
+2026-12-05 09:29:37  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-05 09:29:37  ser  1796491776 [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-05 09:29:37  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-05 09:29:37  ser  state CONFIG_AP  fault none  utc 12-05 17:29Z  STAY-AWAKE
+2026-12-05 09:29:37  ser  pos -0.0455 deg  enc -0.0455 (map)  1/8  guard ''  vbat 12.24 V  schedule /schedule.json
+2026-12-05 09:29:41  fsm  17:29:36Z [BOOT] site from the GPS fix kept: 32.9303, -117.1348
+2026-12-05 09:29:54  ser  1796491793 [CONFIG_AP] diag repeat: base 0.000, out +5.000, 4 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 09:29:56  fsm  17:29:53Z [CONFIG_AP] diag repeat: base 0.000, out +5.000, 4 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 09:30:33  ser  1796491831 [CONFIG_AP] diag out 1/4: encoder moved 5.000 for 5.000 (+0.000 deg)
+2026-12-05 09:30:42  fsm  17:30:31Z [CONFIG_AP] diag out 1/4: encoder moved 5.000 for 5.000 (+0.000 deg)
+2026-12-05 09:31:01  ser  1796491859 [CONFIG_AP] diag back 1/4: return error +654.6 arcsec
+2026-12-05 09:31:12  fsm  17:30:59Z [CONFIG_AP] diag back 1/4: return error +654.6 arcsec
+2026-12-05 09:31:24  ser  1796491883 [CONFIG_AP] diag out 2/4: encoder moved 5.000 for 5.000 (+0.000 deg)
+2026-12-05 09:31:27  fsm  17:31:23Z [CONFIG_AP] diag out 2/4: encoder moved 5.000 for 5.000 (+0.000 deg)
+2026-12-05 09:31:52  ser  1796491911 [CONFIG_AP] diag back 2/4: return error +981.8 arcsec
+2026-12-05 09:31:58  fsm  17:31:51Z [CONFIG_AP] diag back 2/4: return error +981.8 arcsec
+2026-12-05 09:32:16  ser  1796491934 [CONFIG_AP] diag out 3/4: encoder moved 5.000 for 5.000 (+0.000 deg)
+2026-12-05 09:32:28  fsm  17:32:14Z [CONFIG_AP] diag out 3/4: encoder moved 5.000 for 5.000 (+0.000 deg)
+2026-12-05 09:32:44  ser  1796491962 [CONFIG_AP] diag back 3/4: return error +981.8 arcsec
+2026-12-05 09:32:59  fsm  17:32:42Z [CONFIG_AP] diag back 3/4: return error +981.8 arcsec
+2026-12-05 09:33:07  ser  1796491986 [CONFIG_AP] diag out 4/4: encoder moved 5.000 for 5.000 (+0.000 deg)
+2026-12-05 09:33:14  fsm  17:33:06Z [CONFIG_AP] diag out 4/4: encoder moved 5.000 for 5.000 (+0.000 deg)
+2026-12-05 09:33:35  ser  1796492014 [CONFIG_AP] diag back 4/4: return error +981.8 arcsec
+2026-12-05 09:33:35  ser  1796492014 [CONFIG_AP] diag repeat: done: return +900" mean, 164" sd, 982" max
+2026-12-05 09:33:44  fsm  17:33:34Z [CONFIG_AP] diag back 4/4: return error +981.8 arcsec
+2026-12-05 09:33:44  fsm  17:33:34Z [CONFIG_AP] diag repeat: done: return +900" mean, 164" sd, 982" max
+2026-12-05 11:37:06  fsm  17:53:30Z [CONFIG_AP] diag wiggle: base 44.000, out +2.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  17:53:55Z [CONFIG_AP] diag out 1/1: encoder moved 2.063 for 2.000 (+0.063 deg)
+2026-12-05 11:37:06  fsm  17:54:09Z [CONFIG_AP] diag back 1/1: return error +981.8 arcsec
+2026-12-05 11:37:06  fsm  17:54:09Z [CONFIG_AP] diag wiggle: done: return +982" mean, 0" sd, 982" max
+2026-12-05 11:37:06  fsm  17:54:15Z [CONFIG_AP] manual move to 45.500 deg
+2026-12-05 11:37:06  fsm  17:54:22Z [CONFIG_AP] manual move arrived, 45.500 deg
+2026-12-05 11:37:06  fsm  17:54:30Z [CONFIG_AP] diag wiggle: base 45.500, out +2.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  17:54:55Z [CONFIG_AP] diag out 1/1: encoder moved 1.825 for 2.000 (-0.175 deg)
+2026-12-05 11:37:06  fsm  17:55:09Z [CONFIG_AP] diag back 1/1: return error +654.6 arcsec
+2026-12-05 11:37:06  fsm  17:55:09Z [CONFIG_AP] diag wiggle: done: return +655" mean, 0" sd, 655" max
+2026-12-05 11:37:06  fsm  17:55:15Z [CONFIG_AP] manual move to 47.000 deg
+2026-12-05 11:37:06  fsm  17:55:22Z [CONFIG_AP] manual move arrived, 47.000 deg
+2026-12-05 11:37:06  fsm  17:55:30Z [CONFIG_AP] diag wiggle: base 47.000, out +2.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  17:55:55Z [CONFIG_AP] diag out 1/1: encoder moved 1.923 for 2.000 (-0.077 deg)
+2026-12-05 11:37:06  fsm  17:56:09Z [CONFIG_AP] diag back 1/1: return error +277.0 arcsec
+2026-12-05 11:37:06  fsm  17:56:09Z [CONFIG_AP] diag wiggle: done: return +277" mean, 0" sd, 277" max
+2026-12-05 11:37:06  fsm  17:56:15Z [CONFIG_AP] manual move to 48.500 deg
+2026-12-05 11:37:06  fsm  17:56:22Z [CONFIG_AP] manual move arrived, 48.500 deg
+2026-12-05 11:37:06  fsm  17:56:30Z [CONFIG_AP] diag wiggle: base 48.500, out +2.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  17:56:55Z [CONFIG_AP] diag out 1/1: encoder moved 2.091 for 2.000 (+0.091 deg)
+2026-12-05 11:37:06  fsm  17:57:09Z [CONFIG_AP] diag back 1/1: return error +654.6 arcsec
+2026-12-05 11:37:06  fsm  17:57:09Z [CONFIG_AP] diag wiggle: done: return +655" mean, 0" sd, 655" max
+2026-12-05 11:37:06  fsm  17:57:15Z [CONFIG_AP] manual move to 90.000 deg
+2026-12-05 11:37:06  fsm  18:00:25Z [CONFIG_AP] manual move arrived, 90.000 deg
+2026-12-05 11:37:06  fsm  18:00:33Z [CONFIG_AP] diag wiggle: base 90.000, out +2.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  18:00:58Z [CONFIG_AP] diag out 1/1: encoder moved 2.000 for 2.000 (+0.000 deg)
+2026-12-05 11:37:06  fsm  18:01:13Z [CONFIG_AP] diag back 1/1: return error +0.0 arcsec
+2026-12-05 11:37:06  fsm  18:01:13Z [CONFIG_AP] diag wiggle: done: return +0" mean, 0" sd, 0" max
+2026-12-05 11:37:06  fsm  18:01:18Z [CONFIG_AP] manual move to 135.000 deg
+2026-12-05 11:37:06  fsm  18:04:43Z [CONFIG_AP] manual move arrived, 135.000 deg
+2026-12-05 11:37:06  fsm  18:04:52Z [CONFIG_AP] diag wiggle: base 135.000, out +2.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  18:05:17Z [CONFIG_AP] diag out 1/1: encoder moved 1.917 for 2.000 (-0.083 deg)
+2026-12-05 11:37:06  fsm  18:05:31Z [CONFIG_AP] diag back 1/1: return error +0.0 arcsec
+2026-12-05 11:37:06  fsm  18:05:31Z [CONFIG_AP] diag wiggle: done: return +0" mean, 0" sd, 0" max
+2026-12-05 11:37:06  fsm  18:05:37Z [CONFIG_AP] manual move to 178.000 deg
+2026-12-05 11:37:06  fsm  18:08:53Z [CONFIG_AP] manual move arrived, 178.000 deg
+2026-12-05 11:37:06  fsm  18:09:01Z [CONFIG_AP] diag wiggle: base 178.000, out +2.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  18:09:25Z [CONFIG_AP] diag out 1/1: encoder moved 2.000 for 2.000 (+0.000 deg)
+2026-12-05 11:37:06  fsm  18:09:40Z [CONFIG_AP] diag back 1/1: return error +0.0 arcsec
+2026-12-05 11:37:06  fsm  18:09:40Z [CONFIG_AP] diag wiggle: done: return +0" mean, 0" sd, 0" max
+2026-12-05 11:37:06  fsm  18:09:46Z [CONFIG_AP] manual move to 0.000 deg
+2026-12-05 11:37:06  fsm  18:23:20Z [CONFIG_AP] manual move arrived, -0.000 deg
+2026-12-05 11:37:06  fsm  18:23:24Z [CONFIG_AP] manual move to 0.000 deg
+2026-12-05 11:37:06  fsm  18:23:24Z [CONFIG_AP] manual move arrived, -0.000 deg
+2026-12-05 11:37:06  fsm  18:23:34Z [CONFIG_AP] diag sweep: base 0.000, out +60.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  18:28:24Z [CONFIG_AP] diag out 1/1: encoder moved 59.629 for 60.000 (-0.371 deg)
+2026-12-05 11:37:06  fsm  18:33:02Z [CONFIG_AP] diag back 1/1: return error +327.3 arcsec
+2026-12-05 11:37:06  fsm  18:33:02Z [CONFIG_AP] diag sweep: done: return +327" mean, 0" sd, 327" max
+2026-12-05 11:37:06  fsm  18:33:09Z [CONFIG_AP] diag sweep: base 0.000, out +60.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  18:37:57Z [CONFIG_AP] diag out 1/1: encoder moved 59.720 for 60.000 (-0.280 deg)
+2026-12-05 11:37:06  fsm  18:42:36Z [CONFIG_AP] diag back 1/1: return error +654.6 arcsec
+2026-12-05 11:37:06  fsm  18:42:36Z [CONFIG_AP] diag sweep: done: return +655" mean, 0" sd, 655" max
+2026-12-05 11:37:06  fsm  18:42:43Z [CONFIG_AP] diag sweep: base 0.000, out +60.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  18:47:32Z [CONFIG_AP] diag out 1/1: encoder moved 59.720 for 60.000 (-0.280 deg)
+2026-12-05 11:37:06  fsm  18:52:10Z [CONFIG_AP] diag back 1/1: return error +327.3 arcsec
+2026-12-05 11:37:06  fsm  18:52:10Z [CONFIG_AP] diag sweep: done: return +327" mean, 0" sd, 327" max
+2026-12-05 11:37:06  fsm  18:52:17Z [CONFIG_AP] diag sweep: base 0.000, out +60.000, 1 cycle(s), overshoot 0.439 deg, slew 1200 Hz
+2026-12-05 11:37:06  fsm  19:00:15Z [CONFIG_AP] diag out 1/1: encoder moved 59.629 for 60.000 (-0.371 deg)
+2026-12-05 11:37:06  fsm  19:07:58Z [CONFIG_AP] diag back 1/1: return error +0.0 arcsec
+2026-12-05 11:37:06  fsm  19:07:58Z [CONFIG_AP] diag sweep: done: return +0" mean, 0" sd, 0" max
+2026-12-05 11:37:06  fsm  19:08:04Z [CONFIG_AP] diag sweep: base 0.000, out +180.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-05 11:37:06  fsm  19:22:00Z [CONFIG_AP] diag out 1/1: encoder moved 179.796 for 180.000 (-0.204 deg)
+2026-12-05 11:37:06  fsm  19:35:43Z [CONFIG_AP] diag back 1/1: return error +1636.4 arcsec
+2026-12-05 11:37:06  fsm  19:35:43Z [CONFIG_AP] diag sweep: done: return +1636" mean, 0" sd, 1636" max

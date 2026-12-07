@@ -1,0 +1,36 @@
+19:59:10 === regear sweeps: 2 x 180 deg at 2000 pulses/s
+19:59:11 run 1 start: diagnostic started
+19:59:26 pos    0.016 enc    0.088 diff  0.072 vbat 12.226 guard '' cycle 1/1: to 180.00 deg
+19:59:42 pos    3.441 enc    3.604 diff  0.162 vbat 12.193 guard '' cycle 1/1: to 180.00 deg
+19:59:58 pos    6.881 enc    7.207 diff  0.326 vbat 12.219 guard '' cycle 1/1: to 180.00 deg
+20:00:13 pos   10.318 enc   10.811 diff  0.493 vbat 12.278 guard '' cycle 1/1: to 180.00 deg
+20:00:29 pos   13.758 enc   14.414 diff  0.656 vbat 12.213 guard '' cycle 1/1: to 180.00 deg
+20:00:45 pos   17.203 enc   18.018 diff  0.815 vbat 12.245 guard '' cycle 1/1: to 180.00 deg
+20:01:00 pos   20.642 enc   21.445 diff  0.803 vbat 12.213 guard '' cycle 1/1: to 180.00 deg
+20:01:16 pos   24.080 enc   24.961 diff  0.881 vbat 12.18 guard '' cycle 1/1: to 180.00 deg
+20:01:32 pos   27.517 enc   28.389 diff  0.871 vbat 12.278 guard '' cycle 1/1: to 180.00 deg
+20:01:47 pos   30.954 enc   31.729 diff  0.774 vbat 12.213 guard '' cycle 1/1: to 180.00 deg
+20:02:03 pos   34.391 enc   35.156 diff  0.766 vbat 12.226 guard '' cycle 1/1: to 180.00 deg
+20:02:19 pos   37.830 enc   38.496 diff  0.666 vbat 12.232 guard '' cycle 1/1: to 180.00 deg
+20:02:34 pos   41.271 enc   41.660 diff  0.390 vbat 12.199 guard '' cycle 1/1: to 180.00 deg
+20:02:50 pos   44.707 enc   45.000 diff  0.293 vbat 12.213 guard '' cycle 1/1: to 180.00 deg
+20:03:06 pos   48.145 enc   48.252 diff  0.107 vbat 12.193 guard '' cycle 1/1: to 180.00 deg
+20:03:21 pos   51.585 enc   51.504 diff -0.081 vbat 12.226 guard '' cycle 1/1: to 180.00 deg
+20:03:37 pos   55.023 enc   54.844 diff -0.180 vbat 12.226 guard '' cycle 1/1: to 180.00 deg
+20:03:52 pos   58.461 enc   58.008 diff -0.453 vbat 12.265 guard '' cycle 1/1: to 180.00 deg
+20:04:08 pos   61.897 enc   61.172 diff -0.726 vbat 12.278 guard '' cycle 1/1: to 180.00 deg
+20:04:24 pos   65.336 enc   64.512 diff -0.824 vbat 12.258 guard '' cycle 1/1: to 180.00 deg
+20:04:39 pos   68.775 enc   67.764 diff -1.012 vbat 12.239 guard '' cycle 1/1: to 180.00 deg
+20:04:55 pos   72.216 enc   71.016 diff -1.200 vbat 12.193 guard '' cycle 1/1: to 180.00 deg
+20:05:11 pos   75.652 enc   74.268 diff -1.385 vbat 12.245 guard '' cycle 1/1: to 180.00 deg
+20:05:26 pos   79.092 enc   77.432 diff -1.661 vbat 12.186 guard '' cycle 1/1: to 180.00 deg
+20:05:42 pos   82.532 enc   80.596 diff -1.937 vbat 12.206 guard '' cycle 1/1: to 180.00 deg
+20:05:58 pos   85.972 enc   83.672 diff -2.300 vbat 12.213 guard '' cycle 1/1: to 180.00 deg
+20:06:13 pos   89.409 enc   86.836 diff -2.574 vbat 12.245 guard '' cycle 1/1: to 180.00 deg
+20:06:29 pos   92.892 enc   90.000 diff -2.892 vbat 12.239 guard '' cycle 1/1: to 180.00 deg
+20:06:45 pos   96.331 enc   92.988 diff -3.343 vbat 12.258 guard '' cycle 1/1: to 180.00 deg
+20:07:01 pos   99.769 enc   96.152 diff -3.616 vbat 12.258 guard '' cycle 1/1: to 180.00 deg
+20:07:16 pos  102.351 enc   98.438 diff -3.914 vbat 12.252 guard 'slip' move stopped short (jam/slip guard)
+20:07:16 run 1 done in 8.1 min: ok=False msg='move stopped short (jam/slip guard)' out_err= ret_err= guard='slip' min_v=12.18 max|enc-pos|=3.914
+20:07:16 stopping: run 1 not ok
+20:07:16 === end

@@ -100,6 +100,10 @@ struct ICamera {
   virtual Op   poll() = 0;                   // ...and poll it; never blocks
   virtual void cancel() = 0;                 // abandon the step in flight
   virtual void preset(const char *name) { (void)name; }   // the night's camera preset, before Config
+  // true: the stop can bring the camera's AP back itself (a BLE bond), so the STA
+  // need not hold the link while it records (Dec 5: a HERO6 drops its AP, and the
+  // STA hunted for it every 1.7 s all night)
+  virtual bool relinks() { return false; }
   virtual ~ICamera() {}
 };
 

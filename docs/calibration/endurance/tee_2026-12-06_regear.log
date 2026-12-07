@@ -1,0 +1,62 @@
+2026-12-06 19:53:22  ser  restarting into CONFIG_AP
+2026-12-06 19:53:22  ser  ets Jul 29 2019 12:21:46
+2026-12-06 19:53:22  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-06 19:53:22  ser  configsip: 0, SPIWP:0xee
+2026-12-06 19:53:22  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-06 19:53:22  ser  mode:DIO, clock div:2
+2026-12-06 19:53:22  ser  load:0x3fff0030,len:1184
+2026-12-06 19:53:22  ser  load:0x40078000,len:13232
+2026-12-06 19:53:22  ser  load:0x40080400,len:3028
+2026-12-06 19:53:22  ser  entry 0x400805e4
+2026-12-06 19:53:23  ser  === star tracker :: night FSM ===
+2026-12-06 19:53:23  ser  schedule: /schedule.json (1 nights listed)
+2026-12-06 19:53:23  ser  camera profile: HERO6 Black, ssid 'HERO6 Black', 10 settings
+2026-12-06 19:53:24  ser  camera BLE: paired
+2026-12-06 19:53:24  ser  wake: button   driver uart ok   encoder map loaded   STAY-AWAKE (bench)
+2026-12-06 19:53:24  ser  1796615603 [BOOT] site from the GPS fix kept: 33.2543, -116.2953
+2026-12-06 19:53:24  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-06 19:53:24  ser  state CONFIG_AP  fault encoder at boot  utc 12-07 03:53Z  STAY-AWAKE
+2026-12-06 19:53:24  ser  pos -66.9727 deg  enc -66.9727 (map)  1/8  guard ''  vbat 12.21 V  schedule /schedule.json
+2026-12-06 19:53:27  fsm  03:53:23Z [BOOT] site from the GPS fix kept: 33.2543, -116.2953
+2026-12-06 19:55:27  ser  1796615726 [CONFIG_AP] fault cleared from the web UI
+2026-12-06 19:55:29  fsm  03:55:26Z [CONFIG_AP] fault cleared from the web UI
+2026-12-06 19:55:34  ser  1796615733 [CONFIG_AP] diag sweep: base 0.000, out +180.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-06 19:55:44  fsm  03:55:33Z [CONFIG_AP] diag sweep: base 0.000, out +180.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-06 19:56:00  ser  1796615760 [CONFIG_AP] HALT: halted from the web UI
+2026-12-06 19:56:00  ser  1796615760 [CONFIG_AP] diag sweep: halted
+2026-12-06 19:56:15  fsm  03:56:00Z [CONFIG_AP] HALT: halted from the web UI
+2026-12-06 19:56:15  fsm  03:56:00Z [CONFIG_AP] diag sweep: halted
+2026-12-06 19:58:37  ser  === star tracker :: night FSM ===
+2026-12-06 19:58:37  ser  schedule: /schedule.json (1 nights listed)
+2026-12-06 19:58:37  ser  camera profile: HERO6 Black, ssid 'HERO6 Black', 10 settings
+2026-12-06 19:58:38  ser  camera BLE: paired
+2026-12-06 19:58:38  ser  wake: power-on/reset   driver uart ok   encoder map none   STAY-AWAKE (bench)
+2026-12-06 19:58:38  ser  1796615917 [BOOT] site from the GPS fix kept: 33.2543, -116.2953
+2026-12-06 19:58:38  ser  1796615917 [BOOT] position moved while asleep: saved -61.089, encoder 0.000 deg
+2026-12-06 19:58:38  ser  state HOME  fault none  utc 12-07 03:58Z  STAY-AWAKE
+2026-12-06 19:58:38  ser  pos 0.0000 deg  enc 0.0000 (line)  1/8  guard ''  vbat 12.30 V  schedule /schedule.json
+2026-12-06 19:58:47  ser  restarting into CONFIG_AP
+2026-12-06 19:58:47  ser  ets Jul 29 2019 12:21:46
+2026-12-06 19:58:47  ser  rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+2026-12-06 19:58:47  ser  configsip: 0, SPIWP:0xee
+2026-12-06 19:58:47  ser  clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-06 19:58:47  ser  mode:DIO, clock div:2
+2026-12-06 19:58:47  ser  load:0x3fff0030,len:1184
+2026-12-06 19:58:47  ser  load:0x40078000,len:13232
+2026-12-06 19:58:47  ser  load:0x40080400,len:3028
+2026-12-06 19:58:47  ser  entry 0x400805e4
+2026-12-06 19:58:48  ser  === star tracker :: night FSM ===
+2026-12-06 19:58:48  ser  schedule: /schedule.json (1 nights listed)
+2026-12-06 19:58:48  ser  camera profile: HERO6 Black, ssid 'HERO6 Black', 10 settings
+2026-12-06 19:58:48  ser  camera BLE: paired
+2026-12-06 19:58:48  ser  wake: button   driver uart ok   encoder map none   STAY-AWAKE (bench)
+2026-12-06 19:58:48  ser  1796615927 [BOOT] site from the GPS fix kept: 33.2543, -116.2953
+2026-12-06 19:58:48  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-06 19:58:48  ser  state CONFIG_AP  fault none  utc 12-07 03:58Z  STAY-AWAKE
+2026-12-06 19:58:48  ser  pos 0.0000 deg  enc 0.0000 (line)  1/8  guard ''  vbat 12.28 V  schedule /schedule.json
+2026-12-06 19:58:52  fsm  03:58:47Z [BOOT] site from the GPS fix kept: 33.2543, -116.2953
+2026-12-06 19:59:11  ser  1796615950 [CONFIG_AP] diag sweep: base 0.000, out +180.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-06 19:59:22  fsm  03:59:10Z [CONFIG_AP] diag sweep: base 0.000, out +180.000, 1 cycle(s), overshoot 0.439 deg, slew 2000 Hz
+2026-12-06 20:07:12  ser  GUARD slip: pos 102.351 deg, encoder-minus-counter drifted -4.001 deg this move
+2026-12-06 20:07:12  ser  1796616431 [CONFIG_AP] diag sweep: move stopped short (jam/slip guard)
+2026-12-06 20:07:14  fsm  04:07:11Z [CONFIG_AP] diag sweep: move stopped short (jam/slip guard)

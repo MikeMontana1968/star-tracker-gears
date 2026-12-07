@@ -30,6 +30,7 @@ class EspCamera : public app::ICamera {
   app::Op poll() override { return (app::Op)result_; }
   void cancel() override { cancel_ = true; }
   void preset(const char *name) override;
+  bool relinks() override;
 
   bool profileValid() const { return prof_.valid; }
   bool profileJson(std::string *out);             // stored JSON, password masked

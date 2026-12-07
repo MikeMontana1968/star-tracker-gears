@@ -101,8 +101,8 @@ struct FsmConfig {
   uint32_t orient_ms = 20 * 60000;   // a resume may slew most of the travel: 180 deg at 2000/s = 15.5 min
   uint32_t cam_power_ms = 3000;      // rail settle before waking the camera
   uint32_t cam_total_ms = 150000;    // the whole CAM_POWER..CAM_START sequence
-  uint32_t cam_stop_ms = 150000;     // rejoin (20 s) + BLE AP-on (<=35 s) + rejoin + the last exposure + margin
-  uint32_t safe_cam_ms = 120000;     // SAFE_STOP's camera stop: the same path, less margin
+  uint32_t cam_stop_ms = 180000;     // 2 x (BLE AP-on <=35 s + shutter-off tries 20 s) + BLE shutter, or the last exposure (45 s)
+  uint32_t safe_cam_ms = 180000;     // SAFE_STOP's camera stop: the same path
   uint32_t cam_retry_ms = 5 * 60000; // best_effort: a failed camera is tried again this often while tracking
   uint32_t rewind_ms = 20 * 60000;   // 180 deg: 9.7 min at 3200/s, ~15.5 at 2000/s
   uint32_t home_ms = 20 * 60000;
@@ -199,6 +199,8 @@ class Fsm {
   bool    move_pending_ = false, move_failed_ = false;
   bool    coils_ = false;
   uint8_t discover_ = 0;
+  bool    halt_cam_ = false;      // CONFIG_AP: stopping the camera a halt left recording
+  uint64_t halt_cam_ms_ = 0;
   DiagState diag_;
   uint64_t diag_settle_ms_ = 0;
 

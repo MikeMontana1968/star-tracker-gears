@@ -181,26 +181,41 @@ Op GoPro::start() {
   return Op::Ok;
 }
 
+// the last resort: the shutter over BLE (unverified: no status without Wi-Fi)
+bool GoPro::bleStop() {
+  if (!p_.ble_wake || !io_.bleBonded()) return false;
+  if (!io_.bleShutter(false, st_.ble_error, sizeof st_.ble_error)) return false;
+  st_.recording = false;
+  return true;
+}
+
 Op GoPro::stop() {
   st_.error[0] = 0;
-  // the camera AP may need a moment to take us back after hours away
-  if (!waitJoin(io_.ms() + p_.join_ms)) {
-    // Dec 2 18:19: the AP went while it recorded. Bring it back over BLE...
-    bool ble = p_.ble_wake && io_.bleBonded();
+  bool ble = p_.ble_wake && io_.bleBonded();
+  // Dec 2 18:19: the AP went while it recorded. Dec 5 07:01: BLE brought it back, the
+  // join flickered (AUTH_EXPIRE) and three shutter-offs 1 s apart all went unanswered.
+  // So: two rounds, each = BLE AP-on (HERO6: the AP is gone while it records; harmless
+  // when it is up), then shutter-off tries for up to join_ms, rejoining as needed.
+  // Then the shutter over BLE.
+  bool sent = false, joined = false;
+  for (int round = 0; round < 2 && !sent; round++) {
+    if (io_.cancelled()) return fail("cancelled");
     if (ble) bleWake();
-    if (!ble || !waitJoin(io_.ms() + p_.join_ms)) {
-      // ...or, failing that, stop the shutter over BLE itself (unverified: no status without Wi-Fi)
-      if (ble && io_.bleShutter(false, st_.ble_error, sizeof st_.ble_error)) {
-        st_.recording = false;
-        return Op::Ok;
-      }
-      return fail("could not rejoin the camera AP to stop it");
+    else if (round == 1) break;                  // no BLE: a second round changes nothing
+    uint64_t until = io_.ms() + p_.join_ms;
+    while (!sent && io_.ms() < until && !io_.cancelled()) {
+      if (waitJoin(until)) { joined = true; sent = cmd(p_.cmd_shutter_off); }
+      if (!sent) io_.delay(1000);
     }
   }
-  bool sent = false;
-  for (int i = 0; i < 3 && !sent; i++) { sent = cmd(p_.cmd_shutter_off); if (!sent) io_.delay(1000); }
-  if (!sent) return fail("shutter off not answered");
-  if (!waitRecording(false, p_.stop_ms)) return fail("shutter off, but it is still recording");
+  if (!sent) {
+    if (bleStop()) return Op::Ok;
+    return fail(joined ? "shutter off not answered" : "could not rejoin the camera AP to stop it");
+  }
+  if (!waitRecording(false, p_.stop_ms)) {
+    if (bleStop()) return Op::Ok;
+    return fail("shutter off, but it is still recording");
+  }
   if (p_.sleep_after_stop) cmd(p_.cmd_sleep);    // best effort; the rail goes off next anyway
   return Op::Ok;
 }

@@ -1,0 +1,970 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 720  GSTAT 0x0
+encoder: raw 2036  AGC 4/128  magnitude 2137  magnet detected  map none (0 pts)
+clock: 2026-12-07 04:08:05Z  23.00 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 12.24 V  camera off  gps off
+IDLE  1/8  pos   98.4375  target   98.4375  enc   98.5254 (raw 2036, line, enc-pos   +5.3')  pulses 0  lash unknown  last -
+>>> C
+encoder map cleared
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   98.5254  target   98.5254  enc   98.5254 (raw 2036, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos   98.5254  target   98.5254  enc   98.4375 (raw 2035, line, enc-pos   -5.3')  pulses 0  lash unknown  last -
+>>> c
+calibrating: forward sweep in 1 deg steps (x aborts)
+SLEW  1/8  pos   98.5253  target   -1.9394  enc   98.5254 (raw 2036, line, enc-pos   +0.0')  400 p/s  pulses 1  lash unknown  last -
+SLIP: encoder and position drifted 4.00 deg apart during this move. Motion stopped. Gears skipping? Free/fix, then z to re-seed.
+IDLE  1/8  pos   71.3202  target   71.3202  enc   75.3223 (raw 1772, line, enc-pos +240.1')  pulses 247628  lash unknown  last stopped
+[428060][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[428565][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[429067][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[429572][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[430074][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[430579][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[431081][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[431586][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[432088][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[432593][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[433096][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[433601][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[434103][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[434608][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[435110][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[435615][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[436117][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[436622][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[437124][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[437629][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[438132][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[438637][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[439139][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[439644][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[440146][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[440651][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[441153][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[441658][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[442160][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[442665][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[443167][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[443668][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[444170][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[444675][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[445177][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[445682][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[446184][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[446689][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[447191][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[447696][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[448198][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[448703][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[449205][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[449710][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[450212][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[450717][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[451219][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[451724][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[452226][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[452731][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[453233][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[453738][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[454240][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[454745][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[455247][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[455752][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[456254][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[456759][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[457261][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[457766][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[458268][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[458769][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[459271][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[459776][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[460278][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[460783][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[461285][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[461790][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[462292][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[462797][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[463300][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[463805][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[464307][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[464812][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[465314][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[465819][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[466321][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[466826][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[467328][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[467833][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[468335][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[468836][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[469338][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[469843][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[470345][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[470850][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[471352][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[471857][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[472359][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[472864][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[473367][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[473872][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[474374][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[474879][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[475381][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[475886][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[476388][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[476893][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[477395][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[477900][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[478402][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[478907][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[479409][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[479914][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[480416][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[480921][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[481423][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[481928][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[482430][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[482935][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[483437][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[483942][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[484444][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[484949][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[485451][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[485956][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[486458][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[486963][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[487465][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[487966][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[488469][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[488974][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[489476][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[489981][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[490483][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[490988][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[491490][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[491995][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[492497][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[492998][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[493501][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[494006][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[494508][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[495013][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[495515][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[496020][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[496522][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[497027][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[497529][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[498034][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[498536][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[499041][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[499543][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[500048][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[500550][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[501055][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[501557][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[502062][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[502564][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[503069][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[503572][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[504077][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[504579][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[505084][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[505586][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[506091][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[506593][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[507098][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[507600][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[508105][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[508607][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[509112][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[509614][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[510115][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[510617][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[511122][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[511624][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[512129][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[512631][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[513136][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[513638][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[514143][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[514645][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[515150][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[515652][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[516153][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[516655][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[517160][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[517662][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[518167][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[518670][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[519175][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[519677][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[520182][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[520684][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[521189][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[521691][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[522196][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[522698][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[523199][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[523702][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[524207][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[524709][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[525214][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[525716][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[526221][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[526723][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[527228][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[527730][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[528235][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[528737][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[529242][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[529744][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[530249][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[530751][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[531256][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[531758][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[532263][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[532765][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[533270][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[533772][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[534277][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[534779][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[535284][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[535786][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[536287][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[536789][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[537294][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[537796][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[538301][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[538803][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[539308][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[539810][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[540315][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[540817][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[541322][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[541824][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[542329][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[542831][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[543336][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[543838][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[544343][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[544845][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[545350][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[545852][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[546357][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[546859][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[547364][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[547866][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[548371][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[548873][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[549378][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[549880][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[550385][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[550887][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[551392][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[551894][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[552399][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[552901][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[553406][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[553908][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[554413][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[554915][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[555420][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[555922][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[556427][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[556929][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+[557434][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 336  GSTAT 0x0
+encoder: raw 1763  AGC 6/128  magnitude 2138  magnet detected  map none (0 pts)
+clock: 2026-12-07 04:21:43Z  23.00 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 12.34 V  camera off  gps off
+IDLE  1/8  pos   74.5312  target   74.5312  enc   74.5312 (raw 1763, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+### === regear: step home, map, rewind  2026-12-06 20:21:46
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   74.5312  target   74.5312  enc   74.5312 (raw 1763, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos   74.5312  target   74.5312  enc   74.5312 (raw 1763, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+### start: IDLE  1/8  pos   74.5312  target   74.5312  enc   74.5312 (raw 1763, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> g 54.53
+goto 54.5300 deg: moving
+SLEW  1/8  pos   74.5311  target   54.0906  enc   74.5312 (raw 1763, line, enc-pos   +0.0')  402 p/s  pulses 1  lash unknown  last -
+SLEW  1/8  pos   74.5306  target   54.0906  enc   74.5312 (raw 1763, line, enc-pos   +0.0')  441 p/s  pulses 6  lash unknown  last -
+SLEW  1/8  pos   74.5297  target   54.0906  enc   74.4434 (raw 1762, line, enc-pos   -5.2')  496 p/s  pulses 14  lash unknown  last -
+SLEW  1/8  pos   74.1292  target   54.0906  enc   74.2676 (raw 1760, line, enc-pos   +8.3')  2000 p/s  pulses 3660  lash unknown  last -
+SLEW  1/8  pos   73.6890  target   54.0906  enc   73.8281 (raw 1755, line, enc-pos   +8.3')  2000 p/s  pulses 7666  lash unknown  last -
+SLEW  1/8  pos   73.2489  target   54.0906  enc   73.4766 (raw 1751, line, enc-pos  +13.7')  2000 p/s  pulses 11672  lash unknown  last -
+SLEW  1/8  pos   72.8088  target   54.0906  enc   73.0371 (raw 1746, line, enc-pos  +13.7')  2000 p/s  pulses 15678  lash unknown  last -
+SLEW  1/8  pos   72.3685  target   54.0906  enc   72.5977 (raw 1741, line, enc-pos  +13.8')  2000 p/s  pulses 19686  lash unknown  last -
+SLEW  1/8  pos   71.9283  target   54.0906  enc   72.2461 (raw 1737, line, enc-pos  +19.1')  2000 p/s  pulses 23693  lash unknown  last -
+SLEW  1/8  pos   71.4879  target   54.0906  enc   71.8066 (raw 1732, line, enc-pos  +19.1')  2000 p/s  pulses 27701  lash unknown  last -
+SLEW  1/8  pos   71.0476  target   54.0906  enc   71.4551 (raw 1728, line, enc-pos  +24.4')  2000 p/s  pulses 31709  lash unknown  last -
+SLEW  1/8  pos   70.6073  target   54.0906  enc   71.0156 (raw 1723, line, enc-pos  +24.5')  2000 p/s  pulses 35717  lash unknown  last -
+SLEW  1/8  pos   70.1669  target   54.0906  enc   70.5762 (raw 1718, line, enc-pos  +24.6')  2000 p/s  pulses 39725  lash unknown  last -
+SLEW  1/8  pos   69.7268  target   54.0906  enc   70.1367 (raw 1713, line, enc-pos  +24.6')  2000 p/s  pulses 43731  lash unknown  last -
+SLEW  1/8  pos   69.2863  target   54.0906  enc   69.6973 (raw 1708, line, enc-pos  +24.7')  2000 p/s  pulses 47741  lash unknown  last -
+SLEW  1/8  pos   68.8462  target   54.0906  enc   69.2578 (raw 1703, line, enc-pos  +24.7')  2000 p/s  pulses 51747  lash unknown  last -
+SLEW  1/8  pos   68.4058  target   54.0906  enc   68.8184 (raw 1698, line, enc-pos  +24.8')  2000 p/s  pulses 55755  lash unknown  last -
+SLEW  1/8  pos   67.9657  target   54.0906  enc   68.3789 (raw 1693, line, enc-pos  +24.8')  2000 p/s  pulses 59761  lash unknown  last -
+SLEW  1/8  pos   67.5254  target   54.0906  enc   68.0273 (raw 1689, line, enc-pos  +30.1')  2000 p/s  pulses 63769  lash unknown  last -
+SLEW  1/8  pos   67.0852  target   54.0906  enc   67.5879 (raw 1684, line, enc-pos  +30.2')  2000 p/s  pulses 67776  lash unknown  last -
+SLEW  1/8  pos   66.6450  target   54.0906  enc   67.1484 (raw 1679, line, enc-pos  +30.2')  2000 p/s  pulses 71782  lash unknown  last -
+SLEW  1/8  pos   66.2047  target   54.0906  enc   66.7090 (raw 1674, line, enc-pos  +30.3')  2000 p/s  pulses 75790  lash unknown  last -
+SLEW  1/8  pos   65.7645  target   54.0906  enc   66.2695 (raw 1669, line, enc-pos  +30.3')  2000 p/s  pulses 79797  lash unknown  last -
+SLEW  1/8  pos   65.3213  target   54.0906  enc   65.8301 (raw 1664, line, enc-pos  +30.5')  2000 p/s  pulses 83831  lash unknown  last -
+SLEW  1/8  pos   64.8781  target   54.0906  enc   65.3906 (raw 1659, line, enc-pos  +30.8')  2000 p/s  pulses 87865  lash unknown  last -
+SLEW  1/8  pos   64.4353  target   54.0906  enc   65.0391 (raw 1655, line, enc-pos  +36.2')  2000 p/s  pulses 91896  lash unknown  last -
+SLEW  1/8  pos   63.9921  target   54.0906  enc   64.5996 (raw 1650, line, enc-pos  +36.5')  2000 p/s  pulses 95930  lash unknown  last -
+SLEW  1/8  pos   63.5491  target   54.0906  enc   64.1602 (raw 1645, line, enc-pos  +36.7')  2000 p/s  pulses 99962  lash unknown  last -
+SLEW  1/8  pos   63.1061  target   54.0906  enc   63.7207 (raw 1640, line, enc-pos  +36.9')  2000 p/s  pulses 103994  lash unknown  last -
+SLEW  1/8  pos   62.6632  target   54.0906  enc   63.2812 (raw 1635, line, enc-pos  +37.1')  2000 p/s  pulses 108026  lash unknown  last -
+SLEW  1/8  pos   62.2202  target   54.0906  enc   62.8418 (raw 1630, line, enc-pos  +37.3')  2000 p/s  pulses 112058  lash unknown  last -
+SLEW  1/8  pos   61.7770  target   54.0906  enc   62.4023 (raw 1625, line, enc-pos  +37.5')  2000 p/s  pulses 116092  lash unknown  last -
+SLEW  1/8  pos   61.3340  target   54.0906  enc   62.0508 (raw 1621, line, enc-pos  +43.0')  2000 p/s  pulses 120124  lash unknown  last -
+SLEW  1/8  pos   60.8911  target   54.0906  enc   61.6113 (raw 1616, line, enc-pos  +43.2')  2000 p/s  pulses 124156  lash unknown  last -
+SLEW  1/8  pos   60.4477  target   54.0906  enc   61.2598 (raw 1612, line, enc-pos  +48.7')  2000 p/s  pulses 128192  lash unknown  last -
+SLEW  1/8  pos   60.0045  target   54.0906  enc   60.8203 (raw 1607, line, enc-pos  +49.0')  2000 p/s  pulses 132226  lash unknown  last -
+SLEW  1/8  pos   59.5616  target   54.0906  enc   60.3809 (raw 1602, line, enc-pos  +49.2')  2000 p/s  pulses 136257  lash unknown  last -
+SLEW  1/8  pos   59.1184  target   54.0906  enc   59.9414 (raw 1597, line, enc-pos  +49.4')  2000 p/s  pulses 140291  lash unknown  last -
+SLEW  1/8  pos   58.6755  target   54.0906  enc   59.5020 (raw 1592, line, enc-pos  +49.6')  2000 p/s  pulses 144323  lash unknown  last -
+SLEW  1/8  pos   58.2325  target   54.0906  enc   59.0625 (raw 1587, line, enc-pos  +49.8')  2000 p/s  pulses 148355  lash unknown  last -
+SLEW  1/8  pos   57.7893  target   54.0906  enc   58.7109 (raw 1583, line, enc-pos  +55.3')  2000 p/s  pulses 152389  lash unknown  last -
+SLEW  1/8  pos   57.3461  target   54.0906  enc   58.2715 (raw 1578, line, enc-pos  +55.5')  2000 p/s  pulses 156423  lash unknown  last -
+SLEW  1/8  pos   56.9029  target   54.0906  enc   57.8320 (raw 1573, line, enc-pos  +55.7')  2000 p/s  pulses 160457  lash unknown  last -
+SLEW  1/8  pos   56.4595  target   54.0906  enc   57.3926 (raw 1568, line, enc-pos  +56.0')  2000 p/s  pulses 164493  lash unknown  last -
+SLEW  1/8  pos   56.0165  target   54.0906  enc   57.0410 (raw 1564, line, enc-pos  +61.5')  2000 p/s  pulses 168525  lash unknown  last -
+SLEW  1/8  pos   55.5734  target   54.0906  enc   56.6016 (raw 1559, line, enc-pos  +61.7')  2000 p/s  pulses 172559  lash unknown  last -
+SLEW  1/8  pos   55.1304  target   54.0906  enc   56.1621 (raw 1554, line, enc-pos  +61.9')  2000 p/s  pulses 176591  lash unknown  last -
+SLEW  1/8  pos   54.6873  target   54.0906  enc   55.7227 (raw 1549, line, enc-pos  +62.1')  2000 p/s  pulses 180624  lash unknown  last -
+SLEW  1/8  pos   54.2441  target   54.0906  enc   55.2832 (raw 1544, line, enc-pos  +62.3')  2000 p/s  pulses 184658  lash unknown  last -
+SLEW  1/8  pos   54.2960  target   54.5300  enc   55.1953 (raw 1543, line, enc-pos  +54.0')  2000 p/s  pulses 187924  lash unknown  last -
+IDLE  1/8  pos   54.5300  target   54.5300  enc   55.3711 (raw 1545, line, enc-pos  +50.5')  pulses 190054  lash taken up  last arrived
+### goto 54.5 -> IDLE  1/8  pos   54.5300  target   54.5300  enc   55.3711 (raw 1545, line, enc-pos  +50.5')  pulses 190054  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   55.3711  target   55.3711  enc   55.3711 (raw 1545, line, enc-pos   +0.0')  pulses 190054  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   55.3711  target   55.3711  enc   55.3711 (raw 1545, line, enc-pos   +0.0')  pulses 190054  lash unknown  last arrived
+###   re-seeded: IDLE  1/8  pos   55.3711  target   55.3711  enc   55.3711 (raw 1545, line, enc-pos   +0.0')  pulses 190054  lash unknown  last arrived
+>>> g 35.37
+goto 35.3700 deg: moving
+SLEW  1/8  pos   55.3710  target   34.9305  enc   55.3711 (raw 1545, line, enc-pos   +0.0')  402 p/s  pulses 190055  lash unknown  last -
+SLEW  1/8  pos   55.3704  target   34.9305  enc   55.3711 (raw 1545, line, enc-pos   +0.0')  441 p/s  pulses 190060  lash unknown  last -
+SLEW  1/8  pos   55.3696  target   34.9305  enc   55.3711 (raw 1545, line, enc-pos   +0.1')  496 p/s  pulses 190068  lash unknown  last -
+SLEW  1/8  pos   54.9692  target   34.9305  enc   55.1074 (raw 1542, line, enc-pos   +8.3')  2000 p/s  pulses 193712  lash unknown  last -
+SLEW  1/8  pos   54.5291  target   34.9305  enc   54.7559 (raw 1538, line, enc-pos  +13.6')  2000 p/s  pulses 197718  lash unknown  last -
+SLEW  1/8  pos   54.0888  target   34.9305  enc   54.3164 (raw 1533, line, enc-pos  +13.7')  2000 p/s  pulses 201726  lash unknown  last -
+SLEW  1/8  pos   53.6487  target   34.9305  enc   53.8770 (raw 1528, line, enc-pos  +13.7')  2000 p/s  pulses 205732  lash unknown  last -
+SLEW  1/8  pos   53.2085  target   34.9305  enc   53.5254 (raw 1524, line, enc-pos  +19.0')  2000 p/s  pulses 209738  lash unknown  last -
+SLEW  1/8  pos   52.7682  target   34.9305  enc   53.0859 (raw 1519, line, enc-pos  +19.1')  2000 p/s  pulses 213746  lash unknown  last -
+SLEW  1/8  pos   52.3281  target   34.9305  enc   52.6465 (raw 1514, line, enc-pos  +19.1')  2000 p/s  pulses 217752  lash unknown  last -
+SLEW  1/8  pos   51.8878  target   34.9305  enc   52.2070 (raw 1509, line, enc-pos  +19.2')  2000 p/s  pulses 221760  lash unknown  last -
+SLEW  1/8  pos   51.4477  target   34.9305  enc   51.7676 (raw 1504, line, enc-pos  +19.2')  2000 p/s  pulses 225766  lash unknown  last -
+SLEW  1/8  pos   51.0077  target   34.9305  enc   51.4160 (raw 1500, line, enc-pos  +24.5')  2000 p/s  pulses 229771  lash unknown  last -
+SLEW  1/8  pos   50.5675  target   34.9305  enc   50.9766 (raw 1495, line, enc-pos  +24.5')  2000 p/s  pulses 233777  lash unknown  last -
+SLEW  1/8  pos   50.1274  target   34.9305  enc   50.6250 (raw 1491, line, enc-pos  +29.9')  2000 p/s  pulses 237783  lash unknown  last -
+SLEW  1/8  pos   49.6873  target   34.9305  enc   50.1855 (raw 1486, line, enc-pos  +29.9')  2000 p/s  pulses 241789  lash unknown  last -
+SLEW  1/8  pos   49.2472  target   34.9305  enc   49.8340 (raw 1482, line, enc-pos  +35.2')  2000 p/s  pulses 245795  lash unknown  last -
+SLEW  1/8  pos   48.8071  target   34.9305  enc   49.3945 (raw 1477, line, enc-pos  +35.2')  2000 p/s  pulses 249801  lash unknown  last -
+SLEW  1/8  pos   48.3670  target   34.9305  enc   48.9551 (raw 1472, line, enc-pos  +35.3')  2000 p/s  pulses 253807  lash unknown  last -
+SLEW  1/8  pos   47.9269  target   34.9305  enc   48.5156 (raw 1467, line, enc-pos  +35.3')  2000 p/s  pulses 257813  lash unknown  last -
+SLEW  1/8  pos   47.4865  target   34.9305  enc   48.0762 (raw 1462, line, enc-pos  +35.4')  2000 p/s  pulses 261821  lash unknown  last -
+SLEW  1/8  pos   47.0464  target   34.9305  enc   47.6367 (raw 1457, line, enc-pos  +35.4')  2000 p/s  pulses 265827  lash unknown  last -
+SLEW  1/8  pos   46.6063  target   34.9305  enc   47.1973 (raw 1452, line, enc-pos  +35.5')  2000 p/s  pulses 269833  lash unknown  last -
+SLEW  1/8  pos   46.1663  target   34.9305  enc   46.8457 (raw 1448, line, enc-pos  +40.8')  2000 p/s  pulses 273838  lash unknown  last -
+SLEW  1/8  pos   45.7262  target   34.9305  enc   46.4062 (raw 1443, line, enc-pos  +40.8')  2000 p/s  pulses 277844  lash unknown  last -
+SLEW  1/8  pos   45.2856  target   34.9305  enc   46.0547 (raw 1439, line, enc-pos  +46.1')  2000 p/s  pulses 281854  lash unknown  last -
+SLEW  1/8  pos   44.8453  target   34.9305  enc   45.6152 (raw 1434, line, enc-pos  +46.2')  2000 p/s  pulses 285862  lash unknown  last -
+SLEW  1/8  pos   44.4050  target   34.9305  enc   45.1758 (raw 1429, line, enc-pos  +46.2')  2000 p/s  pulses 289870  lash unknown  last -
+SLEW  1/8  pos   43.9645  target   34.9305  enc   44.7363 (raw 1424, line, enc-pos  +46.3')  2000 p/s  pulses 293879  lash unknown  last -
+SLEW  1/8  pos   43.5217  target   34.9305  enc   44.2969 (raw 1419, line, enc-pos  +46.5')  2000 p/s  pulses 297910  lash unknown  last -
+SLEW  1/8  pos   43.0785  target   34.9305  enc   43.8574 (raw 1414, line, enc-pos  +46.7')  2000 p/s  pulses 301944  lash unknown  last -
+SLEW  1/8  pos   42.6355  target   34.9305  enc   43.5059 (raw 1410, line, enc-pos  +52.2')  2000 p/s  pulses 305976  lash unknown  last -
+SLEW  1/8  pos   42.1926  target   34.9305  enc   43.0664 (raw 1405, line, enc-pos  +52.4')  2000 p/s  pulses 310008  lash unknown  last -
+SLEW  1/8  pos   41.7496  target   34.9305  enc   42.7148 (raw 1401, line, enc-pos  +57.9')  2000 p/s  pulses 314040  lash unknown  last -
+SLEW  1/8  pos   41.3066  target   34.9305  enc   42.2754 (raw 1396, line, enc-pos  +58.1')  2000 p/s  pulses 318072  lash unknown  last -
+SLEW  1/8  pos   40.8636  target   34.9305  enc   41.8359 (raw 1391, line, enc-pos  +58.3')  2000 p/s  pulses 322104  lash unknown  last -
+SLEW  1/8  pos   40.4205  target   34.9305  enc   41.3965 (raw 1386, line, enc-pos  +58.6')  2000 p/s  pulses 326138  lash unknown  last -
+SLEW  1/8  pos   39.9775  target   34.9305  enc   41.0449 (raw 1382, line, enc-pos  +64.0')  2000 p/s  pulses 330170  lash unknown  last -
+SLEW  1/8  pos   39.5345  target   34.9305  enc   40.6055 (raw 1377, line, enc-pos  +64.3')  2000 p/s  pulses 334202  lash unknown  last -
+SLEW  1/8  pos   39.0917  target   34.9305  enc   40.2539 (raw 1373, line, enc-pos  +69.7')  2000 p/s  pulses 338233  lash unknown  last -
+SLEW  1/8  pos   38.6487  target   34.9305  enc   39.9023 (raw 1369, line, enc-pos  +75.2')  2000 p/s  pulses 342265  lash unknown  last -
+SLEW  1/8  pos   38.2055  target   34.9305  enc   39.4629 (raw 1364, line, enc-pos  +75.4')  2000 p/s  pulses 346299  lash unknown  last -
+SLEW  1/8  pos   37.7625  target   34.9305  enc   39.0234 (raw 1359, line, enc-pos  +75.7')  2000 p/s  pulses 350331  lash unknown  last -
+SLEW  1/8  pos   37.3196  target   34.9305  enc   38.6719 (raw 1355, line, enc-pos  +81.1')  2000 p/s  pulses 354363  lash unknown  last -
+SLEW  1/8  pos   36.8766  target   34.9305  enc   38.2324 (raw 1350, line, enc-pos  +81.3')  2000 p/s  pulses 358395  lash unknown  last -
+SLEW  1/8  pos   36.4334  target   34.9305  enc   37.7930 (raw 1345, line, enc-pos  +81.6')  2000 p/s  pulses 362429  lash unknown  last -
+SLEW  1/8  pos   35.9904  target   34.9305  enc   37.4414 (raw 1341, line, enc-pos  +87.1')  2000 p/s  pulses 366461  lash unknown  last -
+SLEW  1/8  pos   35.5475  target   34.9305  enc   37.0020 (raw 1336, line, enc-pos  +87.3')  2000 p/s  pulses 370493  lash unknown  last -
+SLEW  1/8  pos   35.1043  target   34.9305  enc   36.6504 (raw 1332, line, enc-pos  +92.8')  2000 p/s  pulses 374527  lash unknown  last -
+SLEW  1/8  pos   35.1157  target   35.3700  enc   36.4746 (raw 1330, line, enc-pos  +81.5')  2000 p/s  pulses 377793  lash unknown  last -
+IDLE  1/8  pos   35.3699  target   35.3699  enc   36.6504 (raw 1332, line, enc-pos  +76.8')  pulses 380107  lash taken up  last arrived
+### goto 35.4 -> IDLE  1/8  pos   35.3699  target   35.3699  enc   36.6504 (raw 1332, line, enc-pos  +76.8')  pulses 380107  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   36.6504  target   36.6504  enc   36.6504 (raw 1332, line, enc-pos   +0.0')  pulses 380107  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   36.6504  target   36.6504  enc   36.6504 (raw 1332, line, enc-pos   +0.0')  pulses 380107  lash unknown  last arrived
+###   re-seeded: IDLE  1/8  pos   36.6504  target   36.6504  enc   36.6504 (raw 1332, line, enc-pos   +0.0')  pulses 380107  lash unknown  last arrived
+>>> g 16.65
+goto 16.6500 deg: moving
+SLEW  1/8  pos   36.6503  target   16.2105  enc   36.6504 (raw 1332, line, enc-pos   +0.0')  402 p/s  pulses 380108  lash unknown  last -
+SLEW  1/8  pos   36.6497  target   16.2105  enc   36.6504 (raw 1332, line, enc-pos   +0.0')  441 p/s  pulses 380113  lash unknown  last -
+SLEW  1/8  pos   36.6489  target   16.2105  enc   36.6504 (raw 1332, line, enc-pos   +0.1')  496 p/s  pulses 380121  lash unknown  last -
+SLEW  1/8  pos   36.2481  target   16.2105  enc   36.4746 (raw 1330, line, enc-pos  +13.6')  2000 p/s  pulses 383769  lash unknown  last -
+SLEW  1/8  pos   35.8080  target   16.2105  enc   36.1230 (raw 1326, line, enc-pos  +18.9')  2000 p/s  pulses 387775  lash unknown  last -
+SLEW  1/8  pos   35.3674  target   16.2105  enc   35.6836 (raw 1321, line, enc-pos  +19.0')  2000 p/s  pulses 391785  lash unknown  last -
+SLEW  1/8  pos   34.9269  target   16.2105  enc   35.2441 (raw 1316, line, enc-pos  +19.0')  2000 p/s  pulses 395795  lash unknown  last -
+SLEW  1/8  pos   34.4865  target   16.2105  enc   34.8047 (raw 1311, line, enc-pos  +19.1')  2000 p/s  pulses 399803  lash unknown  last -
+SLEW  1/8  pos   34.0464  target   16.2105  enc   34.4531 (raw 1307, line, enc-pos  +24.4')  2000 p/s  pulses 403809  lash unknown  last -
+SLEW  1/8  pos   33.6063  target   16.2105  enc   34.0137 (raw 1302, line, enc-pos  +24.4')  2000 p/s  pulses 407815  lash unknown  last -
+SLEW  1/8  pos   33.1661  target   16.2105  enc   33.5742 (raw 1297, line, enc-pos  +24.5')  2000 p/s  pulses 411822  lash unknown  last -
+SLEW  1/8  pos   32.7255  target   16.2105  enc   33.2227 (raw 1293, line, enc-pos  +29.8')  2000 p/s  pulses 415832  lash unknown  last -
+SLEW  1/8  pos   32.2852  target   16.2105  enc   32.7832 (raw 1288, line, enc-pos  +29.9')  2000 p/s  pulses 419840  lash unknown  last -
+SLEW  1/8  pos   31.8449  target   16.2105  enc   32.4316 (raw 1284, line, enc-pos  +35.2')  2000 p/s  pulses 423848  lash unknown  last -
+SLEW  1/8  pos   31.4045  target   16.2105  enc   31.9922 (raw 1279, line, enc-pos  +35.3')  2000 p/s  pulses 427856  lash unknown  last -
+SLEW  1/8  pos   30.9638  target   16.2105  enc   31.5527 (raw 1274, line, enc-pos  +35.3')  2000 p/s  pulses 431868  lash unknown  last -
+SLEW  1/8  pos   30.5234  target   16.2105  enc   31.1133 (raw 1269, line, enc-pos  +35.4')  2000 p/s  pulses 435876  lash unknown  last -
+SLEW  1/8  pos   30.0831  target   16.2105  enc   30.7617 (raw 1265, line, enc-pos  +40.7')  2000 p/s  pulses 439884  lash unknown  last -
+SLEW  1/8  pos   29.6428  target   16.2105  enc   30.3223 (raw 1260, line, enc-pos  +40.8')  2000 p/s  pulses 443892  lash unknown  last -
+SLEW  1/8  pos   29.2026  target   16.2105  enc   29.8828 (raw 1255, line, enc-pos  +40.8')  2000 p/s  pulses 447898  lash unknown  last -
+SLEW  1/8  pos   28.7624  target   16.2105  enc   29.5312 (raw 1251, line, enc-pos  +46.1')  2000 p/s  pulses 451905  lash unknown  last -
+SLEW  1/8  pos   28.3219  target   16.2105  enc   29.0918 (raw 1246, line, enc-pos  +46.2')  2000 p/s  pulses 455915  lash unknown  last -
+SLEW  1/8  pos   27.8818  target   16.2105  enc   28.7402 (raw 1242, line, enc-pos  +51.5')  2000 p/s  pulses 459921  lash unknown  last -
+SLEW  1/8  pos   27.4417  target   16.2105  enc   28.3008 (raw 1237, line, enc-pos  +51.5')  2000 p/s  pulses 463927  lash unknown  last -
+SLEW  1/8  pos   27.0013  target   16.2105  enc   27.8613 (raw 1232, line, enc-pos  +51.6')  2000 p/s  pulses 467935  lash unknown  last -
+SLEW  1/8  pos   26.5612  target   16.2105  enc   27.4219 (raw 1227, line, enc-pos  +51.6')  2000 p/s  pulses 471941  lash unknown  last -
+SLEW  1/8  pos   26.1211  target   16.2105  enc   26.9824 (raw 1222, line, enc-pos  +51.7')  2000 p/s  pulses 475947  lash unknown  last -
+SLEW  1/8  pos   25.6810  target   16.2105  enc   26.5430 (raw 1217, line, enc-pos  +51.7')  2000 p/s  pulses 479953  lash unknown  last -
+SLEW  1/8  pos   25.2410  target   16.2105  enc   26.1914 (raw 1213, line, enc-pos  +57.0')  2000 p/s  pulses 483958  lash unknown  last -
+SLEW  1/8  pos   24.8009  target   16.2105  enc   25.7520 (raw 1208, line, enc-pos  +57.1')  2000 p/s  pulses 487964  lash unknown  last -
+SLEW  1/8  pos   24.3605  target   16.2105  enc   25.3125 (raw 1203, line, enc-pos  +57.1')  2000 p/s  pulses 491972  lash unknown  last -
+SLEW  1/8  pos   23.9204  target   16.2105  enc   24.9609 (raw 1199, line, enc-pos  +62.4')  2000 p/s  pulses 495978  lash unknown  last -
+SLEW  1/8  pos   23.4799  target   16.2105  enc   24.5215 (raw 1194, line, enc-pos  +62.5')  2000 p/s  pulses 499988  lash unknown  last -
+SLEW  1/8  pos   23.0398  target   16.2105  enc   24.0820 (raw 1189, line, enc-pos  +62.5')  2000 p/s  pulses 503994  lash unknown  last -
+SLEW  1/8  pos   22.5996  target   16.2105  enc   23.6426 (raw 1184, line, enc-pos  +62.6')  2000 p/s  pulses 508000  lash unknown  last -
+SLEW  1/8  pos   22.1593  target   16.2105  enc   23.2031 (raw 1179, line, enc-pos  +62.6')  2000 p/s  pulses 512008  lash unknown  last -
+SLEW  1/8  pos   21.7177  target   16.2105  enc   22.7637 (raw 1174, line, enc-pos  +62.8')  2000 p/s  pulses 516028  lash unknown  last -
+SLEW  1/8  pos   21.2747  target   16.2105  enc   22.4121 (raw 1170, line, enc-pos  +68.2')  2000 p/s  pulses 520060  lash unknown  last -
+SLEW  1/8  pos   20.8317  target   16.2105  enc   21.9727 (raw 1165, line, enc-pos  +68.5')  2000 p/s  pulses 524092  lash unknown  last -
+SLEW  1/8  pos   20.3883  target   16.2105  enc   21.5332 (raw 1160, line, enc-pos  +68.7')  2000 p/s  pulses 528128  lash unknown  last -
+SLEW  1/8  pos   19.9453  target   16.2105  enc   21.0938 (raw 1155, line, enc-pos  +68.9')  2000 p/s  pulses 532160  lash unknown  last -
+SLEW  1/8  pos   19.5022  target   16.2105  enc   20.6543 (raw 1150, line, enc-pos  +69.1')  2000 p/s  pulses 536194  lash unknown  last -
+SLEW  1/8  pos   19.0590  target   16.2105  enc   20.3027 (raw 1146, line, enc-pos  +74.6')  2000 p/s  pulses 540228  lash unknown  last -
+SLEW  1/8  pos   18.6157  target   16.2105  enc   19.8633 (raw 1141, line, enc-pos  +74.9')  2000 p/s  pulses 544263  lash unknown  last -
+SLEW  1/8  pos   18.1725  target   16.2105  enc   19.4238 (raw 1136, line, enc-pos  +75.1')  2000 p/s  pulses 548297  lash unknown  last -
+SLEW  1/8  pos   17.7293  target   16.2105  enc   18.9844 (raw 1131, line, enc-pos  +75.3')  2000 p/s  pulses 552331  lash unknown  last -
+SLEW  1/8  pos   17.2861  target   16.2105  enc   18.6328 (raw 1127, line, enc-pos  +80.8')  2000 p/s  pulses 556365  lash unknown  last -
+SLEW  1/8  pos   16.8431  target   16.2105  enc   18.1934 (raw 1122, line, enc-pos  +81.0')  2000 p/s  pulses 560397  lash unknown  last -
+SLEW  1/8  pos   16.4002  target   16.2105  enc   17.7539 (raw 1117, line, enc-pos  +81.2')  2000 p/s  pulses 564429  lash unknown  last -
+SLEW  1/8  pos   16.3797  target   16.6500  enc   17.5781 (raw 1115, line, enc-pos  +71.9')  2000 p/s  pulses 567695  lash unknown  last -
+IDLE  1/8  pos   16.6500  target   16.6500  enc   17.6660 (raw 1116, line, enc-pos  +61.0')  pulses 570155  lash taken up  last arrived
+### goto 16.7 -> IDLE  1/8  pos   16.6500  target   16.6500  enc   17.6660 (raw 1116, line, enc-pos  +61.0')  pulses 570155  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   17.6660  target   17.6660  enc   17.6660 (raw 1116, line, enc-pos   +0.0')  pulses 570155  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   17.6660  target   17.6660  enc   17.6660 (raw 1116, line, enc-pos   +0.0')  pulses 570155  lash unknown  last arrived
+###   re-seeded: IDLE  1/8  pos   17.6660  target   17.6660  enc   17.6660 (raw 1116, line, enc-pos   +0.0')  pulses 570155  lash unknown  last arrived
+>>> g 0.00
+goto 0.0000 deg: moving
+SLEW  1/8  pos   17.6659  target   -0.4395  enc   17.6660 (raw 1116, line, enc-pos   +0.0')  401 p/s  pulses 570156  lash unknown  last -
+SLEW  1/8  pos   17.6654  target   -0.4395  enc   17.6660 (raw 1116, line, enc-pos   +0.0')  441 p/s  pulses 570161  lash unknown  last -
+SLEW  1/8  pos   17.6623  target   -0.4395  enc   17.6660 (raw 1116, line, enc-pos   +0.2')  605 p/s  pulses 570189  lash unknown  last -
+SLEW  1/8  pos   17.2534  target   -0.4395  enc   17.5781 (raw 1115, line, enc-pos  +19.5')  2000 p/s  pulses 573911  lash unknown  last -
+SLEW  1/8  pos   16.8104  target   -0.4395  enc   17.1387 (raw 1110, line, enc-pos  +19.7')  2000 p/s  pulses 577943  lash unknown  last -
+SLEW  1/8  pos   16.3670  target   -0.4395  enc   16.6992 (raw 1105, line, enc-pos  +19.9')  2000 p/s  pulses 581979  lash unknown  last -
+SLEW  1/8  pos   15.9238  target   -0.4395  enc   16.2598 (raw 1100, line, enc-pos  +20.2')  2000 p/s  pulses 586013  lash unknown  last -
+SLEW  1/8  pos   15.4808  target   -0.4395  enc   15.8203 (raw 1095, line, enc-pos  +20.4')  2000 p/s  pulses 590045  lash unknown  last -
+SLEW  1/8  pos   15.0379  target   -0.4395  enc   15.3809 (raw 1090, line, enc-pos  +20.6')  2000 p/s  pulses 594077  lash unknown  last -
+SLEW  1/8  pos   14.5947  target   -0.4395  enc   14.9414 (raw 1085, line, enc-pos  +20.8')  2000 p/s  pulses 598111  lash unknown  last -
+SLEW  1/8  pos   14.1515  target   -0.4395  enc   14.5020 (raw 1080, line, enc-pos  +21.0')  2000 p/s  pulses 602145  lash unknown  last -
+SLEW  1/8  pos   13.7085  target   -0.4395  enc   14.1504 (raw 1076, line, enc-pos  +26.5')  2000 p/s  pulses 606177  lash unknown  last -
+SLEW  1/8  pos   13.2656  target   -0.4395  enc   13.7109 (raw 1071, line, enc-pos  +26.7')  2000 p/s  pulses 610209  lash unknown  last -
+SLEW  1/8  pos   12.8225  target   -0.4395  enc   13.2715 (raw 1066, line, enc-pos  +26.9')  2000 p/s  pulses 614242  lash unknown  last -
+SLEW  1/8  pos   12.3793  target   -0.4395  enc   12.8320 (raw 1061, line, enc-pos  +27.2')  2000 p/s  pulses 618276  lash unknown  last -
+SLEW  1/8  pos   11.9363  target   -0.4395  enc   12.3047 (raw 1055, line, enc-pos  +22.1')  2000 p/s  pulses 622308  lash unknown  last -
+SLEW  1/8  pos   11.4931  target   -0.4395  enc   11.9531 (raw 1051, line, enc-pos  +27.6')  2000 p/s  pulses 626342  lash unknown  last -
+SLEW  1/8  pos   11.0502  target   -0.4395  enc   11.5137 (raw 1046, line, enc-pos  +27.8')  2000 p/s  pulses 630374  lash unknown  last -
+SLEW  1/8  pos   10.6072  target   -0.4395  enc   11.0742 (raw 1041, line, enc-pos  +28.0')  2000 p/s  pulses 634406  lash unknown  last -
+SLEW  1/8  pos   10.1642  target   -0.4395  enc   10.6348 (raw 1036, line, enc-pos  +28.2')  2000 p/s  pulses 638438  lash unknown  last -
+SLEW  1/8  pos    9.7213  target   -0.4395  enc   10.1953 (raw 1031, line, enc-pos  +28.4')  2000 p/s  pulses 642470  lash unknown  last -
+SLEW  1/8  pos    9.2781  target   -0.4395  enc    9.7559 (raw 1026, line, enc-pos  +28.7')  2000 p/s  pulses 646504  lash unknown  last -
+SLEW  1/8  pos    8.8352  target   -0.4395  enc    9.3164 (raw 1021, line, enc-pos  +28.9')  2000 p/s  pulses 650535  lash unknown  last -
+SLEW  1/8  pos    8.3922  target   -0.4395  enc    8.8770 (raw 1016, line, enc-pos  +29.1')  2000 p/s  pulses 654567  lash unknown  last -
+SLEW  1/8  pos    7.9490  target   -0.4395  enc    8.4375 (raw 1011, line, enc-pos  +29.3')  2000 p/s  pulses 658601  lash unknown  last -
+SLEW  1/8  pos    7.5056  target   -0.4395  enc    7.9980 (raw 1006, line, enc-pos  +29.5')  2000 p/s  pulses 662637  lash unknown  last -
+SLEW  1/8  pos    7.0625  target   -0.4395  enc    7.6465 (raw 1002, line, enc-pos  +35.0')  2000 p/s  pulses 666671  lash unknown  last -
+SLEW  1/8  pos    6.6195  target   -0.4395  enc    7.2070 (raw  997, line, enc-pos  +35.3')  2000 p/s  pulses 670703  lash unknown  last -
+SLEW  1/8  pos    6.1763  target   -0.4395  enc    6.7676 (raw  992, line, enc-pos  +35.5')  2000 p/s  pulses 674737  lash unknown  last -
+SLEW  1/8  pos    5.7333  target   -0.4395  enc    6.3281 (raw  987, line, enc-pos  +35.7')  2000 p/s  pulses 678769  lash unknown  last -
+SLEW  1/8  pos    5.2901  target   -0.4395  enc    5.8887 (raw  982, line, enc-pos  +35.9')  2000 p/s  pulses 682803  lash unknown  last -
+SLEW  1/8  pos    4.8472  target   -0.4395  enc    5.3613 (raw  976, line, enc-pos  +30.8')  2000 p/s  pulses 686835  lash unknown  last -
+SLEW  1/8  pos    4.4043  target   -0.4395  enc    4.9219 (raw  971, line, enc-pos  +31.1')  2000 p/s  pulses 690866  lash unknown  last -
+SLEW  1/8  pos    3.9613  target   -0.4395  enc    4.4824 (raw  966, line, enc-pos  +31.3')  2000 p/s  pulses 694898  lash unknown  last -
+SLEW  1/8  pos    3.5184  target   -0.4395  enc    4.0430 (raw  961, line, enc-pos  +31.5')  2000 p/s  pulses 698930  lash unknown  last -
+SLEW  1/8  pos    3.0754  target   -0.4395  enc    3.6914 (raw  957, line, enc-pos  +37.0')  2000 p/s  pulses 702962  lash unknown  last -
+SLEW  1/8  pos    2.6322  target   -0.4395  enc    3.2520 (raw  952, line, enc-pos  +37.2')  2000 p/s  pulses 706996  lash unknown  last -
+SLEW  1/8  pos    2.1888  target   -0.4395  enc    2.7246 (raw  946, line, enc-pos  +32.1')  2000 p/s  pulses 711032  lash unknown  last -
+SLEW  1/8  pos    1.7458  target   -0.4395  enc    2.2852 (raw  941, line, enc-pos  +32.4')  2000 p/s  pulses 715064  lash unknown  last -
+SLEW  1/8  pos    1.3026  target   -0.4395  enc    1.8457 (raw  936, line, enc-pos  +32.6')  2000 p/s  pulses 719098  lash unknown  last -
+SLEW  1/8  pos    0.8597  target   -0.4395  enc    1.3184 (raw  930, line, enc-pos  +27.5')  2000 p/s  pulses 723130  lash unknown  last -
+SLEW  1/8  pos    0.4167  target   -0.4395  enc    0.9668 (raw  926, line, enc-pos  +33.0')  2000 p/s  pulses 727162  lash unknown  last -
+SLEW  1/8  pos   -0.0264  target   -0.4395  enc    0.4395 (raw  920, line, enc-pos  +27.9')  2000 p/s  pulses 731195  lash unknown  last -
+SLEW  1/8  pos   -0.4368  target   -0.4395  enc    0.0879 (raw  916, line, enc-pos  +31.5')  634 p/s  pulses 734931  lash unknown  last -
+SLEW  1/8  pos   -0.0513  target    0.0000  enc    0.1758 (raw  917, line, enc-pos  +13.6')  1781 p/s  pulses 738488  lash unknown  last -
+IDLE  1/8  pos    0.0000  target    0.0000  enc    0.2637 (raw  918, line, enc-pos  +15.8')  pulses 738955  lash taken up  last arrived
+### goto 0.0 -> IDLE  1/8  pos    0.0000  target    0.0000  enc    0.2637 (raw  918, line, enc-pos  +15.8')  pulses 738955  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos    0.2637  target    0.2637  enc    0.2637 (raw  918, line, enc-pos   +0.0')  pulses 738955  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos    0.2637  target    0.2637  enc    0.2637 (raw  918, line, enc-pos   +0.0')  pulses 738955  lash unknown  last arrived
+###   re-seeded: IDLE  1/8  pos    0.2637  target    0.2637  enc    0.2637 (raw  918, line, enc-pos   +0.0')  pulses 738955  lash unknown  last arrived
+>>> C
+encoder map cleared
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos    0.2637  target    0.2637  enc    0.2637 (raw  918, line, enc-pos   +0.0')  pulses 738955  lash unknown  last arrived
+>>> c
+calibrating: forward sweep in 1 deg steps (x aborts)
+SLEW  1/8  pos    0.2636  target   -1.9394  enc    0.2637 (raw  918, line, enc-pos   +0.0')  400 p/s  pulses 738956  lash unknown  last -
+  cal   0    -1.50 deg  raw  898
+  cal   1    -0.50 deg  raw  907
+  cal   2     0.50 deg  raw  918
+  cal   3     1.50 deg  raw  928
+  cal   4     2.50 deg  raw  939
+  cal   5     3.50 deg  raw  949
+  cal   6     4.50 deg  raw  960
+  cal   7     5.50 deg  raw  971
+  cal   8     6.50 deg  raw  982
+  cal   9     7.50 deg  raw  993
+  cal  10     8.50 deg  raw 1004
+  cal  11     9.50 deg  raw 1015
+  cal  12    10.50 deg  raw 1026
+  cal  13    11.50 deg  raw 1038
+  cal  14    12.50 deg  raw 1049
+  cal  15    13.50 deg  raw 1061
+  cal  16    14.50 deg  raw 1072
+  cal  17    15.50 deg  raw 1083
+  cal  18    16.50 deg  raw 1094
+  cal  19    17.50 deg  raw 1106
+  cal  20    18.50 deg  raw 1117
+  cal  21    19.50 deg  raw 1128
+  cal  22    20.50 deg  raw 1139
+  cal  23    21.50 deg  raw 1151
+  cal  24    22.50 deg  raw 1162
+  cal  25    23.50 deg  raw 1172
+  cal  26    24.50 deg  raw 1184
+  cal  27    25.50 deg  raw 1195
+  cal  28    26.50 deg  raw 1206
+  cal  29    27.50 deg  raw 1217
+  cal  30    28.50 deg  raw 1229
+  cal  31    29.50 deg  raw 1240
+  cal  32    30.50 deg  raw 1251
+  cal  33    31.50 deg  raw 1261
+  cal  34    32.50 deg  raw 1272
+  cal  35    33.50 deg  raw 1283
+  cal  36    34.50 deg  raw 1294
+  cal  37    35.50 deg  raw 1304
+  cal  38    36.50 deg  raw 1316
+  cal  39    37.50 deg  raw 1326
+  cal  40    38.50 deg  raw 1336
+  cal  41    39.50 deg  raw 1348
+  cal  42    40.50 deg  raw 1359
+  cal  43    41.50 deg  raw 1369
+  cal  44    42.50 deg  raw 1379
+  cal  45    43.50 deg  raw 1390
+  cal  46    44.50 deg  raw 1401
+  cal  47    45.50 deg  raw 1412
+  cal  48    46.50 deg  raw 1422
+  cal  49    47.50 deg  raw 1433
+  cal  50    48.50 deg  raw 1444
+  cal  51    49.50 deg  raw 1455
+  cal  52    50.50 deg  raw 1466
+  cal  53    51.50 deg  raw 1477
+  cal  54    52.50 deg  raw 1487
+  cal  55    53.50 deg  raw 1497
+  cal  56    54.50 deg  raw 1508
+  cal  57    55.50 deg  raw 1519
+  cal  58    56.50 deg  raw 1529
+  cal  59    57.50 deg  raw 1539
+  cal  60    58.50 deg  raw 1550
+  cal  61    59.50 deg  raw 1561
+  cal  62    60.50 deg  raw 1572
+  cal  63    61.50 deg  raw 1583
+  cal  64    62.50 deg  raw 1593
+  cal  65    63.50 deg  raw 1604
+  cal  66    64.50 deg  raw 1614
+  cal  67    65.50 deg  raw 1625
+  cal  68    66.50 deg  raw 1635
+  cal  69    67.50 deg  raw 1646
+  cal  70    68.50 deg  raw 1657
+  cal  71    69.50 deg  raw 1668
+  cal  72    70.50 deg  raw 1679
+  cal  73    71.50 deg  raw 1690
+  cal  74    72.50 deg  raw 1700
+  cal  75    73.50 deg  raw 1711
+  cal  76    74.50 deg  raw 1722
+  cal  77    75.50 deg  raw 1732
+  cal  78    76.50 deg  raw 1742
+  cal  79    77.50 deg  raw 1753
+  cal  80    78.50 deg  raw 1764
+  cal  81    79.50 deg  raw 1774
+  cal  82    80.50 deg  raw 1785
+  cal  83    81.50 deg  raw 1796
+  cal  84    82.50 deg  raw 1806
+  cal  85    83.50 deg  raw 1817
+  cal  86    84.50 deg  raw 1827
+  cal  87    85.50 deg  raw 1838
+  cal  88    86.50 deg  raw 1849
+  cal  89    87.50 deg  raw 1858
+  cal  90    88.50 deg  raw 1869
+  cal  91    89.50 deg  raw 1880
+  cal  92    90.50 deg  raw 1883
+  cal  93    91.50 deg  raw 1883
+  cal  94    92.50 deg  raw 1883
+  cal  95    93.50 deg  raw 1883
+  cal  96    94.50 deg  raw 1883
+  cal  97    95.50 deg  raw 1883
+  cal  98    96.50 deg  raw 1883
+  cal  99    97.50 deg  raw 1884
+  cal 100    98.50 deg  raw 1884
+  cal 101    99.50 deg  raw 1884
+  cal 102   100.50 deg  raw 1895
+  cal 103   101.50 deg  raw 1906
+  cal 104   102.50 deg  raw 1916
+  cal 105   103.50 deg  raw 1928
+  cal 106   104.50 deg  raw 1938
+  cal 107   105.50 deg  raw 1949
+  cal 108   106.50 deg  raw 1959
+  cal 109   107.50 deg  raw 1970
+  cal 110   108.50 deg  raw 1980
+  cal 111   109.50 deg  raw 1990
+  cal 112   110.50 deg  raw 2000
+  cal 113   111.50 deg  raw 2011
+  cal 114   112.50 deg  raw 2021
+  cal 115   113.50 deg  raw 2031
+  cal 116   114.50 deg  raw 2042
+  cal 117   115.50 deg  raw 2052
+  cal 118   116.50 deg  raw 2063
+  cal 119   117.50 deg  raw 2073
+  cal 120   118.50 deg  raw 2083
+  cal 121   119.50 deg  raw 2093
+  cal 122   120.50 deg  raw 2104
+  cal 123   121.50 deg  raw 2113
+  cal 124   122.50 deg  raw 2119
+  cal 125   123.50 deg  raw 2119
+  cal 126   124.50 deg  raw 2119
+  cal 127   125.50 deg  raw 2119
+  cal 128   126.50 deg  raw 2120
+  cal 129   127.50 deg  raw 2120
+  cal 130   128.50 deg  raw 2120
+  cal 131   129.50 deg  raw 2122
+  cal 132   130.50 deg  raw 2132
+  cal 133   131.50 deg  raw 2142
+  cal 134   132.50 deg  raw 2152
+  cal 135   133.50 deg  raw 2162
+  cal 136   134.50 deg  raw 2173
+  cal 137   135.50 deg  raw 2183
+  cal 138   136.50 deg  raw 2193
+  cal 139   137.50 deg  raw 2204
+  cal 140   138.50 deg  raw 2214
+  cal 141   139.50 deg  raw 2224
+  cal 142   140.50 deg  raw 2235
+  cal 143   141.50 deg  raw 2246
+  cal 144   142.50 deg  raw 2257
+  cal 145   143.50 deg  raw 2266
+  cal 146   144.50 deg  raw 2277
+  cal 147   145.50 deg  raw 2288
+  cal 148   146.50 deg  raw 2299
+  cal 149   147.50 deg  raw 2310
+  cal 150   148.50 deg  raw 2321
+  cal 151   149.50 deg  raw 2331
+  cal 152   150.50 deg  raw 2342
+  cal 153   151.50 deg  raw 2352
+  cal 154   152.50 deg  raw 2364
+  cal 155   153.50 deg  raw 2374
+  cal 156   154.50 deg  raw 2385
+  cal 157   155.50 deg  raw 2396
+  cal 158   156.50 deg  raw 2408
+  cal 159   157.50 deg  raw 2419
+  cal 160   158.50 deg  raw 2430
+  cal 161   159.50 deg  raw 2442
+  cal 162   160.50 deg  raw 2454
+  cal 163   161.50 deg  raw 2465
+  cal 164   162.50 deg  raw 2477
+  cal 165   163.50 deg  raw 2489
+  cal 166   164.50 deg  raw 2500
+  cal 167   165.50 deg  raw 2511
+  cal 168   166.50 deg  raw 2522
+  cal 169   167.50 deg  raw 2534
+  cal 170   168.50 deg  raw 2545
+  cal 171   169.50 deg  raw 2557
+  cal 172   170.50 deg  raw 2569
+  cal 173   171.50 deg  raw 2581
+  cal 174   172.50 deg  raw 2593
+  cal 175   173.50 deg  raw 2604
+  cal 176   174.50 deg  raw 2616
+  cal 177   175.50 deg  raw 2619
+  cal 178   176.50 deg  raw 2619
+  cal 179   177.50 deg  raw 2620
+  cal 180   178.50 deg  raw 2620
+  cal 181   179.50 deg  raw 2620
+  cal 182   180.50 deg  raw 2620
+  cal 183   181.50 deg  raw 2620
+calibration done: 184 points saved. Rewind with r.
+IDLE  1/8  pos  181.5005  target  181.5005  enc  177.5006 (raw 2620, map, enc-pos -240.0')  pulses 2428719  lash taken up  last arrived
+### map: ['calibration done: 184 points saved. Rewind with r.'] (15.8 min)
+>>> s
+IDLE  1/8  pos  181.5005  target  181.5005  enc  177.5006 (raw 2620, map, enc-pos -240.0')  pulses 2428719  lash taken up  last arrived
+>>> g 0.00
+goto 0.0000 deg: moving
+SLEW  1/8  pos  181.5004  target   -0.4395  enc  177.5006 (raw 2620, map, enc-pos -240.0')  401 p/s  pulses 2428720  lash unknown  last -
+SLEW  1/8  pos  181.4999  target   -0.4395  enc  177.5006 (raw 2620, map, enc-pos -240.0')  441 p/s  pulses 2428725  lash unknown  last -
+SLEW  1/8  pos  181.4990  target   -0.4395  enc  177.5006 (raw 2620, map, enc-pos -239.9')  496 p/s  pulses 2428733  lash unknown  last -
+SLIP: encoder and position drifted -2.15 deg apart during this move. Motion stopped. Gears skipping? Free/fix, then z to re-seed.
+IDLE  1/8  pos  181.3199  target  181.3199  enc  175.1672 (raw 2618, map, enc-pos -369.2')  pulses 2430363  lash unknown  last stopped
+### rewind -> IDLE  1/8  pos  181.3199  target  181.3199  enc  175.1672 (raw 2618, map, enc-pos -369.2')  pulses 2430363  lash unknown  last stopped (0.0 min)
+>>> s
+IDLE  1/8  pos  181.3199  target  181.3199  enc  175.1672 (raw 2618, map, enc-pos -369.2')  pulses 2430363  lash unknown  last stopped
+### IDLE  1/8  pos  181.3199  target  181.3199  enc  175.1672 (raw 2618, map, enc-pos -369.2')  pulses 2430363  lash unknown  last stopped
+>>> s
+IDLE  1/8  pos  181.3199  target  181.3199  enc  175.1672 (raw 2618, map, enc-pos -369.2')  pulses 2430363  lash unknown  last stopped
+### IDLE  1/8  pos  181.3199  target  181.3199  enc  175.1672 (raw 2618, map, enc-pos -369.2')  pulses 2430363  lash unknown  last stopped
+### === end
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 304  GSTAT 0x0
+encoder: raw 2592  AGC 4/128  magnitude 2081  magnet detected  map loaded (184 pts)
+clock: 2026-12-07 04:48:42Z  23.50 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 12.28 V  camera off  gps off
+IDLE  1/8  pos  172.4172  target  172.4172  enc  172.4172 (raw 2592, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+### === regear: step home, map, rewind  2026-12-06 20:48:45
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  172.4172  target  172.4172  enc  172.4172 (raw 2592, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos  172.4172  target  172.4172  enc  172.4172 (raw 2592, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+### start: IDLE  1/8  pos  172.4172  target  172.4172  enc  172.4172 (raw 2592, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> g 152.42
+goto 152.4200 deg: moving
+SLEW  1/8  pos  172.4171  target  151.9806  enc  172.4172 (raw 2592, map, enc-pos   +0.0')  402 p/s  pulses 1  lash unknown  last -
+SLEW  1/8  pos  172.4165  target  151.9806  enc  172.4172 (raw 2592, map, enc-pos   +0.0')  442 p/s  pulses 6  lash unknown  last -
+SLEW  1/8  pos  172.4162  target  151.9806  enc  172.4172 (raw 2592, map, enc-pos   +0.1')  464 p/s  pulses 9  lash unknown  last -
+SLEW  1/8  pos  172.0173  target  151.9806  enc  172.0005 (raw 2587, map, enc-pos   -1.0')  2000 p/s  pulses 3640  lash unknown  last -
+SLEW  1/8  pos  171.5772  target  151.9806  enc  171.5839 (raw 2582, map, enc-pos   +0.4')  2000 p/s  pulses 7646  lash unknown  last -
+SLEW  1/8  pos  171.1368  target  151.9806  enc  171.1672 (raw 2577, map, enc-pos   +1.8')  2000 p/s  pulses 11654  lash unknown  last -
+SLEW  1/8  pos  170.6967  target  151.9806  enc  170.7505 (raw 2572, map, enc-pos   +3.2')  2000 p/s  pulses 15660  lash unknown  last -
+SLEW  1/8  pos  170.2560  target  151.9806  enc  170.4172 (raw 2568, map, enc-pos   +9.7')  2000 p/s  pulses 19672  lash unknown  last -
+SLEW  1/8  pos  169.8154  target  151.9806  enc  169.9172 (raw 2562, map, enc-pos   +6.1')  2000 p/s  pulses 23682  lash unknown  last -
+SLEW  1/8  pos  169.3748  target  151.9806  enc  169.5005 (raw 2557, map, enc-pos   +7.5')  2000 p/s  pulses 27692  lash unknown  last -
+SLEW  1/8  pos  168.9344  target  151.9806  enc  169.0838 (raw 2552, map, enc-pos   +9.0')  2000 p/s  pulses 31701  lash unknown  last -
+SLEW  1/8  pos  168.4941  target  151.9806  enc  168.7505 (raw 2548, map, enc-pos  +15.4')  2000 p/s  pulses 35709  lash unknown  last -
+SLEW  1/8  pos  168.0540  target  151.9806  enc  168.3187 (raw 2543, map, enc-pos  +15.9')  2000 p/s  pulses 39715  lash unknown  last -
+SLEW  1/8  pos  167.6134  target  151.9806  enc  167.8641 (raw 2538, map, enc-pos  +15.0')  2000 p/s  pulses 43725  lash unknown  last -
+SLEW  1/8  pos  167.1731  target  151.9806  enc  167.4172 (raw 2533, map, enc-pos  +14.6')  2000 p/s  pulses 47733  lash unknown  last -
+SLEW  1/8  pos  166.7323  target  151.9806  enc  166.9172 (raw 2527, map, enc-pos  +11.1')  2000 p/s  pulses 51745  lash unknown  last -
+SLEW  1/8  pos  166.2915  target  151.9806  enc  166.5005 (raw 2522, map, enc-pos  +12.5')  2000 p/s  pulses 55757  lash unknown  last -
+SLEW  1/8  pos  165.8510  target  151.9806  enc  165.9551 (raw 2516, map, enc-pos   +6.2')  2000 p/s  pulses 59767  lash unknown  last -
+SLEW  1/8  pos  165.4104  target  151.9806  enc  165.5005 (raw 2511, map, enc-pos   +5.4')  2000 p/s  pulses 63777  lash unknown  last -
+SLEW  1/8  pos  164.9697  target  151.9806  enc  165.1369 (raw 2507, map, enc-pos  +10.0')  2000 p/s  pulses 67789  lash unknown  last -
+SLEW  1/8  pos  164.5292  target  151.9806  enc  164.5914 (raw 2501, map, enc-pos   +3.7')  2000 p/s  pulses 71798  lash unknown  last -
+SLEW  1/8  pos  164.0886  target  151.9806  enc  164.2278 (raw 2497, map, enc-pos   +8.4')  2000 p/s  pulses 75809  lash unknown  last -
+SLEW  1/8  pos  163.6451  target  151.9806  enc  163.7732 (raw 2492, map, enc-pos   +7.7')  2000 p/s  pulses 79845  lash unknown  last -
+SLEW  1/8  pos  163.2017  target  151.9806  enc  163.3338 (raw 2487, map, enc-pos   +7.9')  2000 p/s  pulses 83881  lash unknown  last -
+SLEW  1/8  pos  162.7588  target  151.9806  enc  162.8338 (raw 2481, map, enc-pos   +4.5')  2000 p/s  pulses 87913  lash unknown  last -
+SLEW  1/8  pos  162.3154  target  151.9806  enc  162.5005 (raw 2477, map, enc-pos  +11.1')  2000 p/s  pulses 91949  lash unknown  last -
+SLEW  1/8  pos  161.8722  target  151.9806  enc  162.1672 (raw 2473, map, enc-pos  +17.7')  2000 p/s  pulses 95983  lash unknown  last -
+SLEW  1/8  pos  161.4291  target  151.9806  enc  161.8338 (raw 2469, map, enc-pos  +24.3')  2000 p/s  pulses 100016  lash unknown  last -
+SLEW  1/8  pos  160.9857  target  151.9806  enc  161.4096 (raw 2464, map, enc-pos  +25.4')  2000 p/s  pulses 104052  lash unknown  last -
+SLEW  1/8  pos  160.5425  target  151.9806  enc  161.0459 (raw 2460, map, enc-pos  +30.2')  2000 p/s  pulses 108086  lash unknown  last -
+SLEW  1/8  pos  160.0991  target  151.9806  enc  160.5005 (raw 2454, map, enc-pos  +24.1')  2000 p/s  pulses 112122  lash unknown  last -
+SLEW  1/8  pos  159.6559  target  151.9806  enc  160.0838 (raw 2449, map, enc-pos  +25.7')  2000 p/s  pulses 116156  lash unknown  last -
+SLEW  1/8  pos  159.2127  target  151.9806  enc  159.6672 (raw 2444, map, enc-pos  +27.3')  2000 p/s  pulses 120190  lash unknown  last -
+SLEW  1/8  pos  158.7695  target  151.9806  enc  159.2505 (raw 2439, map, enc-pos  +28.9')  2000 p/s  pulses 124224  lash unknown  last -
+SLEW  1/8  pos  158.3263  target  151.9806  enc  158.9172 (raw 2435, map, enc-pos  +35.4')  2000 p/s  pulses 128258  lash unknown  last -
+SLEW  1/8  pos  157.8834  target  151.9806  enc  158.5005 (raw 2430, map, enc-pos  +37.0')  2000 p/s  pulses 132290  lash unknown  last -
+SLEW  1/8  pos  157.4402  target  151.9806  enc  158.0459 (raw 2425, map, enc-pos  +36.3')  2000 p/s  pulses 136324  lash unknown  last -
+SLEW  1/8  pos  156.9972  target  151.9806  enc  157.5914 (raw 2420, map, enc-pos  +35.7')  2000 p/s  pulses 140356  lash unknown  last -
+SLEW  1/8  pos  156.5541  target  151.9806  enc  157.0459 (raw 2414, map, enc-pos  +29.5')  2000 p/s  pulses 144389  lash unknown  last -
+SLEW  1/8  pos  156.1107  target  151.9806  enc  156.5914 (raw 2409, map, enc-pos  +28.8')  2000 p/s  pulses 148425  lash unknown  last -
+SLEW  1/8  pos  155.6678  target  151.9806  enc  156.1671 (raw 2404, map, enc-pos  +30.0')  2000 p/s  pulses 152457  lash unknown  last -
+SLEW  1/8  pos  155.2243  target  151.9806  enc  155.7505 (raw 2399, map, enc-pos  +31.6')  2000 p/s  pulses 156493  lash unknown  last -
+SLEW  1/8  pos  154.7809  target  151.9806  enc  155.3187 (raw 2394, map, enc-pos  +32.3')  2000 p/s  pulses 160529  lash unknown  last -
+SLEW  1/8  pos  154.3378  target  151.9806  enc  154.8641 (raw 2389, map, enc-pos  +31.6')  2000 p/s  pulses 164563  lash unknown  last -
+SLEW  1/8  pos  153.8946  target  151.9806  enc  154.4096 (raw 2384, map, enc-pos  +30.9')  2000 p/s  pulses 168597  lash unknown  last -
+SLEW  1/8  pos  153.4516  target  151.9806  enc  153.9550 (raw 2379, map, enc-pos  +30.2')  2000 p/s  pulses 172629  lash unknown  last -
+SLEW  1/8  pos  153.0084  target  151.9806  enc  153.4005 (raw 2373, map, enc-pos  +23.5')  2000 p/s  pulses 176663  lash unknown  last -
+SLEW  1/8  pos  152.5650  target  151.9806  enc  152.9005 (raw 2368, map, enc-pos  +20.1')  2000 p/s  pulses 180699  lash unknown  last -
+SLEW  1/8  pos  152.1216  target  151.9806  enc  152.4171 (raw 2363, map, enc-pos  +17.7')  2000 p/s  pulses 184735  lash unknown  last -
+SLEW  1/8  pos  152.1987  target  152.4200  enc  152.4171 (raw 2363, map, enc-pos  +13.1')  2000 p/s  pulses 188003  lash unknown  last -
+IDLE  1/8  pos  152.4200  target  152.4200  enc  152.6005 (raw 2365, map, enc-pos  +10.8')  pulses 190017  lash taken up  last arrived
+### goto 152.4 -> IDLE  1/8  pos  152.4200  target  152.4200  enc  152.6005 (raw 2365, map, enc-pos  +10.8')  pulses 190017  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  152.6005  target  152.6005  enc  152.6005 (raw 2365, map, enc-pos   +0.0')  pulses 190017  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  152.6005  target  152.6005  enc  152.6005 (raw 2365, map, enc-pos   +0.0')  pulses 190017  lash unknown  last arrived
+###   re-seeded: IDLE  1/8  pos  152.6005  target  152.6005  enc  152.6005 (raw 2365, map, enc-pos   +0.0')  pulses 190017  lash unknown  last arrived
+>>> g 132.60
+goto 132.6000 deg: moving
+SLEW  1/8  pos  152.6003  target  132.1606  enc  152.6005 (raw 2365, map, enc-pos   +0.0')  402 p/s  pulses 190018  lash unknown  last -
+SLEW  1/8  pos  152.5998  target  132.1606  enc  152.6005 (raw 2365, map, enc-pos   +0.0')  441 p/s  pulses 190023  lash unknown  last -
+SLEW  1/8  pos  152.5989  target  132.1606  enc  152.6005 (raw 2365, map, enc-pos   +0.1')  496 p/s  pulses 190031  lash unknown  last -
+SLEW  1/8  pos  152.1984  target  132.1606  enc  152.2505 (raw 2361, map, enc-pos   +3.1')  2000 p/s  pulses 193677  lash unknown  last -
+SLEW  1/8  pos  151.7582  target  132.1606  enc  151.9171 (raw 2357, map, enc-pos   +9.5')  2000 p/s  pulses 197683  lash unknown  last -
+SLEW  1/8  pos  151.3179  target  132.1606  enc  151.5005 (raw 2352, map, enc-pos  +11.0')  2000 p/s  pulses 201691  lash unknown  last -
+SLEW  1/8  pos  150.8776  target  132.1606  enc  151.0005 (raw 2347, map, enc-pos   +7.4')  2000 p/s  pulses 205699  lash unknown  last -
+SLEW  1/8  pos  150.4372  target  132.1606  enc  150.5005 (raw 2342, map, enc-pos   +3.8')  2000 p/s  pulses 209707  lash unknown  last -
+SLEW  1/8  pos  149.9972  target  132.1606  enc  150.0459 (raw 2337, map, enc-pos   +2.9')  2000 p/s  pulses 213712  lash unknown  last -
+SLEW  1/8  pos  149.5571  target  132.1606  enc  149.5914 (raw 2332, map, enc-pos   +2.1')  2000 p/s  pulses 217718  lash unknown  last -
+SLEW  1/8  pos  149.1170  target  132.1606  enc  149.0005 (raw 2326, map, enc-pos   -7.0')  2000 p/s  pulses 221724  lash unknown  last -
+SLEW  1/8  pos  148.6769  target  132.1606  enc  148.6004 (raw 2322, map, enc-pos   -4.6')  2000 p/s  pulses 225730  lash unknown  last -
+SLEW  1/8  pos  148.2364  target  132.1606  enc  148.1368 (raw 2317, map, enc-pos   -6.0')  2000 p/s  pulses 229740  lash unknown  last -
+SLEW  1/8  pos  147.7960  target  132.1606  enc  147.6823 (raw 2312, map, enc-pos   -6.8')  2000 p/s  pulses 233748  lash unknown  last -
+SLEW  1/8  pos  147.3557  target  132.1606  enc  147.2277 (raw 2307, map, enc-pos   -7.7')  2000 p/s  pulses 237756  lash unknown  last -
+SLEW  1/8  pos  146.9156  target  132.1606  enc  146.7732 (raw 2302, map, enc-pos   -8.5')  2000 p/s  pulses 241762  lash unknown  last -
+SLEW  1/8  pos  146.4752  target  132.1606  enc  146.4095 (raw 2298, map, enc-pos   -3.9')  2000 p/s  pulses 245770  lash unknown  last -
+SLEW  1/8  pos  146.0351  target  132.1606  enc  145.9550 (raw 2293, map, enc-pos   -4.8')  2000 p/s  pulses 249776  lash unknown  last -
+SLEW  1/8  pos  145.5950  target  132.1606  enc  145.5005 (raw 2288, map, enc-pos   -5.7')  2000 p/s  pulses 253782  lash unknown  last -
+SLEW  1/8  pos  145.1549  target  132.1606  enc  145.0459 (raw 2283, map, enc-pos   -6.5')  2000 p/s  pulses 257788  lash unknown  last -
+SLEW  1/8  pos  144.7146  target  132.1606  enc  144.5913 (raw 2278, map, enc-pos   -7.4')  2000 p/s  pulses 261796  lash unknown  last -
+SLEW  1/8  pos  144.2729  target  132.1606  enc  144.1368 (raw 2273, map, enc-pos   -8.2')  2000 p/s  pulses 265816  lash unknown  last -
+SLEW  1/8  pos  143.8300  target  132.1606  enc  143.6822 (raw 2268, map, enc-pos   -8.9')  2000 p/s  pulses 269848  lash unknown  last -
+SLEW  1/8  pos  143.3868  target  132.1606  enc  143.1671 (raw 2263, map, enc-pos  -13.2')  2000 p/s  pulses 273882  lash unknown  last -
+SLEW  1/8  pos  142.9436  target  132.1606  enc  142.7226 (raw 2259, map, enc-pos  -13.3')  2000 p/s  pulses 277916  lash unknown  last -
+SLEW  1/8  pos  142.5006  target  132.1606  enc  142.2277 (raw 2254, map, enc-pos  -16.4')  2000 p/s  pulses 281948  lash unknown  last -
+SLEW  1/8  pos  142.0576  target  132.1606  enc  141.7732 (raw 2249, map, enc-pos  -17.1')  2000 p/s  pulses 285980  lash unknown  last -
+SLEW  1/8  pos  141.6148  target  132.1606  enc  141.3186 (raw 2244, map, enc-pos  -17.8')  2000 p/s  pulses 290011  lash unknown  last -
+SLEW  1/8  pos  141.1716  target  132.1606  enc  140.9550 (raw 2240, map, enc-pos  -13.0')  2000 p/s  pulses 294045  lash unknown  last -
+SLEW  1/8  pos  140.7286  target  132.1606  enc  140.5004 (raw 2235, map, enc-pos  -13.7')  2000 p/s  pulses 298077  lash unknown  last -
+SLEW  1/8  pos  140.2854  target  132.1606  enc  140.1368 (raw 2231, map, enc-pos   -8.9')  2000 p/s  pulses 302111  lash unknown  last -
+SLEW  1/8  pos  139.8425  target  132.1606  enc  139.6822 (raw 2226, map, enc-pos   -9.6')  2000 p/s  pulses 306143  lash unknown  last -
+SLEW  1/8  pos  139.3993  target  132.1606  enc  139.2004 (raw 2221, map, enc-pos  -11.9')  2000 p/s  pulses 310177  lash unknown  last -
+SLEW  1/8  pos  138.9563  target  132.1606  enc  138.9004 (raw 2218, map, enc-pos   -3.4')  2000 p/s  pulses 314209  lash unknown  last -
+SLEW  1/8  pos  138.5131  target  132.1606  enc  138.4004 (raw 2213, map, enc-pos   -6.8')  2000 p/s  pulses 318243  lash unknown  last -
+SLEW  1/8  pos  138.0702  target  132.1606  enc  137.9004 (raw 2208, map, enc-pos  -10.2')  2000 p/s  pulses 322275  lash unknown  last -
+SLEW  1/8  pos  137.6270  target  132.1606  enc  137.5004 (raw 2204, map, enc-pos   -7.6')  2000 p/s  pulses 326309  lash unknown  last -
+SLEW  1/8  pos  137.1841  target  132.1606  enc  137.0459 (raw 2199, map, enc-pos   -8.3')  2000 p/s  pulses 330340  lash unknown  last -
+SLEW  1/8  pos  136.7411  target  132.1606  enc  136.6822 (raw 2195, map, enc-pos   -3.5')  2000 p/s  pulses 334372  lash unknown  last -
+SLEW  1/8  pos  136.2982  target  132.1606  enc  136.2004 (raw 2190, map, enc-pos   -5.9')  2000 p/s  pulses 338404  lash unknown  last -
+SLEW  1/8  pos  135.8550  target  132.1606  enc  135.8004 (raw 2186, map, enc-pos   -3.3')  2000 p/s  pulses 342438  lash unknown  last -
+SLEW  1/8  pos  135.4118  target  132.1606  enc  135.4004 (raw 2182, map, enc-pos   -0.7')  2000 p/s  pulses 346472  lash unknown  last -
+SLEW  1/8  pos  134.9688  target  132.1606  enc  134.9004 (raw 2177, map, enc-pos   -4.1')  2000 p/s  pulses 350504  lash unknown  last -
+SLEW  1/8  pos  134.5256  target  132.1606  enc  134.4095 (raw 2172, map, enc-pos   -7.0')  2000 p/s  pulses 354538  lash unknown  last -
+SLEW  1/8  pos  134.0827  target  132.1606  enc  133.9550 (raw 2167, map, enc-pos   -7.7')  2000 p/s  pulses 358570  lash unknown  last -
+SLEW  1/8  pos  133.6397  target  132.1606  enc  133.5004 (raw 2162, map, enc-pos   -8.4')  2000 p/s  pulses 362602  lash unknown  last -
+SLEW  1/8  pos  133.1967  target  132.1606  enc  133.1004 (raw 2158, map, enc-pos   -5.8')  2000 p/s  pulses 366634  lash unknown  last -
+SLEW  1/8  pos  132.7537  target  132.1606  enc  132.6004 (raw 2153, map, enc-pos   -9.2')  2000 p/s  pulses 370667  lash unknown  last -
+SLEW  1/8  pos  132.3105  target  132.1606  enc  132.1004 (raw 2148, map, enc-pos  -12.6')  2000 p/s  pulses 374701  lash unknown  last -
+SLEW  1/8  pos  132.3697  target  132.6000  enc  132.1004 (raw 2148, map, enc-pos  -16.2')  2000 p/s  pulses 377968  lash unknown  last -
+IDLE  1/8  pos  132.6000  target  132.6000  enc  132.3004 (raw 2150, map, enc-pos  -18.0')  pulses 380064  lash taken up  last arrived
+### goto 132.6 -> IDLE  1/8  pos  132.6000  target  132.6000  enc  132.3004 (raw 2150, map, enc-pos  -18.0')  pulses 380064  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  132.3004  target  132.3004  enc  132.3004 (raw 2150, map, enc-pos   +0.0')  pulses 380064  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  132.3004  target  132.3004  enc  132.3004 (raw 2150, map, enc-pos   +0.0')  pulses 380064  lash unknown  last arrived
+###   re-seeded: IDLE  1/8  pos  132.3004  target  132.3004  enc  132.3004 (raw 2150, map, enc-pos   +0.0')  pulses 380064  lash unknown  last arrived
+>>> g 112.30
+goto 112.3000 deg: moving
+SLEW  1/8  pos  132.3003  target  111.8605  enc  132.3004 (raw 2150, map, enc-pos   +0.0')  402 p/s  pulses 380065  lash unknown  last -
+SLEW  1/8  pos  132.2998  target  111.8605  enc  132.3004 (raw 2150, map, enc-pos   +0.0')  441 p/s  pulses 380070  lash unknown  last -
+SLEW  1/8  pos  132.2989  target  111.8605  enc  132.3004 (raw 2150, map, enc-pos   +0.1')  496 p/s  pulses 380078  lash unknown  last -
+SLEW  1/8  pos  131.8985  target  111.8605  enc  132.0004 (raw 2147, map, enc-pos   +6.1')  2000 p/s  pulses 383722  lash unknown  last -
+SLEW  1/8  pos  131.4582  target  111.8605  enc  131.6004 (raw 2143, map, enc-pos   +8.5')  2000 p/s  pulses 387730  lash unknown  last -
+SLEW  1/8  pos  131.0179  target  111.8605  enc  131.1004 (raw 2138, map, enc-pos   +5.0')  2000 p/s  pulses 391738  lash unknown  last -
+SLEW  1/8  pos  130.5773  target  111.8605  enc  130.6004 (raw 2133, map, enc-pos   +1.4')  2000 p/s  pulses 395748  lash unknown  last -
+SLEW  1/8  pos  130.1365  target  111.8605  enc  130.1004 (raw 2128, map, enc-pos   -2.2')  2000 p/s  pulses 399760  lash unknown  last -
+SLEW  1/8  pos  129.6960  target  111.8605  enc  129.7004 (raw 2124, map, enc-pos   +0.3')  2000 p/s  pulses 403770  lash unknown  last -
+SLIP: encoder and position drifted -2.93 deg apart during this move. Motion stopped. Gears skipping? Free/fix, then z to re-seed.
+IDLE  1/8  pos  129.4297  target  129.4297  enc  129.0004 (raw 2121, map, enc-pos  -25.8')  pulses 406194  lash unknown  last stopped
+### goto 112.3 -> IDLE  1/8  pos  129.4297  target  129.4297  enc  129.0004 (raw 2121, map, enc-pos  -25.8')  pulses 406194  lash unknown  last stopped
+### STOPPED: not arrived
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 624  GSTAT 0x0
+encoder: raw 2120  AGC 2/128  magnitude 2085  magnet detected  map loaded (184 pts)
+clock: 2026-12-07 04:53:22Z  23.50 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 12.33 V  camera off  gps off
+IDLE  1/8  pos  126.5004  target  126.5004  enc  126.5004 (raw 2120, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+### === regear: step home, map, rewind  2026-12-06 20:53:25
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  126.5004  target  126.5004  enc  126.5004 (raw 2120, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos  126.5004  target  126.5004  enc  126.5004 (raw 2120, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+### start: IDLE  1/8  pos  126.5004  target  126.5004  enc  126.5004 (raw 2120, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> g 106.50
+goto 106.5000 deg: moving
+SLEW  1/8  pos  126.5003  target  106.0606  enc  126.5004 (raw 2120, map, enc-pos   +0.0')  402 p/s  pulses 1  lash unknown  last -
+SLEW  1/8  pos  126.4997  target  106.0606  enc  126.5004 (raw 2120, map, enc-pos   +0.0')  442 p/s  pulses 6  lash unknown  last -
+SLEW  1/8  pos  126.4994  target  106.0606  enc  126.5004 (raw 2120, map, enc-pos   +0.1')  464 p/s  pulses 9  lash unknown  last -
+SLIP: encoder and position drifted -3.91 deg apart during this move. Motion stopped. Gears skipping? Free/fix, then z to re-seed.
+IDLE  1/8  pos  126.4079  target  126.4079  enc  126.5004 (raw 2120, map, enc-pos   +5.6')  pulses 842  lash unknown  last stopped
+### goto 106.5 -> IDLE  1/8  pos  126.4079  target  126.4079  enc  126.5004 (raw 2120, map, enc-pos   +5.6')  pulses 842  lash unknown  last stopped
+### STOPPED: not arrived

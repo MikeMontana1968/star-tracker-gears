@@ -127,6 +127,7 @@ struct World : IClock, IMotion, ISensors, IGps, IStore, ISchedule, ISystem {
   // ---- camera: each step takes cam_step_s; one step can fail or hang -------
   struct Cam : ICamera {
     bool powered = false; int64_t *t; int step_s = 4;
+    bool relinks = false;                      // a BLE-bonded camera: no STA while it records
     int fail_step = -1, hang_step = -1;        // CamStep as int
     int cur = -1; int64_t began = 0;
     std::vector<int> done;                     // steps that completed Ok
@@ -189,6 +190,7 @@ struct CamProxy : ICamera {
   void begin(CamStep s) override { w.cam.begin(s); }
   Op   poll() override { return w.cam.poll(); }
   void cancel() override { w.cam.cancel(); }
+  bool relinks() override { return w.cam.relinks; }
 };
 
 struct Sim {

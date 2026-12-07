@@ -62,13 +62,19 @@ void Fsm::enter(State s, uint32_t deadline_ms) {
 // state requires"). AP and STA never together: the softAP would hop to the
 // GoPro's channel and drop every phone.
 Radio Fsm::radioFor(State s) const {
-  if (s == State::ConfigAp) return discover_ == 1 ? Radio::Sta : Radio::Ap;   // discover joins the camera
+  // discover, and the camera stop after a halt, join the camera
+  if (s == State::ConfigAp) return discover_ == 1 || halt_cam_ ? Radio::Sta : Radio::Ap;
   bool cam_seq = s >= State::CamPower && s <= State::CamStart;
   // A recording camera keeps the STA link until it is stopped: a recording HERO5 could
   // not be rejoined to stop it (2026-11-22), so the tracker never leaves its AP while it
   // records. That wins over the bench AP and D8 -- the USB bridge still reaches the tracker.
+  // A camera the stop can relink itself (BLE bond) does not need it: the HERO6 drops its
+  // AP while recording anyway, and the hunting STA only burns power (Dec 5). Then the
+  // link is down from the start of the recording until CAM_STOP.
+  bool hold = !p_.camera.relinks();
   bool cam_live = night_.camera == Op::Ok &&
-                  (s == State::WaitStart || s == State::Track || s == State::CamStop || s == State::SafeStop);
+                  (s == State::CamStop || s == State::SafeStop ||
+                   (hold && (s == State::WaitStart || s == State::Track)));
   bool cam_retry = cam_retry_ != 0 && s == State::Track;          // a background camera retry
   if (cam_seq || cam_live || cam_retry) return Radio::Sta;        // talking to the GoPro
   bool winding_down = s == State::CamStop || s == State::SafeStop || s == State::Rewind;
@@ -300,8 +306,15 @@ void Fsm::toFault(Fault f, const char *why) {
 // written up as stopped and the FSM waits in CONFIG_AP for the human.
 void Fsm::endNightNow(const char *why) {
   p_.motion.stop();
-  p_.camera.cancel();
   p_.gps.power(false);
+  // Dec 4: a halt cut the rail of a recording camera, which kept recording on its own
+  // battery. A recording camera is stopped first, in CONFIG_AP (the motor is already
+  // dead); a second halt while that runs abandons it.
+  bool recording = night_active_ && night_.camera == Op::Ok && !cam_retry_ && !halt_cam_ &&
+                   (state_ == State::WaitStart || state_ == State::Track ||
+                    state_ == State::CamStop || state_ == State::SafeStop);
+  bool stop_in_flight = (state_ == State::CamStop || state_ == State::SafeStop) && cam_started_;
+  if (!recording) { p_.camera.cancel(); halt_cam_ = false; }
   log("HALT: %s", why);
   if (night_active_) {
     night_.outcome = Outcome::SafeStopped;
@@ -311,7 +324,14 @@ void Fsm::endNightNow(const char *why) {
     if (!night_.plan.test) last_done_stop_utc_ = night_.plan.stop_utc;
     night_active_ = false;
   }
-  p_.camera.power(false);
+  if (recording) {
+    if (!stop_in_flight) p_.camera.begin(CamStep::Stop);   // the one already running carries on
+    halt_cam_ = true;
+    halt_cam_ms_ = p_.clock.ms();
+    log("stopping the camera before its rail goes off");
+  } else {
+    p_.camera.power(false);
+  }
   cam_retry_ = 0; cam_retry_begun_ = false;
   touch_ms_ = 0;
   move_pending_ = false;
@@ -370,6 +390,7 @@ CmdResult Fsm::command(Cmd c, double arg) {
       bool pair = c == Cmd::CamPair;
       if (!cfg) return {false, "only in CONFIG_AP"};
       if (discover_ == 1) return {false, "already discovering"};
+      if (halt_cam_) return {false, "the camera is still stopping"};
       if (p_.motion.moving() || diag_.running) return {false, "still moving"};
       discover_ = 1;
       p_.camera.power(true);
@@ -386,6 +407,7 @@ CmdResult Fsm::command(Cmd c, double arg) {
     case Cmd::TestTrack: case Cmd::TestTrackCamera: {
       if (!cfg) return {false, "only in CONFIG_AP"};
       if (discover_ == 1) return {false, "camera discover running"};
+      if (halt_cam_) return {false, "the camera is still stopping"};
       if (fault_ != Fault::None) return {false, "clear the fault first"};
       if (p_.motion.moving()) return {false, "still moving"};
       if (!(arg >= 1 && arg <= 12 * 60)) return {false, "minutes must be 1..720"};
@@ -415,6 +437,7 @@ CmdResult Fsm::command(Cmd c, double arg) {
 
     case Cmd::SleepNow:
       if (!cfg) return {false, "only in CONFIG_AP"};
+      if (halt_cam_) return {false, "the camera is still stopping"};
       if (p_.motion.moving()) return {false, "still moving"};
       if (fault_ != Fault::None) { toFault(fault_, "fault still set after config"); return {true, "fault: sleeping until the button"}; }
       enter(State::Home, c_.home_ms);
@@ -542,6 +565,18 @@ void Fsm::doDiag() {
 
 // CONFIG_AP: the human is in charge, but a scheduled night still wins.
 void Fsm::doConfig() {
+  if (halt_cam_) {                                   // the camera stop a halt began
+    Op r = p_.camera.poll();
+    bool late = p_.clock.ms() - halt_cam_ms_ >= c_.cam_stop_ms;
+    if (r == Op::Pending && !late) return;
+    if (r == Op::Pending) p_.camera.cancel();
+    halt_cam_ = false;
+    p_.camera.power(false);
+    setRadio(radioFor(state_));
+    touch();
+    log("camera stop after the halt: %s", r == Op::Ok ? "ok" : late ? "timed out" : "failed");
+    return;
+  }
   if (discover_ == 1) {
     Op r = p_.camera.poll();
     bool late = p_.clock.ms() - cam_seq_ms_ >= c_.cam_total_ms;

@@ -36,6 +36,7 @@ struct FakeHero : Io {
 
   bool ble_ap_revives = true;     // BLE AP-on brings back an AP that went while recording
   int  ble_shutters = 0;
+  uint64_t http_dead_until = 0;   // joined, but HTTP times out until then (Dec 5 07:01)
   bool apUp() {
     return powered && (awake || ap_in_sleep || ble_ap) && !(drop_ap_recording && recording && !(ble_ap && ble_ap_revives));
   }
@@ -69,6 +70,7 @@ struct FakeHero : Io {
   bool joined() override { tick(); return apUp(); }
   int get(const char *path, std::string *body, uint32_t) override {
     t += 50; tick();
+    if (t < http_dead_until) { t += 2000; return -1; }
     std::string p = path;
     if (apUp() && !awake && sleep_answers && p == "/gp/gpControl/status") {   // the real HERO5, asleep
       *body = "{\"state\":{\"shutdown_pending\":true}}";
@@ -366,6 +368,41 @@ void test_stop_fails_when_ble_is_gone_too(void) {
   TEST_ASSERT_TRUE(h.recording);
 }
 
+// Dec 5 07:01: BLE brought the AP back, but the shutter-offs went unanswered for a while
+void test_stop_keeps_trying_an_unanswering_camera(void) {
+  Profile p = prof(); FakeHero h; h.ble_bond = true; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.start());
+  h.drop_ap_recording = true; h.ble_ap = false;
+  h.http_dead_until = h.t + 15000;                         // the old 3 tries gave up inside this
+  TEST_ASSERT_EQUAL(Op::Ok, g.stop());
+  TEST_ASSERT_FALSE(h.recording);
+  TEST_ASSERT_EQUAL(0, h.ble_shutters);                    // stopped over Wi-Fi, verified
+}
+
+void test_stop_never_answered_uses_the_ble_shutter(void) {
+  Profile p = prof(); FakeHero h; h.ble_bond = true; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.start());
+  h.http_dead_until = ~0ULL;
+  TEST_ASSERT_EQUAL(Op::Ok, g.stop());
+  TEST_ASSERT_FALSE(h.recording);
+  TEST_ASSERT_EQUAL(2, h.ble_calls);                       // AP-on, both rounds
+  TEST_ASSERT_EQUAL(1, h.ble_shutters);
+  TEST_ASSERT_TRUE(h.t < 150000);                          // inside the FSM's cam_stop_ms
+  FakeHero n; GoPro g2(n, p);                              // no bond: an honest failure
+  TEST_ASSERT_EQUAL(Op::Ok, g2.start());
+  n.http_dead_until = ~0ULL;
+  TEST_ASSERT_EQUAL(Op::Fail, g2.stop());
+  TEST_ASSERT_EQUAL_STRING("shutter off not answered", g2.state().error);
+  TEST_ASSERT_TRUE(n.recording);
+}
+
+void test_stop_still_recording_uses_the_ble_shutter(void) {
+  Profile p = prof(); FakeHero h; h.ble_bond = true; h.finish_ms = 60000; GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.start());
+  TEST_ASSERT_EQUAL(Op::Ok, g.stop());
+  TEST_ASSERT_EQUAL(1, h.ble_shutters);
+}
+
 void test_cancel_stops_a_wake(void) {
   Profile p = prof(); FakeHero h; h.awake = false; h.wol_works = false; h.cancel_at = 4000; GoPro g(h, p);
   TEST_ASSERT_EQUAL(Op::Fail, g.wake());
@@ -406,6 +443,9 @@ int main(int, char **) {
   RUN_TEST(test_stop_brings_the_ap_back_over_ble);
   RUN_TEST(test_stop_falls_back_to_the_ble_shutter);
   RUN_TEST(test_stop_fails_when_ble_is_gone_too);
+  RUN_TEST(test_stop_keeps_trying_an_unanswering_camera);
+  RUN_TEST(test_stop_never_answered_uses_the_ble_shutter);
+  RUN_TEST(test_stop_still_recording_uses_the_ble_shutter);
   RUN_TEST(test_cancel_stops_a_wake);
   RUN_TEST(test_discover_saves_three_files);
   return UNITY_END();

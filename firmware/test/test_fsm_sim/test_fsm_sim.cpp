@@ -669,6 +669,78 @@ void test_test_track_runs_with_the_ap_up_and_leaves_tonight_alone(void) {
   TEST_ASSERT_EQUAL(Outcome::Completed, s.w.reports[1].outcome);
 }
 
+// Dec 5: a HERO6 drops its AP while it records, and the STA hunted for it all night.
+// A camera the stop can relink over BLE gets no STA between the start and CAM_STOP.
+void test_radio_off_while_a_relinking_camera_records(void) {
+  for (int ap = 0; ap < 2; ap++) {
+    Sim s;
+    s.cfg.ap_during_track = ap;
+    s.w.cam.relinks = true;
+    s.w.nights.push_back(night(T0 + 3 * H, T0 + 9 * H));
+    start(s);
+    s.run(T0 + 5 * H);
+    TEST_ASSERT_EQUAL(ap ? Radio::Ap : Radio::Off, s.w.radio_now);   // recording, no STA: D8 decides
+    s.run(T0 + 10 * H);
+    const NightReport &r = s.w.reports.at(0);
+    TEST_ASSERT_EQUAL(Outcome::Completed, r.outcome);
+    TEST_ASSERT_EQUAL(Op::Ok, r.camera);
+    TEST_ASSERT_EQUAL(0, (int)r.warnings);              // the stop worked
+    // STA for the start, no STA while recording, STA for the stop, off for the rewind
+    TEST_ASSERT_EQUAL(4, (int)s.w.radios.size());
+    TEST_ASSERT_EQUAL(Radio::Sta, s.w.radios[0]);
+    TEST_ASSERT_EQUAL(ap ? Radio::Ap : Radio::Off, s.w.radios[1]);
+    TEST_ASSERT_EQUAL(Radio::Sta, s.w.radios[2]);
+    TEST_ASSERT_EQUAL(Radio::Off, s.w.radios[3]);
+    TEST_ASSERT_EQUAL((int)CamStep::Stop, s.w.cam.done.back());
+  }
+}
+
+// Dec 4: a halt cut the rail and the camera kept recording on its own battery
+void test_halt_stops_a_recording_camera_first(void) {
+  {
+    Sim s;
+    s.w.nights.push_back(night(T0 + 3 * H, T0 + 9 * H));
+    start(s);
+    s.run(T0 + 4 * H);
+    double at = s.w.step_deg;
+    TEST_ASSERT_TRUE(s.fsm->command(Cmd::Halt).ok);
+    TEST_ASSERT_TRUE(s.w.cam.powered);                  // the rail stays on for the stop
+    TEST_ASSERT_EQUAL(Radio::Sta, s.w.radio_now);
+    TEST_ASSERT_FALSE(s.fsm->command(Cmd::SleepNow).ok);  // not while it stops
+    s.run(T0 + 4 * H + 60);
+    TEST_ASSERT_EQUAL(State::ConfigAp, s.fsm->state());
+    TEST_ASSERT_DOUBLE_WITHIN(1e-4, at, s.w.step_deg);  // the motor still stopped dead
+    TEST_ASSERT_EQUAL((int)CamStep::Stop, s.w.cam.done.back());
+    TEST_ASSERT_FALSE(s.w.cam.powered);
+    TEST_ASSERT_EQUAL(Radio::Ap, s.w.radio_now);        // back to the human
+  }
+  {
+    Sim s;                                              // a second halt abandons the stop
+    s.w.nights.push_back(night(T0 + 3 * H, T0 + 9 * H));
+    start(s);
+    s.run(T0 + 4 * H);
+    s.w.cam.hang_step = (int)CamStep::Stop;
+    TEST_ASSERT_TRUE(s.fsm->command(Cmd::Halt).ok);
+    TEST_ASSERT_TRUE(s.fsm->command(Cmd::Halt).ok);
+    TEST_ASSERT_FALSE(s.w.cam.powered);
+    s.run(T0 + 4 * H + 10);
+    TEST_ASSERT_EQUAL(Radio::Ap, s.w.radio_now);
+  }
+  {
+    Sim s;                                              // a stop that hangs is cut off
+    s.w.nights.push_back(night(T0 + 3 * H, T0 + 9 * H));
+    start(s);
+    s.run(T0 + 4 * H);
+    s.w.cam.hang_step = (int)CamStep::Stop;
+    TEST_ASSERT_TRUE(s.fsm->command(Cmd::Halt).ok);
+    s.run(T0 + 4 * H + 60);
+    TEST_ASSERT_TRUE(s.w.cam.powered);
+    s.run(T0 + 4 * H + 200);
+    TEST_ASSERT_FALSE(s.w.cam.powered);
+    TEST_ASSERT_EQUAL(Radio::Ap, s.w.radio_now);
+  }
+}
+
 void test_end_night_rewinds_and_halt_stops_dead(void) {
   {
     Sim s;
@@ -876,6 +948,8 @@ int main(int, char **) {
   RUN_TEST(test_config_commands_are_refused_outside_config);
   RUN_TEST(test_test_track_runs_with_the_ap_up_and_leaves_tonight_alone);
   RUN_TEST(test_end_night_rewinds_and_halt_stops_dead);
+  RUN_TEST(test_radio_off_while_a_relinking_camera_records);
+  RUN_TEST(test_halt_stops_a_recording_camera_first);
   RUN_TEST(test_home_at_park_says_so);
   RUN_TEST(test_diag_repeat_measures_the_lash);
   RUN_TEST(test_diag_wiggle_and_sweep);

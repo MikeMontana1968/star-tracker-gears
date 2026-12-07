@@ -175,6 +175,8 @@ void EspCamera::preset(const char *name) {
 
 void EspCamera::power(bool on) { powered_ = on; board::camera(on); }
 
+bool EspCamera::relinks() { return prof_.valid && prof_.ble_wake && ble::bonded(); }
+
 void EspCamera::begin(app::CamStep s) {
   static const char *const names[] = {"wake", "config", "start", "stop", "discover", "pair"};
   strncpy(last_step_, names[(int)s], sizeof last_step_ - 1);
