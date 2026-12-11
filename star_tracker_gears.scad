@@ -1282,6 +1282,47 @@ module motor_stand_tripod_base() {
     }
 }
 
+// Tripod cap (2026-12-09): the least that closes the tube's foot and mates
+// with the Sunpak snap plate (cad/tripod_wedge/make_snap_plate.py), whose
+// captive 1/4-20 bolt stands 6.8 above its top. A plate the tube's own
+// footprint (49.2 square), nothing flaring out. As the tripod base: 4 x M3x12
+// up from underneath into the foot bosses (counterbored, 2 mm grip), a
+// 1/4-20 hex nut glued into a pocket in the top face, the bolt in through a
+// 2.2 floor. One bolt alone would let the tracker twist under the motor's
+// torque, so the underside has a 1.2 deep recess the plate's top (1.5 proud
+// of the head's rim) fits into: a cross of two plate outlines 90 deg apart,
+// so the tracker goes on in any of four directions and turns in none. Walls
+// at the plate's 60 deg end slope, 0.25 play. The bolt engages ~4.6 of the
+// nut. Printed top face down: the recess floor the plate bears on comes out
+// as a flat top surface, not a bridge.
+ms_tc_key = [22.6, 35.3, 60, 1.2, 0.25];   // snap plate top: length, width, end slope (deg); recess depth, play
+ms_tc_t   = ms_tb_ndep + ms_tb_floor + ms_tc_key[3];   // 9.26
+
+module ms_tc_keyway() {
+    L = ms_tc_key[0]; W = ms_tc_key[1]; d = ms_tc_key[3]; c = ms_tc_key[4];
+    run = d / tan(ms_tc_key[2]);       // the plate is this much longer each end, d below its top
+    hull() {
+        translate([0,0,-0.01]) cube([L + 2*run + 2*c, W + 2*c, 0.02], center = true);
+        translate([0,0,d]) cube([L + 2*c, W + 2*c, 0.02], center = true);
+    }
+}
+
+module motor_stand_tripod_cap() {
+    difference() {
+        hull() {                                        // 0.6 chamfer round the bottom edge
+            translate([0,0,0.6]) rsquare(ms_out, ms_r, ms_tc_t - 0.6);
+            rsquare(ms_out - 1.2, ms_r, ms_tc_t);
+        }
+        for (a = [0, 90]) rotate([0,0,a]) ms_tc_keyway();
+        translate([0,0,ms_tb_floor + ms_tc_key[3]]) cylinder(d = ms_tb_naf / cos(30), h = ms_tb_ndep + 1, $fn = 6);
+        translate([0,0,-1]) cylinder(d = ms_tb_bolt, h = ms_tc_t + 2, $fn = 32);
+        for (x=[-1,1], y=[-1,1]) translate([x*ms_boss_c, y*ms_boss_c, 0]) {
+            translate([0,0,-1]) cylinder(d = 3.4, h = ms_tc_t + 2, $fn = 24);
+            translate([0,0,-0.01]) cylinder(d = ms_cb_d, h = ms_tc_t - 2, $fn = 32);
+        }
+    }
+}
+
 // ---------------------------------------------------------------------
 //  CONTROLLER BOX -- houses the 150 x 100 Rev C board, lid up, glued (or
 //  screwed through its two ears) to the -X face of the motor tube, so the
@@ -1691,6 +1732,7 @@ else if (part == "dupontholder")   dupont_holder();
 else if (part == "standtube")      motor_stand_tube();
 else if (part == "standbase")      motor_stand_base();
 else if (part == "tripodbase")     motor_stand_tripod_base();
+else if (part == "tripodcap")      translate([0,0,ms_tc_t]) rotate([180,0,0]) motor_stand_tripod_cap();   // top face down
 else if (part == "stand")          { motor_stand_base(); translate([0,0,ms_base_t]) motor_stand_tube(); }
 else if (part == "pcbbox")         pcb_box();
 else if (part == "pcblid")         translate([0, pb_W, pb_H + pb_lid]) rotate([180,0,0]) pcb_lid();   // top on the bed

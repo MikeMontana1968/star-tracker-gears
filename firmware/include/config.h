@@ -68,10 +68,12 @@ constexpr double SLIP_DEG_MAP  = 2.0;
 // the arm's position after that rebuild was taken as the new 0 deg and the map re-swept.
 // 1604 on 2026-12-05: home moved to reference shaft 3 (the arm was repositioned in the
 // final case), taken as the new 0 deg and the map re-swept.
-// 915 on 2026-12-06: TEMPORARY. The gear train was rebuilt and the arm refitted; this is
-// just where the arm sat, for the gear tests. Set the real home before any night.
-// Only the no-map fallback line uses this.
-constexpr int ENC_RAW_START = 915;
+// 915 on 2026-12-06: TEMPORARY, for the gear tests after the train was rebuilt.
+// 2368 on 2026-12-10: the arm was refitted again (an arm removal loses its angle), so home
+// was found by driving the output until the arm's Home arrow met shaft 3, and the map re-swept.
+// Only the no-map fallback line uses this. (The sweep from here crosses raw 4095 -> 0;
+// the map and the line both unwrap.)
+constexpr int ENC_RAW_START = 2368;
 
 // ---- radio / web UI (FIRMWARE.md s7, slice 5) -------------------------------
 // softAP "StarTracker-XXXX" (last MAC bytes). WPA2 needs >= 8 characters.

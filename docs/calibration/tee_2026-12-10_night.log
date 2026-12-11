@@ -1,0 +1,16 @@
+2026-12-10 21:48:11  fsm  05:47:50Z [BOOT] site from the GPS fix kept: 33.2543, -116.2953
+2026-12-10 21:48:11  fsm  05:47:50Z [BOOT] position moved while asleep: saved 0.000, encoder 0.682 deg
+2026-12-10 21:50:10  ser  1796968209 [IDLE] night 1796968800..1796999923 from 0.00 deg
+2026-12-10 21:50:10  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-10 21:50:12  ser  [141880][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-10 21:50:13  fsm  05:50:09Z [IDLE] night 1796968800..1796999923 from 0.00 deg
+2026-12-10 21:50:15  ser  ble: camera AP on (acknowledged) in 1430 ms
+2026-12-10 21:50:19  ser  camera wake: ok
+2026-12-10 21:50:23  ser  camera config: ok
+2026-12-10 21:50:23  ser  camera start: ok
+2026-12-10 21:50:23  ser  1796968222 [CAM_START] camera recording
+2026-12-10 21:50:23  ser  [152908][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-10 21:50:23  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-10 21:50:28  fsm  05:50:22Z [CAM_START] camera recording
+2026-12-10 22:00:00  ser  1796968800 [WAIT_START] tracking from 0.000 deg
+2026-12-10 22:00:07  fsm  06:00:00Z [WAIT_START] tracking from 0.000 deg

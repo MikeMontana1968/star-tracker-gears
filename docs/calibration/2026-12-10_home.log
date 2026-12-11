@@ -1,0 +1,1228 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 16  GSTAT 0x0
+encoder: raw 872  AGC 10/128  magnitude 2129  magnet detected  map loaded (184 pts)
+clock: 2026-12-11 04:54:59Z  23.50 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 13.09 V  camera off  gps off
+IDLE  1/8  pos   -3.8850  target   -3.8850  enc   -3.8850 (raw  872, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   -3.8850  target   -3.8850  enc   -3.8850 (raw  872, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos   -3.8850  target   -3.8850  enc   -3.8850 (raw  872, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> g 11.115
+goto 11.1150 deg: moving
+SLEW  1/8  pos   -3.8848  target   11.1150  enc   -3.8850 (raw  872, map, enc-pos   -0.0')  402 p/s  pulses 1  lash unknown  last -
+SLEW  1/8  pos   -3.8843  target   11.1150  enc   -3.8850 (raw  872, map, enc-pos   -0.0')  441 p/s  pulses 6  lash unknown  last -
+SLEW  1/8  pos   -3.8840  target   11.1150  enc   -3.8850 (raw  872, map, enc-pos   -0.1')  464 p/s  pulses 9  lash unknown  last -
+SLEW  1/8  pos   -3.4846  target   11.1150  enc   -3.5180 (raw  876, map, enc-pos   -2.0')  2000 p/s  pulses 3644  lash unknown  last -
+SLEW  1/8  pos   -3.0441  target   11.1150  enc   -3.1511 (raw  880, map, enc-pos   -6.4')  2000 p/s  pulses 7654  lash taken up  last -
+SLEW  1/8  pos   -2.6035  target   11.1150  enc   -2.6925 (raw  885, map, enc-pos   -5.3')  2000 p/s  pulses 11664  lash taken up  last -
+SLEW  1/8  pos   -2.1630  target   11.1150  enc   -2.2338 (raw  890, map, enc-pos   -4.3')  2000 p/s  pulses 15674  lash taken up  last -
+SLEW  1/8  pos   -1.7224  target   11.1150  enc   -1.6834 (raw  896, map, enc-pos   +2.3')  2000 p/s  pulses 19684  lash taken up  last -
+SLEW  1/8  pos   -1.2819  target   11.1150  enc   -1.2000 (raw  901, map, enc-pos   +4.9')  2000 p/s  pulses 23694  lash taken up  last -
+SLEW  1/8  pos   -0.8411  target   11.1150  enc   -0.7000 (raw  906, map, enc-pos   +8.5')  2000 p/s  pulses 27706  lash taken up  last -
+SLEW  1/8  pos   -0.4014  target   11.1150  enc   -0.2273 (raw  911, map, enc-pos  +10.4')  2000 p/s  pulses 31708  lash taken up  last -
+SLEW  1/8  pos    0.0382  target   11.1150  enc    0.2273 (raw  916, map, enc-pos  +11.3')  2000 p/s  pulses 35709  lash taken up  last -
+SLEW  1/8  pos    0.4789  target   11.1150  enc    0.6818 (raw  921, map, enc-pos  +12.2')  2000 p/s  pulses 39721  lash taken up  last -
+SLEW  1/8  pos    0.9186  target   11.1150  enc    1.1364 (raw  926, map, enc-pos  +13.1')  2000 p/s  pulses 43723  lash taken up  last -
+SLEW  1/8  pos    1.3594  target   11.1150  enc    1.5769 (raw  931, map, enc-pos  +13.1')  2000 p/s  pulses 47735  lash taken up  last -
+SLEW  1/8  pos    1.8001  target   11.1150  enc    1.9616 (raw  936, map, enc-pos   +9.7')  2000 p/s  pulses 51747  lash taken up  last -
+SLEW  1/8  pos    2.2409  target   11.1150  enc    2.3462 (raw  941, map, enc-pos   +6.3')  2000 p/s  pulses 55759  lash taken up  last -
+SLEW  1/8  pos    2.6815  target   11.1150  enc    2.8000 (raw  946, map, enc-pos   +7.1')  2000 p/s  pulses 59769  lash taken up  last -
+SLEW  1/8  pos    3.1220  target   11.1150  enc    3.3000 (raw  951, map, enc-pos  +10.7')  2000 p/s  pulses 63779  lash taken up  last -
+SLEW  1/8  pos    3.5628  target   11.1150  enc    3.7500 (raw  956, map, enc-pos  +11.2')  2000 p/s  pulses 67791  lash taken up  last -
+SLEW  1/8  pos    4.0033  target   11.1150  enc    4.1667 (raw  961, map, enc-pos   +9.8')  2000 p/s  pulses 71801  lash taken up  last -
+SLEW  1/8  pos    4.4440  target   11.1150  enc    4.6667 (raw  967, map, enc-pos  +13.4')  2000 p/s  pulses 75812  lash taken up  last -
+SLEW  1/8  pos    4.8845  target   11.1150  enc    5.1667 (raw  973, map, enc-pos  +16.9')  2000 p/s  pulses 79822  lash taken up  last -
+SLEW  1/8  pos    5.3251  target   11.1150  enc    5.6000 (raw  978, map, enc-pos  +16.5')  2000 p/s  pulses 83832  lash taken up  last -
+SLEW  1/8  pos    5.7659  target   11.1150  enc    6.1000 (raw  983, map, enc-pos  +20.0')  2000 p/s  pulses 87844  lash taken up  last -
+SLEW  1/8  pos    6.2064  target   11.1150  enc    6.7000 (raw  989, map, enc-pos  +29.6')  2000 p/s  pulses 91854  lash taken up  last -
+SLEW  1/8  pos    6.6470  target   11.1150  enc    7.1000 (raw  993, map, enc-pos  +27.2')  2000 p/s  pulses 95864  lash taken up  last -
+SLEW  1/8  pos    7.0866  target   11.1150  enc    7.5909 (raw  998, map, enc-pos  +30.3')  2000 p/s  pulses 99866  lash taken up  last -
+SLEW  1/8  pos    7.5272  target   11.1150  enc    8.1364 (raw 1004, map, enc-pos  +36.6')  2000 p/s  pulses 103876  lash taken up  last -
+SLEW  1/8  pos    7.9693  target   11.1150  enc    8.5000 (raw 1008, map, enc-pos  +31.8')  2000 p/s  pulses 107900  lash taken up  last -
+SLEW  1/8  pos    8.4129  target   11.1150  enc    9.0455 (raw 1014, map, enc-pos  +38.0')  2000 p/s  pulses 111938  lash taken up  last -
+SLEW  1/8  pos    8.8563  target   11.1150  enc    9.5000 (raw 1019, map, enc-pos  +38.6')  2000 p/s  pulses 115974  lash taken up  last -
+SLEW  1/8  pos    9.2997  target   11.1150  enc   10.0000 (raw 1024, map, enc-pos  +42.0')  2000 p/s  pulses 120010  lash taken up  last -
+SLEW  1/8  pos    9.7431  target   11.1150  enc   10.5000 (raw 1029, map, enc-pos  +45.4')  2000 p/s  pulses 124046  lash taken up  last -
+SLEW  1/8  pos   10.1866  target   11.1150  enc   11.0000 (raw 1034, map, enc-pos  +48.8')  2000 p/s  pulses 128082  lash taken up  last -
+SLEW  1/8  pos   10.6302  target   11.1150  enc   11.5000 (raw 1039, map, enc-pos  +52.2')  2000 p/s  pulses 132120  lash taken up  last -
+SLEW  1/8  pos   11.0714  target   11.1150  enc   11.9546 (raw 1044, map, enc-pos  +53.0')  1653 p/s  pulses 136136  lash taken up  last -
+IDLE  1/8  pos   11.1150  target   11.1150  enc   11.9546 (raw 1044, map, enc-pos  +50.4')  pulses 136533  lash taken up  last arrived
+>>> s
+IDLE  1/8  pos   11.1150  target   11.1150  enc   11.9546 (raw 1044, map, enc-pos  +50.4')  pulses 136533  lash taken up  last arrived
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 688  GSTAT 0x0
+encoder: raw 1044  AGC 10/128  magnitude 2131  magnet detected  map loaded (184 pts)
+clock: 2026-12-11 05:02:38Z  23.50 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 13.09 V  camera off  gps off
+IDLE  1/8  pos   11.9546  target   11.9546  enc   11.9546 (raw 1044, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   11.9546  target   11.9546  enc   11.9546 (raw 1044, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos   11.9546  target   11.9546  enc   11.9546 (raw 1044, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos   11.9546  target   11.9546  enc   11.9546 (raw 1044, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> g 31.955
+goto 31.9550 deg: moving
+SLEW  1/8  pos   11.9547  target   31.9550  enc   11.9546 (raw 1044, map, enc-pos   -0.0')  402 p/s  pulses 1  lash unknown  last -
+SLEW  1/8  pos   11.9553  target   31.9550  enc   11.9546 (raw 1044, map, enc-pos   -0.0')  447 p/s  pulses 7  lash unknown  last -
+SLEW  1/8  pos   11.9557  target   31.9550  enc   11.9546 (raw 1044, map, enc-pos   -0.1')  471 p/s  pulses 10  lash unknown  last -
+SLEW  1/8  pos   12.3551  target   31.9550  enc   12.4091 (raw 1049, map, enc-pos   +3.2')  2000 p/s  pulses 3646  lash unknown  last -
+SLEW  1/8  pos   12.7955  target   31.9550  enc   12.8637 (raw 1054, map, enc-pos   +4.1')  2000 p/s  pulses 7654  lash taken up  last -
+SLEW  1/8  pos   13.2362  target   31.9550  enc   13.4091 (raw 1060, map, enc-pos  +10.4')  2000 p/s  pulses 11666  lash taken up  last -
+SLEW  1/8  pos   13.6766  target   31.9550  enc   13.7728 (raw 1064, map, enc-pos   +5.8')  2000 p/s  pulses 15674  lash taken up  last -
+SLEW  1/8  pos   14.1173  target   31.9550  enc   14.2273 (raw 1069, map, enc-pos   +6.6')  2000 p/s  pulses 19686  lash taken up  last -
+SLEW  1/8  pos   14.5579  target   31.9550  enc   14.7728 (raw 1075, map, enc-pos  +12.9')  2000 p/s  pulses 23696  lash taken up  last -
+SLEW  1/8  pos   14.9981  target   31.9550  enc   15.1364 (raw 1079, map, enc-pos   +8.3')  2000 p/s  pulses 27703  lash taken up  last -
+SLEW  1/8  pos   15.4389  target   31.9550  enc   15.5909 (raw 1084, map, enc-pos   +9.1')  2000 p/s  pulses 31715  lash taken up  last -
+SLEW  1/8  pos   15.8794  target   31.9550  enc   16.0455 (raw 1089, map, enc-pos  +10.0')  2000 p/s  pulses 35725  lash taken up  last -
+SLEW  1/8  pos   16.3191  target   31.9550  enc   16.6000 (raw 1095, map, enc-pos  +16.9')  2000 p/s  pulses 39727  lash taken up  last -
+SLEW  1/8  pos   16.7599  target   31.9550  enc   17.1001 (raw 1100, map, enc-pos  +20.4')  2000 p/s  pulses 43739  lash taken up  last -
+SLEW  1/8  pos   17.2007  target   31.9550  enc   17.6000 (raw 1105, map, enc-pos  +24.0')  2000 p/s  pulses 47751  lash taken up  last -
+SLEW  1/8  pos   17.6414  target   31.9550  enc   18.1001 (raw 1110, map, enc-pos  +27.5')  2000 p/s  pulses 51763  lash taken up  last -
+SLEW  1/8  pos   18.0820  target   31.9550  enc   18.5910 (raw 1115, map, enc-pos  +30.5')  2000 p/s  pulses 55773  lash taken up  last -
+SLEW  1/8  pos   18.5225  target   31.9550  enc   19.0455 (raw 1120, map, enc-pos  +31.4')  2000 p/s  pulses 59783  lash taken up  last -
+SLEW  1/8  pos   18.9637  target   31.9550  enc   19.5001 (raw 1125, map, enc-pos  +32.2')  2000 p/s  pulses 63799  lash taken up  last -
+SLEW  1/8  pos   19.4043  target   31.9550  enc   20.0455 (raw 1131, map, enc-pos  +38.5')  2000 p/s  pulses 67809  lash taken up  last -
+SLEW  1/8  pos   19.8451  target   31.9550  enc   20.5001 (raw 1136, map, enc-pos  +39.3')  2000 p/s  pulses 71821  lash taken up  last -
+SLEW  1/8  pos   20.2856  target   31.9550  enc   21.0001 (raw 1141, map, enc-pos  +42.9')  2000 p/s  pulses 75831  lash taken up  last -
+SLEW  1/8  pos   20.7264  target   31.9550  enc   21.5001 (raw 1146, map, enc-pos  +46.4')  2000 p/s  pulses 79843  lash taken up  last -
+SLEW  1/8  pos   21.1674  target   31.9550  enc   21.9167 (raw 1151, map, enc-pos  +45.0')  2000 p/s  pulses 83857  lash taken up  last -
+SLEW  1/8  pos   21.6082  target   31.9550  enc   22.2501 (raw 1155, map, enc-pos  +38.5')  2000 p/s  pulses 87869  lash taken up  last -
+SLEW  1/8  pos   22.0488  target   31.9550  enc   22.7001 (raw 1160, map, enc-pos  +39.1')  2000 p/s  pulses 91880  lash taken up  last -
+SLEW  1/8  pos   22.4896  target   31.9550  enc   23.3001 (raw 1166, map, enc-pos  +48.6')  2000 p/s  pulses 95892  lash taken up  last -
+SLEW  1/8  pos   22.9304  target   31.9550  enc   23.6819 (raw 1170, map, enc-pos  +45.1')  2000 p/s  pulses 99904  lash taken up  last -
+SLEW  1/8  pos   23.3711  target   31.9550  enc   24.1364 (raw 1175, map, enc-pos  +45.9')  2000 p/s  pulses 103916  lash taken up  last -
+SLEW  1/8  pos   23.8119  target   31.9550  enc   24.6001 (raw 1180, map, enc-pos  +47.3')  2000 p/s  pulses 107928  lash taken up  last -
+SLEW  1/8  pos   24.2527  target   31.9550  enc   25.1001 (raw 1185, map, enc-pos  +50.8')  2000 p/s  pulses 111940  lash taken up  last -
+SLEW  1/8  pos   24.6932  target   31.9550  enc   25.5910 (raw 1190, map, enc-pos  +53.9')  2000 p/s  pulses 115950  lash taken up  last -
+SLEW  1/8  pos   25.1338  target   31.9550  enc   26.0455 (raw 1195, map, enc-pos  +54.7')  2000 p/s  pulses 119960  lash taken up  last -
+SLEW  1/8  pos   25.5743  target   31.9550  enc   26.5001 (raw 1200, map, enc-pos  +55.5')  2000 p/s  pulses 123970  lash taken up  last -
+SLEW  1/8  pos   26.0149  target   31.9550  enc   26.9546 (raw 1205, map, enc-pos  +56.4')  2000 p/s  pulses 127980  lash taken up  last -
+SLEW  1/8  pos   26.4555  target   31.9550  enc   27.4092 (raw 1210, map, enc-pos  +57.2')  2000 p/s  pulses 131991  lash taken up  last -
+SLEW  1/8  pos   26.8961  target   31.9550  enc   27.9001 (raw 1215, map, enc-pos  +60.2')  2000 p/s  pulses 136001  lash taken up  last -
+SLEW  1/8  pos   27.3373  target   31.9550  enc   28.4001 (raw 1220, map, enc-pos  +63.8')  2000 p/s  pulses 140017  lash taken up  last -
+SLEW  1/8  pos   27.7779  target   31.9550  enc   28.9001 (raw 1225, map, enc-pos  +67.3')  2000 p/s  pulses 144027  lash taken up  last -
+SLEW  1/8  pos   28.2186  target   31.9550  enc   29.4001 (raw 1230, map, enc-pos  +70.9')  2000 p/s  pulses 148039  lash taken up  last -
+SLEW  1/8  pos   28.6620  target   31.9550  enc   29.8637 (raw 1235, map, enc-pos  +72.1')  2000 p/s  pulses 152075  lash taken up  last -
+SLEW  1/8  pos   29.1054  target   31.9550  enc   30.3183 (raw 1240, map, enc-pos  +72.8')  2000 p/s  pulses 156111  lash taken up  last -
+SLEW  1/8  pos   29.5489  target   31.9550  enc   30.7728 (raw 1245, map, enc-pos  +73.4')  2000 p/s  pulses 160147  lash taken up  last -
+SLEW  1/8  pos   29.9920  target   31.9550  enc   31.2274 (raw 1250, map, enc-pos  +74.1')  2000 p/s  pulses 164181  lash taken up  last -
+SLEW  1/8  pos   30.4355  target   31.9550  enc   31.7001 (raw 1255, map, enc-pos  +75.9')  2000 p/s  pulses 168217  lash taken up  last -
+SLEW  1/8  pos   30.8791  target   31.9550  enc   32.2001 (raw 1260, map, enc-pos  +79.3')  2000 p/s  pulses 172255  lash taken up  last -
+SLEW  1/8  pos   31.3225  target   31.9550  enc   32.7728 (raw 1266, map, enc-pos  +87.0')  2000 p/s  pulses 176291  lash taken up  last -
+SLEW  1/8  pos   31.7661  target   31.9550  enc   33.2274 (raw 1271, map, enc-pos  +87.7')  2000 p/s  pulses 180329  lash taken up  last -
+IDLE  1/8  pos   31.9550  target   31.9550  enc   33.3183 (raw 1272, map, enc-pos  +81.8')  pulses 182048  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   33.3183  target   33.3183  enc   33.3183 (raw 1272, map, enc-pos   +0.0')  pulses 182048  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   33.3183  target   33.3183  enc   33.3183 (raw 1272, map, enc-pos   +0.0')  pulses 182048  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   33.3183  target   33.3183  enc   33.3183 (raw 1272, map, enc-pos   +0.0')  pulses 182048  lash unknown  last arrived
+>>> g 53.318
+goto 53.3180 deg: moving
+SLEW  1/8  pos   33.3184  target   53.3180  enc   33.3183 (raw 1272, map, enc-pos   -0.0')  402 p/s  pulses 182049  lash unknown  last -
+SLEW  1/8  pos   33.3190  target   53.3180  enc   33.3183 (raw 1272, map, enc-pos   -0.0')  441 p/s  pulses 182054  lash unknown  last -
+SLEW  1/8  pos   33.3198  target   53.3180  enc   33.3183 (raw 1272, map, enc-pos   -0.1')  496 p/s  pulses 182062  lash unknown  last -
+SLEW  1/8  pos   33.7208  target   53.3180  enc   33.7728 (raw 1277, map, enc-pos   +3.1')  2000 p/s  pulses 185712  lash unknown  last -
+SLEW  1/8  pos   34.1612  target   53.3180  enc   34.2274 (raw 1282, map, enc-pos   +4.0')  2000 p/s  pulses 189720  lash taken up  last -
+SLEW  1/8  pos   34.6017  target   53.3180  enc   34.6819 (raw 1287, map, enc-pos   +4.8')  2000 p/s  pulses 193730  lash taken up  last -
+SLEW  1/8  pos   35.0420  target   53.3180  enc   35.1365 (raw 1292, map, enc-pos   +5.7')  2000 p/s  pulses 197738  lash taken up  last -
+SLEW  1/8  pos   35.4826  target   53.3180  enc   35.6001 (raw 1297, map, enc-pos   +7.0')  2000 p/s  pulses 201748  lash taken up  last -
+SLEW  1/8  pos   35.9234  target   53.3180  enc   36.1001 (raw 1302, map, enc-pos  +10.6')  2000 p/s  pulses 205760  lash taken up  last -
+SLEW  1/8  pos   36.3630  target   53.3180  enc   36.5910 (raw 1307, map, enc-pos  +13.7')  2000 p/s  pulses 209762  lash taken up  last -
+SLEW  1/8  pos   36.8038  target   53.3180  enc   37.0456 (raw 1312, map, enc-pos  +14.5')  2000 p/s  pulses 213774  lash taken up  last -
+SLEW  1/8  pos   37.2441  target   53.3180  enc   37.5001 (raw 1317, map, enc-pos  +15.4')  2000 p/s  pulses 217782  lash taken up  last -
+SLEW  1/8  pos   37.6846  target   53.3180  enc   37.9547 (raw 1322, map, enc-pos  +16.2')  2000 p/s  pulses 221791  lash taken up  last -
+SLEW  1/8  pos   38.1249  target   53.3180  enc   38.3183 (raw 1326, map, enc-pos  +11.6')  2000 p/s  pulses 225799  lash taken up  last -
+SLEW  1/8  pos   38.5646  target   53.3180  enc   38.8001 (raw 1331, map, enc-pos  +14.1')  2000 p/s  pulses 229801  lash taken up  last -
+SLEW  1/8  pos   39.0049  target   53.3180  enc   39.2001 (raw 1335, map, enc-pos  +11.7')  2000 p/s  pulses 233809  lash taken up  last -
+SLEW  1/8  pos   39.4453  target   53.3180  enc   39.7001 (raw 1340, map, enc-pos  +15.3')  2000 p/s  pulses 237817  lash taken up  last -
+SLEW  1/8  pos   39.8856  target   53.3180  enc   40.2001 (raw 1345, map, enc-pos  +18.9')  2000 p/s  pulses 241825  lash taken up  last -
+SLEW  1/8  pos   40.3264  target   53.3180  enc   40.6819 (raw 1350, map, enc-pos  +21.3')  2000 p/s  pulses 245837  lash taken up  last -
+SLEW  1/8  pos   40.7671  target   53.3180  enc   41.1365 (raw 1355, map, enc-pos  +22.2')  2000 p/s  pulses 249849  lash taken up  last -
+SLEW  1/8  pos   41.2068  target   53.3180  enc   41.5001 (raw 1359, map, enc-pos  +17.6')  2000 p/s  pulses 253851  lash taken up  last -
+SLEW  1/8  pos   41.6474  target   53.3180  enc   42.0456 (raw 1365, map, enc-pos  +23.9')  2000 p/s  pulses 257861  lash taken up  last -
+SLEW  1/8  pos   42.0879  target   53.3180  enc   42.4092 (raw 1369, map, enc-pos  +19.3')  2000 p/s  pulses 261871  lash taken up  last -
+SLEW  1/8  pos   42.5285  target   53.3180  enc   42.9446 (raw 1374, map, enc-pos  +25.0')  2000 p/s  pulses 265881  lash taken up  last -
+SLEW  1/8  pos   42.9690  target   53.3180  enc   43.5001 (raw 1379, map, enc-pos  +31.9')  2000 p/s  pulses 269891  lash taken up  last -
+SLEW  1/8  pos   43.4093  target   53.3180  enc   43.9547 (raw 1384, map, enc-pos  +32.7')  2000 p/s  pulses 273899  lash taken up  last -
+SLEW  1/8  pos   43.8499  target   53.3180  enc   44.4092 (raw 1389, map, enc-pos  +33.6')  2000 p/s  pulses 277909  lash taken up  last -
+SLEW  1/8  pos   44.2896  target   53.3180  enc   44.8638 (raw 1394, map, enc-pos  +34.5')  2000 p/s  pulses 281911  lash taken up  last -
+SLEW  1/8  pos   44.7328  target   53.3180  enc   45.3183 (raw 1399, map, enc-pos  +35.1')  2000 p/s  pulses 285945  lash taken up  last -
+SLEW  1/8  pos   45.1762  target   53.3180  enc   45.8001 (raw 1404, map, enc-pos  +37.4')  2000 p/s  pulses 289981  lash taken up  last -
+SLEW  1/8  pos   45.6194  target   53.3180  enc   46.2001 (raw 1408, map, enc-pos  +34.8')  2000 p/s  pulses 294015  lash taken up  last -
+SLEW  1/8  pos   46.0628  target   53.3180  enc   46.7729 (raw 1414, map, enc-pos  +42.6')  2000 p/s  pulses 298051  lash taken up  last -
+SLEW  1/8  pos   46.5064  target   53.3180  enc   47.1365 (raw 1418, map, enc-pos  +37.8')  2000 p/s  pulses 302089  lash taken up  last -
+SLEW  1/8  pos   46.9496  target   53.3180  enc   47.6001 (raw 1423, map, enc-pos  +39.0')  2000 p/s  pulses 306123  lash taken up  last -
+SLEW  1/8  pos   47.3927  target   53.3180  enc   48.1001 (raw 1428, map, enc-pos  +42.4')  2000 p/s  pulses 310156  lash taken up  last -
+SLEW  1/8  pos   47.8361  target   53.3180  enc   48.5002 (raw 1432, map, enc-pos  +39.8')  2000 p/s  pulses 314192  lash taken up  last -
+SLEW  1/8  pos   48.2793  target   53.3180  enc   48.9547 (raw 1437, map, enc-pos  +40.5')  2000 p/s  pulses 318226  lash taken up  last -
+SLEW  1/8  pos   48.7229  target   53.3180  enc   49.4093 (raw 1442, map, enc-pos  +41.2')  2000 p/s  pulses 322264  lash taken up  last -
+SLEW  1/8  pos   49.1663  target   53.3180  enc   49.9001 (raw 1447, map, enc-pos  +44.0')  2000 p/s  pulses 326300  lash taken up  last -
+SLEW  1/8  pos   49.6101  target   53.3180  enc   50.3002 (raw 1451, map, enc-pos  +41.4')  2000 p/s  pulses 330340  lash taken up  last -
+SLEW  1/8  pos   50.0535  target   53.3180  enc   50.8001 (raw 1456, map, enc-pos  +44.8')  2000 p/s  pulses 334376  lash taken up  last -
+SLEW  1/8  pos   50.4970  target   53.3180  enc   51.3002 (raw 1461, map, enc-pos  +48.2')  2000 p/s  pulses 338412  lash taken up  last -
+SLEW  1/8  pos   50.9401  target   53.3180  enc   51.7001 (raw 1465, map, enc-pos  +45.6')  2000 p/s  pulses 342446  lash taken up  last -
+SLEW  1/8  pos   51.3836  target   53.3180  enc   52.3002 (raw 1471, map, enc-pos  +55.0')  2000 p/s  pulses 346482  lash taken up  last -
+SLEW  1/8  pos   51.8270  target   53.3180  enc   52.6820 (raw 1475, map, enc-pos  +51.3')  2000 p/s  pulses 350518  lash taken up  last -
+SLEW  1/8  pos   52.2708  target   53.3180  enc   53.1365 (raw 1480, map, enc-pos  +51.9')  2000 p/s  pulses 354558  lash taken up  last -
+SLEW  1/8  pos   52.7141  target   53.3180  enc   53.6002 (raw 1485, map, enc-pos  +53.2')  2000 p/s  pulses 358593  lash taken up  last -
+SLEW  1/8  pos   53.1575  target   53.3180  enc   54.1002 (raw 1490, map, enc-pos  +56.6')  2000 p/s  pulses 362629  lash taken up  last -
+IDLE  1/8  pos   53.3179  target   53.3179  enc   54.2002 (raw 1491, map, enc-pos  +52.9')  pulses 364089  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   54.2002  target   54.2002  enc   54.2002 (raw 1491, map, enc-pos   +0.0')  pulses 364089  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   54.2002  target   54.2002  enc   54.2002 (raw 1491, map, enc-pos   +0.0')  pulses 364089  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   54.2002  target   54.2002  enc   54.2002 (raw 1491, map, enc-pos   +0.0')  pulses 364089  lash unknown  last arrived
+>>> g 74.200
+goto 74.2000 deg: moving
+SLEW  1/8  pos   54.2003  target   74.2000  enc   54.2002 (raw 1491, map, enc-pos   -0.0')  401 p/s  pulses 364090  lash unknown  last -
+SLEW  1/8  pos   54.2008  target   74.2000  enc   54.2002 (raw 1491, map, enc-pos   -0.0')  441 p/s  pulses 364095  lash unknown  last -
+SLEW  1/8  pos   54.2017  target   74.2000  enc   54.2002 (raw 1491, map, enc-pos   -0.1')  496 p/s  pulses 364103  lash unknown  last -
+SLEW  1/8  pos   54.6027  target   74.2000  enc   54.6002 (raw 1495, map, enc-pos   -0.2')  2000 p/s  pulses 367753  lash unknown  last -
+SLEW  1/8  pos   55.0435  target   74.2000  enc   55.0002 (raw 1499, map, enc-pos   -2.6')  2000 p/s  pulses 371765  lash taken up  last -
+SLEW  1/8  pos   55.4843  target   74.2000  enc   55.5002 (raw 1504, map, enc-pos   +1.0')  2000 p/s  pulses 375777  lash taken up  last -
+SLEW  1/8  pos   55.9246  target   74.2000  enc   56.0002 (raw 1509, map, enc-pos   +4.5')  2000 p/s  pulses 379785  lash taken up  last -
+SLEW  1/8  pos   56.3651  target   74.2000  enc   56.4002 (raw 1513, map, enc-pos   +2.1')  2000 p/s  pulses 383795  lash taken up  last -
+SLEW  1/8  pos   56.8059  target   74.2000  enc   56.9547 (raw 1519, map, enc-pos   +8.9')  2000 p/s  pulses 387807  lash taken up  last -
+SLEW  1/8  pos   57.2467  target   74.2000  enc   57.3184 (raw 1523, map, enc-pos   +4.3')  2000 p/s  pulses 391819  lash taken up  last -
+SLEW  1/8  pos   57.6872  target   74.2000  enc   57.8002 (raw 1528, map, enc-pos   +6.8')  2000 p/s  pulses 395829  lash taken up  last -
+SLEW  1/8  pos   58.1304  target   74.2000  enc   58.3002 (raw 1533, map, enc-pos  +10.2')  2000 p/s  pulses 399863  lash taken up  last -
+SLEW  1/8  pos   58.5738  target   74.2000  enc   58.7729 (raw 1538, map, enc-pos  +11.9')  2000 p/s  pulses 403899  lash taken up  last -
+SLEW  1/8  pos   59.0170  target   74.2000  enc   59.2275 (raw 1543, map, enc-pos  +12.6')  2000 p/s  pulses 407933  lash taken up  last -
+SLEW  1/8  pos   59.4604  target   74.2000  enc   59.5911 (raw 1547, map, enc-pos   +7.8')  2000 p/s  pulses 411969  lash taken up  last -
+SLEW  1/8  pos   59.9038  target   74.2000  enc   60.1366 (raw 1553, map, enc-pos  +14.0')  2000 p/s  pulses 416005  lash taken up  last -
+SLEW  1/8  pos   60.3472  target   74.2000  enc   60.6002 (raw 1558, map, enc-pos  +15.2')  2000 p/s  pulses 420041  lash taken up  last -
+SLEW  1/8  pos   60.7904  target   74.2000  enc   61.0002 (raw 1562, map, enc-pos  +12.6')  2000 p/s  pulses 424075  lash taken up  last -
+SLEW  1/8  pos   61.2341  target   74.2000  enc   61.5002 (raw 1567, map, enc-pos  +16.0')  2000 p/s  pulses 428113  lash taken up  last -
+SLEW  1/8  pos   61.6775  target   74.2000  enc   61.9002 (raw 1571, map, enc-pos  +13.4')  2000 p/s  pulses 432149  lash taken up  last -
+SLEW  1/8  pos   62.1211  target   74.2000  enc   62.4002 (raw 1576, map, enc-pos  +16.7')  2000 p/s  pulses 436187  lash taken up  last -
+SLEW  1/8  pos   62.5649  target   74.2000  enc   62.9002 (raw 1581, map, enc-pos  +20.1')  2000 p/s  pulses 440227  lash taken up  last -
+SLEW  1/8  pos   63.0083  target   74.2000  enc   63.3002 (raw 1585, map, enc-pos  +17.5')  2000 p/s  pulses 444263  lash taken up  last -
+SLEW  1/8  pos   63.4519  target   74.2000  enc   63.8638 (raw 1591, map, enc-pos  +24.7')  2000 p/s  pulses 448300  lash taken up  last -
+SLEW  1/8  pos   63.8955  target   74.2000  enc   64.2275 (raw 1595, map, enc-pos  +19.9')  2000 p/s  pulses 452338  lash taken up  last -
+SLEW  1/8  pos   64.3391  target   74.2000  enc   64.6820 (raw 1600, map, enc-pos  +20.6')  2000 p/s  pulses 456376  lash taken up  last -
+SLEW  1/8  pos   64.7825  target   74.2000  enc   65.1366 (raw 1605, map, enc-pos  +21.2')  2000 p/s  pulses 460412  lash taken up  last -
+SLEW  1/8  pos   65.2259  target   74.2000  enc   65.6002 (raw 1610, map, enc-pos  +22.5')  2000 p/s  pulses 464448  lash taken up  last -
+SLEW  1/8  pos   65.6696  target   74.2000  enc   66.0002 (raw 1614, map, enc-pos  +19.8')  2000 p/s  pulses 468486  lash taken up  last -
+SLEW  1/8  pos   66.1130  target   74.2000  enc   66.5002 (raw 1619, map, enc-pos  +23.2')  2000 p/s  pulses 472522  lash taken up  last -
+SLEW  1/8  pos   66.5566  target   74.2000  enc   66.9547 (raw 1624, map, enc-pos  +23.9')  2000 p/s  pulses 476560  lash taken up  last -
+SLEW  1/8  pos   66.9998  target   74.2000  enc   67.4093 (raw 1629, map, enc-pos  +24.6')  2000 p/s  pulses 480594  lash taken up  last -
+SLEW  1/8  pos   67.4434  target   74.2000  enc   67.8638 (raw 1634, map, enc-pos  +25.2')  2000 p/s  pulses 484632  lash taken up  last -
+SLEW  1/8  pos   67.8873  target   74.2000  enc   68.3184 (raw 1639, map, enc-pos  +25.9')  2000 p/s  pulses 488672  lash taken up  last -
+SLEW  1/8  pos   68.3312  target   74.2000  enc   68.7729 (raw 1644, map, enc-pos  +26.5')  2000 p/s  pulses 492713  lash taken up  last -
+SLEW  1/8  pos   68.7751  target   74.2000  enc   69.1366 (raw 1648, map, enc-pos  +21.7')  2000 p/s  pulses 496753  lash taken up  last -
+SLEW  1/8  pos   69.2190  target   74.2000  enc   69.6002 (raw 1653, map, enc-pos  +22.9')  2000 p/s  pulses 500794  lash taken up  last -
+SLEW  1/8  pos   69.6625  target   74.2000  enc   70.1002 (raw 1658, map, enc-pos  +26.3')  2000 p/s  pulses 504831  lash taken up  last -
+SLEW  1/8  pos   70.1062  target   74.2000  enc   70.5002 (raw 1662, map, enc-pos  +23.6')  2000 p/s  pulses 508869  lash taken up  last -
+SLEW  1/8  pos   70.5496  target   74.2000  enc   70.9548 (raw 1667, map, enc-pos  +24.3')  2000 p/s  pulses 512905  lash taken up  last -
+SLEW  1/8  pos   70.9930  target   74.2000  enc   71.4093 (raw 1672, map, enc-pos  +25.0')  2000 p/s  pulses 516941  lash taken up  last -
+SLEW  1/8  pos   71.4368  target   74.2000  enc   71.8639 (raw 1677, map, enc-pos  +25.6')  2000 p/s  pulses 520981  lash taken up  last -
+SLEW  1/8  pos   71.8802  target   74.2000  enc   72.3184 (raw 1682, map, enc-pos  +26.3')  2000 p/s  pulses 525017  lash taken up  last -
+SLEW  1/8  pos   72.3241  target   74.2000  enc   72.7729 (raw 1687, map, enc-pos  +26.9')  2000 p/s  pulses 529057  lash taken up  last -
+SLEW  1/8  pos   72.7677  target   74.2000  enc   73.1366 (raw 1691, map, enc-pos  +22.1')  2000 p/s  pulses 533095  lash taken up  last -
+SLEW  1/8  pos   73.2111  target   74.2000  enc   73.5002 (raw 1695, map, enc-pos  +17.3')  2000 p/s  pulses 537131  lash taken up  last -
+SLEW  1/8  pos   73.6548  target   74.2000  enc   74.0558 (raw 1700, map, enc-pos  +24.1')  2000 p/s  pulses 541169  lash taken up  last -
+SLEW  1/8  pos   74.0979  target   74.2000  enc   74.5911 (raw 1705, map, enc-pos  +29.6')  2000 p/s  pulses 545203  lash taken up  last -
+IDLE  1/8  pos   74.2000  target   74.2000  enc   74.6820 (raw 1706, map, enc-pos  +28.9')  pulses 546132  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   74.6820  target   74.6820  enc   74.6820 (raw 1706, map, enc-pos   +0.0')  pulses 546132  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   74.6820  target   74.6820  enc   74.6820 (raw 1706, map, enc-pos   +0.0')  pulses 546132  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   74.6820  target   74.6820  enc   74.6820 (raw 1706, map, enc-pos   +0.0')  pulses 546132  lash unknown  last arrived
+>>> g 94.682
+goto 94.6820 deg: moving
+SLEW  1/8  pos   74.6821  target   94.6820  enc   74.6820 (raw 1706, map, enc-pos   -0.0')  402 p/s  pulses 546133  lash unknown  last -
+SLEW  1/8  pos   74.6827  target   94.6820  enc   74.6820 (raw 1706, map, enc-pos   -0.0')  441 p/s  pulses 546138  lash unknown  last -
+SLEW  1/8  pos   74.6836  target   94.6820  enc   74.6820 (raw 1706, map, enc-pos   -0.1')  496 p/s  pulses 546146  lash unknown  last -
+SLEW  1/8  pos   75.0846  target   94.6820  enc   75.0457 (raw 1710, map, enc-pos   -2.3')  2000 p/s  pulses 549796  lash unknown  last -
+SLEW  1/8  pos   75.5253  target   94.6820  enc   75.5002 (raw 1715, map, enc-pos   -1.5')  2000 p/s  pulses 553808  lash taken up  last -
+SLEW  1/8  pos   75.9661  target   94.6820  enc   75.9169 (raw 1720, map, enc-pos   -3.0')  2000 p/s  pulses 557820  lash taken up  last -
+SLEW  1/8  pos   76.4067  target   94.6820  enc   76.3336 (raw 1725, map, enc-pos   -4.4')  2000 p/s  pulses 561830  lash taken up  last -
+SLEW  1/8  pos   76.8474  target   94.6820  enc   76.8002 (raw 1730, map, enc-pos   -2.8')  2000 p/s  pulses 565842  lash taken up  last -
+SLEW  1/8  pos   77.2882  target   94.6820  enc   77.2002 (raw 1734, map, enc-pos   -5.3')  2000 p/s  pulses 569854  lash taken up  last -
+SLEW  1/8  pos   77.7288  target   94.6820  enc   77.6820 (raw 1739, map, enc-pos   -2.8')  2000 p/s  pulses 573864  lash taken up  last -
+SLEW  1/8  pos   78.1684  target   94.6820  enc   78.1366 (raw 1744, map, enc-pos   -1.9')  2000 p/s  pulses 577866  lash taken up  last -
+SLEW  1/8  pos   78.6092  target   94.6820  enc   78.5836 (raw 1749, map, enc-pos   -1.5')  2000 p/s  pulses 581878  lash taken up  last -
+SLEW  1/8  pos   79.0498  target   94.6820  enc   78.9169 (raw 1753, map, enc-pos   -8.0')  2000 p/s  pulses 585888  lash taken up  last -
+SLEW  1/8  pos   79.4904  target   94.6820  enc   79.3336 (raw 1758, map, enc-pos   -9.4')  2000 p/s  pulses 589899  lash taken up  last -
+SLEW  1/8  pos   79.9312  target   94.6820  enc   79.8002 (raw 1763, map, enc-pos   -7.9')  2000 p/s  pulses 593911  lash taken up  last -
+SLEW  1/8  pos   80.3717  target   94.6820  enc   80.3003 (raw 1768, map, enc-pos   -4.3')  2000 p/s  pulses 597921  lash taken up  last -
+SLEW  1/8  pos   80.8125  target   94.6820  enc   80.7730 (raw 1773, map, enc-pos   -2.4')  2000 p/s  pulses 601933  lash taken up  last -
+SLEW  1/8  pos   81.2531  target   94.6820  enc   81.1366 (raw 1777, map, enc-pos   -7.0')  2000 p/s  pulses 605943  lash taken up  last -
+SLEW  1/8  pos   81.6938  target   94.6820  enc   81.5911 (raw 1782, map, enc-pos   -6.2')  2000 p/s  pulses 609955  lash taken up  last -
+SLEW  1/8  pos   82.1346  target   94.6820  enc   82.0457 (raw 1787, map, enc-pos   -5.3')  2000 p/s  pulses 613967  lash taken up  last -
+SLEW  1/8  pos   82.5754  target   94.6820  enc   82.5003 (raw 1792, map, enc-pos   -4.5')  2000 p/s  pulses 617979  lash taken up  last -
+SLEW  1/8  pos   83.0162  target   94.6820  enc   82.8639 (raw 1796, map, enc-pos   -9.1')  2000 p/s  pulses 621991  lash taken up  last -
+SLEW  1/8  pos   83.4569  target   94.6820  enc   83.4094 (raw 1802, map, enc-pos   -2.9')  2000 p/s  pulses 626003  lash taken up  last -
+SLEW  1/8  pos   83.8977  target   94.6820  enc   83.8003 (raw 1806, map, enc-pos   -5.8')  2000 p/s  pulses 630015  lash taken up  last -
+SLEW  1/8  pos   84.3383  target   94.6820  enc   84.3003 (raw 1811, map, enc-pos   -2.3')  2000 p/s  pulses 634025  lash taken up  last -
+SLEW  1/8  pos   84.7790  target   94.6820  enc   84.6821 (raw 1815, map, enc-pos   -5.8')  2000 p/s  pulses 638037  lash taken up  last -
+SLEW  1/8  pos   85.2195  target   94.6820  enc   85.0457 (raw 1819, map, enc-pos  -10.4')  2000 p/s  pulses 642046  lash taken up  last -
+SLEW  1/8  pos   85.6600  target   94.6820  enc   85.5003 (raw 1824, map, enc-pos   -9.6')  2000 p/s  pulses 646056  lash taken up  last -
+SLEW  1/8  pos   86.1007  target   94.6820  enc   85.8639 (raw 1828, map, enc-pos  -14.2')  2000 p/s  pulses 650067  lash taken up  last -
+SLEW  1/8  pos   86.5441  target   94.6820  enc   86.3185 (raw 1833, map, enc-pos  -13.5')  2000 p/s  pulses 654103  lash taken up  last -
+SLEW  1/8  pos   86.9875  target   94.6820  enc   86.6821 (raw 1837, map, enc-pos  -18.3')  2000 p/s  pulses 658139  lash taken up  last -
+SLEW  1/8  pos   87.4309  target   94.6820  enc   87.1366 (raw 1842, map, enc-pos  -17.7')  2000 p/s  pulses 662175  lash taken up  last -
+SLEW  1/8  pos   87.8743  target   94.6820  enc   87.5912 (raw 1847, map, enc-pos  -17.0')  2000 p/s  pulses 666211  lash taken up  last -
+SLEW  1/8  pos   88.3177  target   94.6820  enc   88.0457 (raw 1852, map, enc-pos  -16.3')  2000 p/s  pulses 670247  lash taken up  last -
+SLEW  1/8  pos   88.7612  target   94.6820  enc   88.5003 (raw 1857, map, enc-pos  -15.7')  2000 p/s  pulses 674284  lash taken up  last -
+SLEW  1/8  pos   89.2046  target   94.6820  enc   88.8639 (raw 1861, map, enc-pos  -20.4')  2000 p/s  pulses 678320  lash taken up  last -
+SLEW  1/8  pos   89.6481  target   94.6820  enc   89.3185 (raw 1866, map, enc-pos  -19.8')  2000 p/s  pulses 682356  lash taken up  last -
+SLEW  1/8  pos   90.0915  target   94.6820  enc   89.7730 (raw 1871, map, enc-pos  -19.1')  2000 p/s  pulses 686392  lash taken up  last -
+SLEW  1/8  pos   90.5349  target   94.6820  enc   90.2276 (raw 1876, map, enc-pos  -18.4')  2000 p/s  pulses 690428  lash taken up  last -
+SLEW  1/8  pos   90.9785  target   94.6820  enc   90.7003 (raw 1881, map, enc-pos  -16.7')  2000 p/s  pulses 694466  lash taken up  last -
+SLEW  1/8  pos   91.4219  target   94.6820  enc   91.1003 (raw 1885, map, enc-pos  -19.3')  2000 p/s  pulses 698502  lash taken up  last -
+SLEW  1/8  pos   91.8655  target   94.6820  enc   91.5912 (raw 1890, map, enc-pos  -16.5')  2000 p/s  pulses 702540  lash taken up  last -
+SLEW  1/8  pos   92.3089  target   94.6820  enc   92.0457 (raw 1895, map, enc-pos  -15.8')  2000 p/s  pulses 706576  lash taken up  last -
+SLEW  1/8  pos   92.7523  target   94.6820  enc   92.4094 (raw 1899, map, enc-pos  -20.6')  2000 p/s  pulses 710612  lash taken up  last -
+SLEW  1/8  pos   93.1958  target   94.6820  enc   92.8639 (raw 1904, map, enc-pos  -19.9')  2000 p/s  pulses 714648  lash taken up  last -
+SLEW  1/8  pos   93.6394  target   94.6820  enc   93.2276 (raw 1908, map, enc-pos  -24.7')  2000 p/s  pulses 718686  lash taken up  last -
+SLEW  1/8  pos   94.0829  target   94.6820  enc   93.6821 (raw 1913, map, enc-pos  -24.0')  2000 p/s  pulses 722723  lash taken up  last -
+SLEW  1/8  pos   94.5263  target   94.6820  enc   94.1367 (raw 1918, map, enc-pos  -23.4')  2000 p/s  pulses 726759  lash taken up  last -
+IDLE  1/8  pos   94.6820  target   94.6820  enc   94.2276 (raw 1919, map, enc-pos  -27.3')  pulses 728176  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos   94.3185  target   94.3185  enc   94.3185 (raw 1920, map, enc-pos   +0.0')  pulses 728176  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   94.3185  target   94.3185  enc   94.3185 (raw 1920, map, enc-pos   +0.0')  pulses 728176  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos   94.3185  target   94.3185  enc   94.3185 (raw 1920, map, enc-pos   +0.0')  pulses 728176  lash unknown  last arrived
+>>> g 114.319
+goto 114.3190 deg: moving
+SLEW  1/8  pos   94.3186  target  114.3190  enc   94.3185 (raw 1920, map, enc-pos   -0.0')  402 p/s  pulses 728177  lash unknown  last -
+SLEW  1/8  pos   94.3191  target  114.3190  enc   94.3185 (raw 1920, map, enc-pos   -0.0')  441 p/s  pulses 728182  lash unknown  last -
+SLEW  1/8  pos   94.3200  target  114.3190  enc   94.2276 (raw 1919, map, enc-pos   -5.5')  496 p/s  pulses 728190  lash unknown  last -
+SLEW  1/8  pos   94.7210  target  114.3190  enc   94.6003 (raw 1923, map, enc-pos   -7.2')  2000 p/s  pulses 731840  lash unknown  last -
+SLEW  1/8  pos   95.1616  target  114.3190  enc   95.1003 (raw 1928, map, enc-pos   -3.7')  2000 p/s  pulses 735850  lash taken up  last -
+SLEW  1/8  pos   95.6012  target  114.3190  enc   95.6003 (raw 1933, map, enc-pos   -0.1')  2000 p/s  pulses 739852  lash taken up  last -
+SLEW  1/8  pos   96.0411  target  114.3190  enc   96.0003 (raw 1937, map, enc-pos   -2.5')  2000 p/s  pulses 743856  lash taken up  last -
+SLEW  1/8  pos   96.4808  target  114.3190  enc   96.5003 (raw 1942, map, enc-pos   +1.2')  2000 p/s  pulses 747858  lash taken up  last -
+SLEW  1/8  pos   96.9205  target  114.3190  enc   96.8639 (raw 1946, map, enc-pos   -3.4')  2000 p/s  pulses 751860  lash taken up  last -
+SLEW  1/8  pos   97.3615  target  114.3190  enc   97.3185 (raw 1951, map, enc-pos   -2.6')  2000 p/s  pulses 755874  lash taken up  last -
+SLEW  1/8  pos   97.8051  target  114.3190  enc   97.8003 (raw 1956, map, enc-pos   -0.3')  2000 p/s  pulses 759912  lash taken up  last -
+SLEW  1/8  pos   98.2485  target  114.3190  enc   98.2003 (raw 1960, map, enc-pos   -2.9')  2000 p/s  pulses 763948  lash taken up  last -
+SLEW  1/8  pos   98.6921  target  114.3190  enc   98.6821 (raw 1965, map, enc-pos   -0.6')  2000 p/s  pulses 767986  lash taken up  last -
+SLEW  1/8  pos   99.1355  target  114.3190  enc   99.0458 (raw 1969, map, enc-pos   -5.4')  2000 p/s  pulses 772022  lash taken up  last -
+SLEW  1/8  pos   99.5790  target  114.3190  enc   99.5003 (raw 1974, map, enc-pos   -4.7')  2000 p/s  pulses 776058  lash taken up  last -
+SLEW  1/8  pos  100.0224  target  114.3190  enc   99.9003 (raw 1978, map, enc-pos   -7.3')  2000 p/s  pulses 780094  lash taken up  last -
+SLEW  1/8  pos  100.4660  target  114.3190  enc  100.4003 (raw 1983, map, enc-pos   -3.9')  2000 p/s  pulses 784132  lash taken up  last -
+SLEW  1/8  pos  100.9094  target  114.3190  enc  100.7730 (raw 1987, map, enc-pos   -8.2')  2000 p/s  pulses 788168  lash taken up  last -
+SLEW  1/8  pos  101.3528  target  114.3190  enc  101.2276 (raw 1992, map, enc-pos   -7.5')  2000 p/s  pulses 792204  lash taken up  last -
+SLEW  1/8  pos  101.7962  target  114.3190  enc  101.6821 (raw 1997, map, enc-pos   -6.8')  2000 p/s  pulses 796240  lash taken up  last -
+SLEW  1/8  pos  102.2396  target  114.3190  enc  102.0458 (raw 2001, map, enc-pos  -11.6')  2000 p/s  pulses 800276  lash taken up  last -
+SLEW  1/8  pos  102.6831  target  114.3190  enc  102.5003 (raw 2006, map, enc-pos  -11.0')  2000 p/s  pulses 804313  lash taken up  last -
+SLEW  1/8  pos  103.1265  target  114.3190  enc  102.9003 (raw 2010, map, enc-pos  -13.6')  2000 p/s  pulses 808349  lash taken up  last -
+SLEW  1/8  pos  103.5702  target  114.3190  enc  103.3003 (raw 2014, map, enc-pos  -16.2')  2000 p/s  pulses 812387  lash taken up  last -
+SLEW  1/8  pos  104.0136  target  114.3190  enc  103.8003 (raw 2019, map, enc-pos  -12.8')  2000 p/s  pulses 816423  lash taken up  last -
+SLEW  1/8  pos  104.4572  target  114.3190  enc  104.2003 (raw 2023, map, enc-pos  -15.4')  2000 p/s  pulses 820461  lash taken up  last -
+SLEW  1/8  pos  104.9006  target  114.3190  enc  104.6821 (raw 2028, map, enc-pos  -13.1')  2000 p/s  pulses 824497  lash taken up  last -
+SLEW  1/8  pos  105.3440  target  114.3190  enc  105.1367 (raw 2033, map, enc-pos  -12.4')  2000 p/s  pulses 828533  lash taken up  last -
+SLEW  1/8  pos  105.7877  target  114.3190  enc  105.5003 (raw 2037, map, enc-pos  -17.2')  2000 p/s  pulses 832571  lash taken up  last -
+SLEW  1/8  pos  106.2313  target  114.3190  enc  106.0003 (raw 2042, map, enc-pos  -13.9')  2000 p/s  pulses 836609  lash taken up  last -
+SLEW  1/8  pos  106.6749  target  114.3190  enc  106.4003 (raw 2046, map, enc-pos  -16.5')  2000 p/s  pulses 840647  lash taken up  last -
+SLEW  1/8  pos  107.1183  target  114.3190  enc  106.8003 (raw 2050, map, enc-pos  -19.1')  2000 p/s  pulses 844683  lash taken up  last -
+SLEW  1/8  pos  107.5619  target  114.3190  enc  107.3003 (raw 2055, map, enc-pos  -15.7')  2000 p/s  pulses 848721  lash taken up  last -
+SLEW  1/8  pos  108.0056  target  114.3190  enc  107.7730 (raw 2060, map, enc-pos  -14.0')  2000 p/s  pulses 852759  lash taken up  last -
+SLEW  1/8  pos  108.4492  target  114.3190  enc  108.1367 (raw 2064, map, enc-pos  -18.8')  2000 p/s  pulses 856797  lash taken up  last -
+SLEW  1/8  pos  108.8926  target  114.3190  enc  108.6003 (raw 2069, map, enc-pos  -17.5')  2000 p/s  pulses 860833  lash taken up  last -
+SLEW  1/8  pos  109.3363  target  114.3190  enc  109.1003 (raw 2074, map, enc-pos  -14.2')  2000 p/s  pulses 864872  lash taken up  last -
+SLEW  1/8  pos  109.7798  target  114.3190  enc  109.5003 (raw 2078, map, enc-pos  -16.8')  2000 p/s  pulses 868908  lash taken up  last -
+SLEW  1/8  pos  110.2234  target  114.3190  enc  109.9549 (raw 2083, map, enc-pos  -16.1')  2000 p/s  pulses 872946  lash taken up  last -
+SLEW  1/8  pos  110.6670  target  114.3190  enc  110.3185 (raw 2087, map, enc-pos  -20.9')  2000 p/s  pulses 876984  lash taken up  last -
+SLEW  1/8  pos  111.1104  target  114.3190  enc  110.8003 (raw 2092, map, enc-pos  -18.6')  2000 p/s  pulses 881020  lash taken up  last -
+SLEW  1/8  pos  111.5538  target  114.3190  enc  111.3003 (raw 2097, map, enc-pos  -15.2')  2000 p/s  pulses 885056  lash taken up  last -
+SLEW  1/8  pos  111.9972  target  114.3190  enc  111.7003 (raw 2101, map, enc-pos  -17.8')  2000 p/s  pulses 889092  lash taken up  last -
+SLEW  1/8  pos  112.4409  target  114.3190  enc  112.2003 (raw 2106, map, enc-pos  -14.4')  2000 p/s  pulses 893130  lash taken up  last -
+SLEW  1/8  pos  112.8845  target  114.3190  enc  112.7003 (raw 2111, map, enc-pos  -11.0')  2000 p/s  pulses 897168  lash taken up  last -
+SLEW  1/8  pos  113.3279  target  114.3190  enc  113.1003 (raw 2115, map, enc-pos  -13.7')  2000 p/s  pulses 901204  lash taken up  last -
+SLEW  1/8  pos  113.7717  target  114.3190  enc  113.5004 (raw 2119, map, enc-pos  -16.3')  2000 p/s  pulses 905244  lash taken up  last -
+SLEW  1/8  pos  114.2156  target  114.3190  enc  113.9549 (raw 2124, map, enc-pos  -15.6')  2000 p/s  pulses 909284  lash taken up  last -
+IDLE  1/8  pos  114.3190  target  114.3190  enc  114.0458 (raw 2125, map, enc-pos  -16.4')  pulses 910225  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  114.0458  target  114.0458  enc  114.0458 (raw 2125, map, enc-pos   +0.0')  pulses 910225  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  114.0458  target  114.0458  enc  114.0458 (raw 2125, map, enc-pos   +0.0')  pulses 910225  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  114.0458  target  114.0458  enc  114.0458 (raw 2125, map, enc-pos   +0.0')  pulses 910225  lash unknown  last arrived
+>>> g 127.955
+goto 127.9550 deg: moving
+SLEW  1/8  pos  114.0459  target  127.9550  enc  114.0458 (raw 2125, map, enc-pos   -0.0')  401 p/s  pulses 910226  lash unknown  last -
+SLEW  1/8  pos  114.0465  target  127.9550  enc  114.0458 (raw 2125, map, enc-pos   -0.0')  441 p/s  pulses 910231  lash unknown  last -
+SLEW  1/8  pos  114.0473  target  127.9550  enc  114.0458 (raw 2125, map, enc-pos   -0.1')  496 p/s  pulses 910239  lash unknown  last -
+SLEW  1/8  pos  114.4483  target  127.9550  enc  114.4095 (raw 2129, map, enc-pos   -2.3')  2000 p/s  pulses 913889  lash unknown  last -
+SLEW  1/8  pos  114.8891  target  127.9550  enc  114.8003 (raw 2133, map, enc-pos   -5.3')  2000 p/s  pulses 917901  lash taken up  last -
+SLEW  1/8  pos  115.3297  target  127.9550  enc  115.3004 (raw 2138, map, enc-pos   -1.8')  2000 p/s  pulses 921911  lash taken up  last -
+SLEW  1/8  pos  115.7693  target  127.9550  enc  115.7731 (raw 2143, map, enc-pos   +0.2')  2000 p/s  pulses 925913  lash taken up  last -
+SLEW  1/8  pos  116.2090  target  127.9550  enc  116.1367 (raw 2147, map, enc-pos   -4.3')  2000 p/s  pulses 929915  lash taken up  last -
+SLEW  1/8  pos  116.6487  target  127.9550  enc  116.6003 (raw 2152, map, enc-pos   -2.9')  2000 p/s  pulses 933917  lash taken up  last -
+SLEW  1/8  pos  117.0892  target  127.9550  enc  117.0004 (raw 2156, map, enc-pos   -5.3')  2000 p/s  pulses 937927  lash taken up  last -
+SLEW  1/8  pos  117.5297  target  127.9550  enc  117.5004 (raw 2161, map, enc-pos   -1.8')  2000 p/s  pulses 941936  lash taken up  last -
+SLEW  1/8  pos  117.9700  target  127.9550  enc  117.9004 (raw 2165, map, enc-pos   -4.2')  2000 p/s  pulses 945944  lash taken up  last -
+SLEW  1/8  pos  118.4108  target  127.9550  enc  118.3004 (raw 2169, map, enc-pos   -6.6')  2000 p/s  pulses 949956  lash taken up  last -
+SLEW  1/8  pos  118.8516  target  127.9550  enc  118.7731 (raw 2174, map, enc-pos   -4.7')  2000 p/s  pulses 953968  lash taken up  last -
+SLEW  1/8  pos  119.2923  target  127.9550  enc  119.2276 (raw 2179, map, enc-pos   -3.9')  2000 p/s  pulses 957980  lash taken up  last -
+SLEW  1/8  pos  119.7331  target  127.9550  enc  119.7004 (raw 2184, map, enc-pos   -2.0')  2000 p/s  pulses 961992  lash taken up  last -
+SLEW  1/8  pos  120.1739  target  127.9550  enc  120.2004 (raw 2189, map, enc-pos   +1.6')  2000 p/s  pulses 966004  lash taken up  last -
+SLEW  1/8  pos  120.6142  target  127.9550  enc  120.5913 (raw 2193, map, enc-pos   -1.4')  2000 p/s  pulses 970012  lash taken up  last -
+SLEW  1/8  pos  121.0539  target  127.9550  enc  121.0458 (raw 2198, map, enc-pos   -0.5')  2000 p/s  pulses 974014  lash taken up  last -
+SLEW  1/8  pos  121.4935  target  127.9550  enc  121.4095 (raw 2202, map, enc-pos   -5.0')  2000 p/s  pulses 978016  lash taken up  last -
+SLEW  1/8  pos  121.9332  target  127.9550  enc  121.9004 (raw 2207, map, enc-pos   -2.0')  2000 p/s  pulses 982018  lash taken up  last -
+SLEW  1/8  pos  122.3738  target  127.9550  enc  122.4004 (raw 2212, map, enc-pos   +1.6')  2000 p/s  pulses 986028  lash taken up  last -
+SLEW  1/8  pos  122.8141  target  127.9550  enc  122.8640 (raw 2217, map, enc-pos   +3.0')  2000 p/s  pulses 990036  lash taken up  last -
+SLEW  1/8  pos  123.2547  target  127.9550  enc  123.3186 (raw 2222, map, enc-pos   +3.8')  2000 p/s  pulses 994046  lash taken up  last -
+SLEW  1/8  pos  123.6943  target  127.9550  enc  123.6822 (raw 2226, map, enc-pos   -0.7')  2000 p/s  pulses 998048  lash taken up  last -
+SLEW  1/8  pos  124.1351  target  127.9550  enc  124.1367 (raw 2231, map, enc-pos   +0.1')  2000 p/s  pulses 1002060  lash taken up  last -
+SLEW  1/8  pos  124.5749  target  127.9550  enc  124.5913 (raw 2236, map, enc-pos   +1.0')  2000 p/s  pulses 1006063  lash taken up  last -
+SLEW  1/8  pos  125.0146  target  127.9550  enc  124.9549 (raw 2240, map, enc-pos   -3.6')  2000 p/s  pulses 1010065  lash taken up  last -
+SLEW  1/8  pos  125.4565  target  127.9550  enc  125.4095 (raw 2245, map, enc-pos   -2.8')  2000 p/s  pulses 1014088  lash taken up  last -
+SLEW  1/8  pos  125.9004  target  127.9550  enc  125.8004 (raw 2249, map, enc-pos   -6.0')  2000 p/s  pulses 1018128  lash taken up  last -
+SLEW  1/8  pos  126.3440  target  127.9550  enc  126.3004 (raw 2254, map, enc-pos   -2.6')  2000 p/s  pulses 1022166  lash taken up  last -
+SLEW  1/8  pos  126.7875  target  127.9550  enc  126.7731 (raw 2259, map, enc-pos   -0.9')  2000 p/s  pulses 1026203  lash taken up  last -
+SLEW  1/8  pos  127.2314  target  127.9550  enc  127.2277 (raw 2264, map, enc-pos   -0.2')  2000 p/s  pulses 1030243  lash taken up  last -
+SLEW  1/8  pos  127.6750  target  127.9550  enc  127.6822 (raw 2269, map, enc-pos   +0.4')  2000 p/s  pulses 1034281  lash taken up  last -
+IDLE  1/8  pos  127.9549  target  127.9549  enc  127.9549 (raw 2272, map, enc-pos   +0.0')  pulses 1036829  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  127.9549  target  127.9549  enc  127.9549 (raw 2272, map, enc-pos   +0.0')  pulses 1036829  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  127.9549  target  127.9549  enc  127.9549 (raw 2272, map, enc-pos   +0.0')  pulses 1036829  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  127.9549  target  127.9549  enc  127.9549 (raw 2272, map, enc-pos   +0.0')  pulses 1036829  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  127.9549  target  127.9549  enc  127.9549 (raw 2272, map, enc-pos   +0.0')  pulses 1036829  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  127.9549  target  127.9549  enc  127.9549 (raw 2272, map, enc-pos   +0.0')  pulses 1036829  lash unknown  last arrived
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 592  GSTAT 0x0
+encoder: raw 2272  AGC 2/128  magnitude 2084  magnet detected  map loaded (184 pts)
+clock: 2026-12-11 05:12:40Z  23.50 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 13.03 V  camera off  gps off
+IDLE  1/8  pos  128.0458  target  128.0458  enc  127.9549 (raw 2272, map, enc-pos   -5.5')  pulses 0  lash unknown  last -
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  127.9549  target  127.9549  enc  128.0458 (raw 2273, map, enc-pos   +5.5')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos  127.9549  target  127.9549  enc  127.9549 (raw 2272, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> g 129.955
+goto 129.9550 deg: moving
+SLEW  1/8  pos  127.9550  target  129.9550  enc  128.0458 (raw 2273, map, enc-pos   +5.4')  402 p/s  pulses 1  lash unknown  last -
+SLEW  1/8  pos  127.9556  target  129.9550  enc  128.0458 (raw 2273, map, enc-pos   +5.4')  441 p/s  pulses 6  lash unknown  last -
+SLEW  1/8  pos  127.9565  target  129.9550  enc  127.9549 (raw 2272, map, enc-pos   -0.1')  496 p/s  pulses 14  lash unknown  last -
+SLEW  1/8  pos  128.3575  target  129.9550  enc  128.4095 (raw 2277, map, enc-pos   +3.1')  2000 p/s  pulses 3664  lash unknown  last -
+SLEW  1/8  pos  128.7980  target  129.9550  enc  128.7731 (raw 2281, map, enc-pos   -1.5')  2000 p/s  pulses 7674  lash taken up  last -
+SLEW  1/8  pos  129.2388  target  129.9550  enc  129.2277 (raw 2286, map, enc-pos   -0.7')  2000 p/s  pulses 11686  lash taken up  last -
+SLEW  1/8  pos  129.6793  target  129.9550  enc  129.6822 (raw 2291, map, enc-pos   +0.2')  2000 p/s  pulses 15696  lash taken up  last -
+IDLE  1/8  pos  129.9550  target  129.9550  enc  129.9549 (raw 2294, map, enc-pos   -0.0')  pulses 18205  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  129.9549  target  129.9549  enc  129.9549 (raw 2294, map, enc-pos   +0.0')  pulses 18205  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  129.9549  target  129.9549  enc  129.9549 (raw 2294, map, enc-pos   +0.0')  pulses 18205  lash unknown  last arrived
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 496  GSTAT 0x0
+encoder: raw 2294  AGC 2/128  magnitude 2079  magnet detected  map loaded (184 pts)
+clock: 2026-12-11 05:13:21Z  23.50 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 13.02 V  camera off  gps off
+IDLE  1/8  pos  129.9549  target  129.9549  enc  129.9549 (raw 2294, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  129.9549  target  129.9549  enc  129.9549 (raw 2294, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos  129.9549  target  129.9549  enc  129.9549 (raw 2294, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> g 137.455
+goto 137.4550 deg: moving
+SLEW  1/8  pos  129.9551  target  137.4550  enc  129.9549 (raw 2294, map, enc-pos   -0.0')  402 p/s  pulses 1  lash unknown  last -
+SLEW  1/8  pos  129.9556  target  137.4550  enc  129.9549 (raw 2294, map, enc-pos   -0.0')  441 p/s  pulses 6  lash unknown  last -
+SLEW  1/8  pos  129.9559  target  137.4550  enc  129.9549 (raw 2294, map, enc-pos   -0.1')  464 p/s  pulses 9  lash unknown  last -
+SLEW  1/8  pos  130.3553  target  137.4550  enc  130.3186 (raw 2298, map, enc-pos   -2.2')  2000 p/s  pulses 3644  lash unknown  last -
+SLEW  1/8  pos  130.7952  target  137.4550  enc  130.8004 (raw 2303, map, enc-pos   +0.3')  2000 p/s  pulses 7648  lash taken up  last -
+SLEW  1/8  pos  131.2348  target  137.4550  enc  131.3004 (raw 2308, map, enc-pos   +3.9')  2000 p/s  pulses 11650  lash taken up  last -
+SLEW  1/8  pos  131.6756  target  137.4550  enc  131.7504 (raw 2313, map, enc-pos   +4.5')  2000 p/s  pulses 15662  lash taken up  last -
+SLEW  1/8  pos  132.1163  target  137.4550  enc  132.1671 (raw 2318, map, enc-pos   +3.0')  2000 p/s  pulses 19673  lash taken up  last -
+SLEW  1/8  pos  132.5571  target  137.4550  enc  132.5004 (raw 2322, map, enc-pos   -3.4')  2000 p/s  pulses 23685  lash taken up  last -
+SLEW  1/8  pos  132.9967  target  137.4550  enc  133.0004 (raw 2327, map, enc-pos   +0.2')  2000 p/s  pulses 27687  lash taken up  last -
+SLEW  1/8  pos  133.4364  target  137.4550  enc  133.5004 (raw 2332, map, enc-pos   +3.8')  2000 p/s  pulses 31689  lash taken up  last -
+SLEW  1/8  pos  133.8770  target  137.4550  enc  134.0004 (raw 2338, map, enc-pos   +7.4')  2000 p/s  pulses 35699  lash taken up  last -
+SLEW  1/8  pos  134.3168  target  137.4550  enc  134.3337 (raw 2342, map, enc-pos   +1.0')  2000 p/s  pulses 39703  lash taken up  last -
+SLEW  1/8  pos  134.7574  target  137.4550  enc  134.7731 (raw 2347, map, enc-pos   +0.9')  2000 p/s  pulses 43713  lash taken up  last -
+SLEW  1/8  pos  135.1971  target  137.4550  enc  135.2277 (raw 2352, map, enc-pos   +1.8')  2000 p/s  pulses 47715  lash taken up  last -
+SLEW  1/8  pos  135.6367  target  137.4550  enc  135.6822 (raw 2357, map, enc-pos   +2.7')  2000 p/s  pulses 51717  lash taken up  last -
+SLEW  1/8  pos  136.0775  target  137.4550  enc  136.1368 (raw 2362, map, enc-pos   +3.6')  2000 p/s  pulses 55729  lash taken up  last -
+SLEW  1/8  pos  136.5180  target  137.4550  enc  136.5913 (raw 2367, map, enc-pos   +4.4')  2000 p/s  pulses 59738  lash taken up  last -
+SLEW  1/8  pos  136.9577  target  137.4550  enc  137.0459 (raw 2372, map, enc-pos   +5.3')  2000 p/s  pulses 63741  lash taken up  last -
+SLEW  1/8  pos  137.4006  target  137.4550  enc  137.5004 (raw 2377, map, enc-pos   +6.0')  1829 p/s  pulses 67772  lash taken up  last -
+IDLE  1/8  pos  137.4550  target  137.4550  enc  137.5838 (raw 2378, map, enc-pos   +7.7')  pulses 68267  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  137.5838  target  137.5838  enc  137.5838 (raw 2378, map, enc-pos   +0.0')  pulses 68267  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  137.5838  target  137.5838  enc  137.5838 (raw 2378, map, enc-pos   +0.0')  pulses 68267  lash unknown  last arrived
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 848  GSTAT 0x0
+encoder: raw 2378  AGC 2/128  magnitude 2059  magnet detected  map loaded (184 pts)
+clock: 2026-12-11 05:15:34Z  23.50 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 13.08 V  camera off  gps off
+IDLE  1/8  pos  137.5838  target  137.5838  enc  137.5838 (raw 2378, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  137.5838  target  137.5838  enc  137.5838 (raw 2378, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos  137.5838  target  137.5838  enc  137.5838 (raw 2378, map, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> g 136.584
+goto 136.5840 deg: moving
+SLEW  1/8  pos  137.5837  target  136.1446  enc  137.5838 (raw 2378, map, enc-pos   +0.0')  402 p/s  pulses 1  lash unknown  last -
+SLEW  1/8  pos  137.5831  target  136.1446  enc  137.5838 (raw 2378, map, enc-pos   +0.0')  442 p/s  pulses 6  lash unknown  last -
+SLEW  1/8  pos  137.5828  target  136.1446  enc  137.5838 (raw 2378, map, enc-pos   +0.1')  464 p/s  pulses 9  lash unknown  last -
+SLEW  1/8  pos  137.1845  target  136.1446  enc  137.5838 (raw 2378, map, enc-pos  +24.0')  2000 p/s  pulses 3634  lash unknown  last -
+SLEW  1/8  pos  136.7440  target  136.1446  enc  137.1368 (raw 2373, map, enc-pos  +23.6')  2000 p/s  pulses 7644  lash unknown  last -
+SLEW  1/8  pos  136.3043  target  136.1446  enc  136.7731 (raw 2369, map, enc-pos  +28.1')  2000 p/s  pulses 11646  lash unknown  last -
+SLEW  1/8  pos  136.3414  target  136.5840  enc  136.6822 (raw 2368, map, enc-pos  +20.4')  2000 p/s  pulses 14892  lash unknown  last -
+IDLE  1/8  pos  136.5840  target  136.5840  enc  136.6822 (raw 2368, map, enc-pos   +5.9')  pulses 17100  lash taken up  last arrived
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos  136.6822  target  136.6822  enc  136.6822 (raw 2368, map, enc-pos   +0.0')  pulses 17100  lash unknown  last arrived
+>>> s
+IDLE  1/8  pos  136.6822  target  136.6822  enc  136.6822 (raw 2368, map, enc-pos   +0.0')  pulses 17100  lash unknown  last arrived
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[    62][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=21 scl=22 freq=100000
+
+=== star tracker :: slices 1+3 ===
+wake: power-on/reset
+envelope -2.0 .. 182.0 deg, slew 2000 p/s, backlash 0.439 deg
+driver: 1/8  CS 16/31  StealthChop  standstill  ot 0 otpw 0 short 0/0 open 0  MSCNT 464  GSTAT 0x0
+encoder: raw 2368  AGC 2/128  magnitude 2065  magnet detected  map none (0 pts)
+clock: 2026-12-11 05:16:50Z  23.50 C  running  alarm flag 0  WAKE line high
+[   465][I][esp32-hal-adc.c:241] __analogReadMilliVolts(): ADC1: Characterized using eFuse Vref: 1086
+
+power: vbat 13.03 V  camera off  gps off
+IDLE  1/8  pos    0.0000  target    0.0000  enc    0.0000 (raw 2368, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+### === regear: step home, map, rewind  2026-12-10 21:16:53
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos    0.0000  target    0.0000  enc    0.0000 (raw 2368, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> s
+IDLE  1/8  pos    0.0000  target    0.0000  enc    0.0000 (raw 2368, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+### start: IDLE  1/8  pos    0.0000  target    0.0000  enc    0.0000 (raw 2368, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> C
+encoder map cleared
+>>> z
+position re-seeded from the encoder
+IDLE  1/8  pos    0.0000  target    0.0000  enc    0.0000 (raw 2368, line, enc-pos   +0.0')  pulses 0  lash unknown  last -
+>>> c
+calibrating: forward sweep in 1 deg steps (x aborts)
+SLEW  1/8  pos   -0.0001  target   -1.9394  enc    0.0000 (raw 2368, line, enc-pos   +0.0')  400 p/s  pulses 1  lash unknown  last -
+  cal   0    -1.50 deg  raw 2353
+  cal   1    -0.50 deg  raw 2363
+  cal   2     0.50 deg  raw 2373
+  cal   3     1.50 deg  raw 2384
+  cal   4     2.50 deg  raw 2396
+  cal   5     3.50 deg  raw 2407
+  cal   6     4.50 deg  raw 2418
+  cal   7     5.50 deg  raw 2430
+  cal   8     6.50 deg  raw 2442
+  cal   9     7.50 deg  raw 2454
+  cal  10     8.50 deg  raw 2466
+  cal  11     9.50 deg  raw 2478
+  cal  12    10.50 deg  raw 2490
+  cal  13    11.50 deg  raw 2502
+  cal  14    12.50 deg  raw 2514
+  cal  15    13.50 deg  raw 2527
+  cal  16    14.50 deg  raw 2539
+  cal  17    15.50 deg  raw 2550
+  cal  18    16.50 deg  raw 2562
+  cal  19    17.50 deg  raw 2575
+  cal  20    18.50 deg  raw 2587
+  cal  21    19.50 deg  raw 2599
+  cal  22    20.50 deg  raw 2611
+  cal  23    21.50 deg  raw 2623
+  cal  24    22.50 deg  raw 2635
+  cal  25    23.50 deg  raw 2648
+  cal  26    24.50 deg  raw 2660
+  cal  27    25.50 deg  raw 2672
+  cal  28    26.50 deg  raw 2683
+  cal  29    27.50 deg  raw 2695
+  cal  30    28.50 deg  raw 2707
+  cal  31    29.50 deg  raw 2720
+  cal  32    30.50 deg  raw 2732
+  cal  33    31.50 deg  raw 2745
+  cal  34    32.50 deg  raw 2756
+  cal  35    33.50 deg  raw 2768
+  cal  36    34.50 deg  raw 2781
+  cal  37    35.50 deg  raw 2793
+  cal  38    36.50 deg  raw 2805
+  cal  39    37.50 deg  raw 2817
+  cal  40    38.50 deg  raw 2829
+  cal  41    39.50 deg  raw 2841
+  cal  42    40.50 deg  raw 2854
+  cal  43    41.50 deg  raw 2866
+  cal  44    42.50 deg  raw 2879
+  cal  45    43.50 deg  raw 2891
+  cal  46    44.50 deg  raw 2903
+  cal  47    45.50 deg  raw 2916
+  cal  48    46.50 deg  raw 2928
+  cal  49    47.50 deg  raw 2939
+  cal  50    48.50 deg  raw 2952
+  cal  51    49.50 deg  raw 2964
+  cal  52    50.50 deg  raw 2976
+  cal  53    51.50 deg  raw 2989
+  cal  54    52.50 deg  raw 3001
+  cal  55    53.50 deg  raw 3013
+  cal  56    54.50 deg  raw 3025
+  cal  57    55.50 deg  raw 3038
+  cal  58    56.50 deg  raw 3050
+  cal  59    57.50 deg  raw 3061
+  cal  60    58.50 deg  raw 3074
+  cal  61    59.50 deg  raw 3086
+  cal  62    60.50 deg  raw 3098
+  cal  63    61.50 deg  raw 3110
+  cal  64    62.50 deg  raw 3123
+  cal  65    63.50 deg  raw 3135
+  cal  66    64.50 deg  raw 3147
+  cal  67    65.50 deg  raw 3160
+  cal  68    66.50 deg  raw 3172
+  cal  69    67.50 deg  raw 3184
+  cal  70    68.50 deg  raw 3196
+  cal  71    69.50 deg  raw 3209
+  cal  72    70.50 deg  raw 3221
+  cal  73    71.50 deg  raw 3232
+  cal  74    72.50 deg  raw 3245
+  cal  75    73.50 deg  raw 3257
+  cal  76    74.50 deg  raw 3270
+  cal  77    75.50 deg  raw 3281
+  cal  78    76.50 deg  raw 3294
+  cal  79    77.50 deg  raw 3306
+  cal  80    78.50 deg  raw 3318
+  cal  81    79.50 deg  raw 3330
+  cal  82    80.50 deg  raw 3342
+  cal  83    81.50 deg  raw 3353
+  cal  84    82.50 deg  raw 3365
+  cal  85    83.50 deg  raw 3377
+  cal  86    84.50 deg  raw 3390
+  cal  87    85.50 deg  raw 3402
+  cal  88    86.50 deg  raw 3414
+  cal  89    87.50 deg  raw 3426
+  cal  90    88.50 deg  raw 3438
+  cal  91    89.50 deg  raw 3450
+  cal  92    90.50 deg  raw 3462
+  cal  93    91.50 deg  raw 3474
+  cal  94    92.50 deg  raw 3486
+  cal  95    93.50 deg  raw 3498
+  cal  96    94.50 deg  raw 3509
+  cal  97    95.50 deg  raw 3521
+  cal  98    96.50 deg  raw 3533
+  cal  99    97.50 deg  raw 3545
+  cal 100    98.50 deg  raw 3557
+  cal 101    99.50 deg  raw 3569
+  cal 102   100.50 deg  raw 3580
+  cal 103   101.50 deg  raw 3591
+  cal 104   102.50 deg  raw 3603
+  cal 105   103.50 deg  raw 3616
+  cal 106   104.50 deg  raw 3627
+  cal 107   105.50 deg  raw 3638
+  cal 108   106.50 deg  raw 3651
+  cal 109   107.50 deg  raw 3663
+  cal 110   108.50 deg  raw 3674
+  cal 111   109.50 deg  raw 3686
+  cal 112   110.50 deg  raw 3698
+  cal 113   111.50 deg  raw 3710
+  cal 114   112.50 deg  raw 3721
+  cal 115   113.50 deg  raw 3733
+  cal 116   114.50 deg  raw 3746
+  cal 117   115.50 deg  raw 3757
+  cal 118   116.50 deg  raw 3768
+  cal 119   117.50 deg  raw 3780
+  cal 120   118.50 deg  raw 3792
+  cal 121   119.50 deg  raw 3804
+  cal 122   120.50 deg  raw 3816
+  cal 123   121.50 deg  raw 3828
+  cal 124   122.50 deg  raw 3839
+  cal 125   123.50 deg  raw 3851
+  cal 126   124.50 deg  raw 3863
+  cal 127   125.50 deg  raw 3874
+  cal 128   126.50 deg  raw 3886
+  cal 129   127.50 deg  raw 3897
+  cal 130   128.50 deg  raw 3909
+  cal 131   129.50 deg  raw 3921
+  cal 132   130.50 deg  raw 3932
+  cal 133   131.50 deg  raw 3945
+  cal 134   132.50 deg  raw 3957
+  cal 135   133.50 deg  raw 3969
+  cal 136   134.50 deg  raw 3981
+  cal 137   135.50 deg  raw 3992
+  cal 138   136.50 deg  raw 4005
+  cal 139   137.50 deg  raw 4016
+  cal 140   138.50 deg  raw 4027
+  cal 141   139.50 deg  raw 4038
+  cal 142   140.50 deg  raw 4050
+  cal 143   141.50 deg  raw 4062
+  cal 144   142.50 deg  raw 4074
+  cal 145   143.50 deg  raw 4086
+  cal 146   144.50 deg  raw    3
+  cal 147   145.50 deg  raw   14
+  cal 148   146.50 deg  raw   26
+  cal 149   147.50 deg  raw   38
+  cal 150   148.50 deg  raw   51
+  cal 151   149.50 deg  raw   63
+  cal 152   150.50 deg  raw   75
+  cal 153   151.50 deg  raw   87
+  cal 154   152.50 deg  raw   99
+  cal 155   153.50 deg  raw  111
+  cal 156   154.50 deg  raw  124
+  cal 157   155.50 deg  raw  137
+  cal 158   156.50 deg  raw  149
+  cal 159   157.50 deg  raw  162
+  cal 160   158.50 deg  raw  174
+  cal 161   159.50 deg  raw  187
+  cal 162   160.50 deg  raw  199
+  cal 163   161.50 deg  raw  210
+  cal 164   162.50 deg  raw  222
+  cal 165   163.50 deg  raw  235
+  cal 166   164.50 deg  raw  247
+  cal 167   165.50 deg  raw  259
+  cal 168   166.50 deg  raw  272
+  cal 169   167.50 deg  raw  284
+  cal 170   168.50 deg  raw  296
+  cal 171   169.50 deg  raw  309
+  cal 172   170.50 deg  raw  322
+  cal 173   171.50 deg  raw  334
+  cal 174   172.50 deg  raw  346
+  cal 175   173.50 deg  raw  359
+  cal 176   174.50 deg  raw  372
+  cal 177   175.50 deg  raw  384
+  cal 178   176.50 deg  raw  396
+  cal 179   177.50 deg  raw  408
+  cal 180   178.50 deg  raw  420
+  cal 181   179.50 deg  raw  432
+  cal 182   180.50 deg  raw  445
+  cal 183   181.50 deg  raw  457
+calibration done: 184 points saved. Rewind with r.
+IDLE  1/8  pos  181.5005  target  181.5005  enc  181.5006 (raw  457, map, enc-pos   +0.0')  pulses 1687364  lash taken up  last arrived
+### map: ['calibration done: 184 points saved. Rewind with r.'] (15.7 min)
+>>> s
+IDLE  1/8  pos  181.5005  target  181.5005  enc  181.5006 (raw  457, map, enc-pos   +0.0')  pulses 1687364  lash taken up  last arrived
+>>> s
+IDLE  1/8  pos  181.5005  target  181.5005  enc  181.5006 (raw  457, map, enc-pos   +0.0')  pulses 1687364  lash taken up  last arrived
+>>> g 0.00
+goto 0.0000 deg: moving
+SLEW  1/8  pos  181.5004  target   -0.4395  enc  181.5006 (raw  457, map, enc-pos   +0.0')  401 p/s  pulses 1687365  lash unknown  last -
+SLEW  1/8  pos  181.4999  target   -0.4395  enc  181.5006 (raw  457, map, enc-pos   +0.0')  441 p/s  pulses 1687370  lash unknown  last -
+SLEW  1/8  pos  181.4968  target   -0.4395  enc  181.5006 (raw  457, map, enc-pos   +0.2')  608 p/s  pulses 1687398  lash unknown  last -
+SLEW  1/8  pos  181.0869  target   -0.4395  enc  181.4172 (raw  456, map, enc-pos  +19.8')  2000 p/s  pulses 1691129  lash unknown  last -
+SLEW  1/8  pos  180.6431  target   -0.4395  enc  181.0006 (raw  451, map, enc-pos  +21.4')  2000 p/s  pulses 1695168  lash unknown  last -
+SLEW  1/8  pos  180.1993  target   -0.4395  enc  180.5006 (raw  445, map, enc-pos  +18.1')  2000 p/s  pulses 1699208  lash unknown  last -
+SLEW  1/8  pos  179.7554  target   -0.4395  enc  180.1159 (raw  440, map, enc-pos  +21.6')  2000 p/s  pulses 1703248  lash unknown  last -
+SLEW  1/8  pos  179.3116  target   -0.4395  enc  179.6544 (raw  434, map, enc-pos  +20.6')  2000 p/s  pulses 1707288  lash unknown  last -
+SLEW  1/8  pos  178.8677  target   -0.4395  enc  179.2505 (raw  429, map, enc-pos  +23.0')  2000 p/s  pulses 1711328  lash unknown  last -
+SLEW  1/8  pos  178.4239  target   -0.4395  enc  178.7506 (raw  423, map, enc-pos  +19.6')  2000 p/s  pulses 1715368  lash unknown  last -
+SLEW  1/8  pos  177.9801  target   -0.4395  enc  178.3339 (raw  418, map, enc-pos  +21.2')  2000 p/s  pulses 1719408  lash unknown  last -
+SLEW  1/8  pos  177.5362  target   -0.4395  enc  177.9172 (raw  413, map, enc-pos  +22.9')  2000 p/s  pulses 1723448  lash unknown  last -
+SLEW  1/8  pos  177.0925  target   -0.4395  enc  177.4172 (raw  407, map, enc-pos  +19.5')  2000 p/s  pulses 1727487  lash unknown  last -
+SLEW  1/8  pos  176.6486  target   -0.4395  enc  177.0005 (raw  402, map, enc-pos  +21.1')  2000 p/s  pulses 1731527  lash unknown  last -
+SLEW  1/8  pos  176.2048  target   -0.4395  enc  176.5006 (raw  396, map, enc-pos  +17.7')  2000 p/s  pulses 1735567  lash unknown  last -
+SLEW  1/8  pos  175.7609  target   -0.4395  enc  176.0839 (raw  391, map, enc-pos  +19.4')  2000 p/s  pulses 1739607  lash unknown  last -
+SLEW  1/8  pos  175.3171  target   -0.4395  enc  175.6672 (raw  386, map, enc-pos  +21.0')  2000 p/s  pulses 1743647  lash unknown  last -
+SLEW  1/8  pos  174.8732  target   -0.4395  enc  175.0839 (raw  379, map, enc-pos  +12.6')  2000 p/s  pulses 1747687  lash unknown  last -
+SLEW  1/8  pos  174.4294  target   -0.4395  enc  174.7505 (raw  375, map, enc-pos  +19.3')  2000 p/s  pulses 1751727  lash unknown  last -
+SLEW  1/8  pos  173.9855  target   -0.4395  enc  174.3467 (raw  370, map, enc-pos  +21.7')  2000 p/s  pulses 1755767  lash unknown  last -
+SLEW  1/8  pos  173.5417  target   -0.4395  enc  173.8851 (raw  364, map, enc-pos  +20.6')  2000 p/s  pulses 1759807  lash unknown  last -
+SLEW  1/8  pos  173.0978  target   -0.4395  enc  173.5005 (raw  359, map, enc-pos  +24.2')  2000 p/s  pulses 1763847  lash unknown  last -
+SLEW  1/8  pos  172.6541  target   -0.4395  enc  172.9621 (raw  352, map, enc-pos  +18.5')  2000 p/s  pulses 1767886  lash unknown  last -
+SLEW  1/8  pos  172.2103  target   -0.4395  enc  172.6544 (raw  348, map, enc-pos  +26.6')  2000 p/s  pulses 1771926  lash unknown  last -
+SLEW  1/8  pos  171.7664  target   -0.4395  enc  172.2505 (raw  343, map, enc-pos  +29.0')  2000 p/s  pulses 1775966  lash unknown  last -
+SLEW  1/8  pos  171.3226  target   -0.4395  enc  171.7505 (raw  337, map, enc-pos  +25.7')  2000 p/s  pulses 1780006  lash unknown  last -
+SLEW  1/8  pos  170.8787  target   -0.4395  enc  171.3338 (raw  332, map, enc-pos  +27.3')  2000 p/s  pulses 1784046  lash unknown  last -
+SLEW  1/8  pos  170.4349  target   -0.4395  enc  170.7505 (raw  325, map, enc-pos  +18.9')  2000 p/s  pulses 1788086  lash unknown  last -
+SLEW  1/8  pos  169.9911  target   -0.4395  enc  170.4236 (raw  321, map, enc-pos  +25.9')  2000 p/s  pulses 1792125  lash unknown  last -
+SLEW  1/8  pos  169.5473  target   -0.4395  enc  169.9621 (raw  315, map, enc-pos  +24.9')  2000 p/s  pulses 1796165  lash unknown  last -
+SLEW  1/8  pos  169.1034  target   -0.4395  enc  169.2697 (raw  306, map, enc-pos  +10.0')  2000 p/s  pulses 1800205  lash unknown  last -
+SLEW  1/8  pos  168.6596  target   -0.4395  enc  168.8082 (raw  300, map, enc-pos   +8.9')  2000 p/s  pulses 1804245  lash unknown  last -
+SLEW  1/8  pos  168.2157  target   -0.4395  enc  168.6544 (raw  298, map, enc-pos  +26.3')  2000 p/s  pulses 1808285  lash unknown  last -
+SLEW  1/8  pos  167.7719  target   -0.4395  enc  168.2505 (raw  293, map, enc-pos  +28.7')  2000 p/s  pulses 1812325  lash unknown  last -
+SLEW  1/8  pos  167.3280  target   -0.4395  enc  167.5005 (raw  284, map, enc-pos  +10.3')  2000 p/s  pulses 1816365  lash unknown  last -
+SLEW  1/8  pos  166.8842  target   -0.4395  enc  167.1672 (raw  280, map, enc-pos  +17.0')  2000 p/s  pulses 1820405  lash unknown  last -
+SLEW  1/8  pos  166.4403  target   -0.4395  enc  166.8338 (raw  276, map, enc-pos  +23.6')  2000 p/s  pulses 1824445  lash unknown  last -
+SLEW  1/8  pos  165.9966  target   -0.4395  enc  166.1928 (raw  268, map, enc-pos  +11.8')  2000 p/s  pulses 1828484  lash unknown  last -
+SLEW  1/8  pos  165.5528  target   -0.4395  enc  165.7313 (raw  262, map, enc-pos  +10.7')  2000 p/s  pulses 1832524  lash unknown  last -
+SLEW  1/8  pos  165.1089  target   -0.4395  enc  165.5774 (raw  260, map, enc-pos  +28.1')  2000 p/s  pulses 1836564  lash unknown  last -
+SLEW  1/8  pos  164.6651  target   -0.4395  enc  165.0005 (raw  253, map, enc-pos  +20.1')  2000 p/s  pulses 1840604  lash unknown  last -
+SLEW  1/8  pos  164.2212  target   -0.4395  enc  164.3338 (raw  245, map, enc-pos   +6.8')  2000 p/s  pulses 1844644  lash unknown  last -
+SLEW  1/8  pos  163.7774  target   -0.4395  enc  164.1672 (raw  243, map, enc-pos  +23.4')  2000 p/s  pulses 1848684  lash unknown  last -
+SLEW  1/8  pos  163.3335  target   -0.4395  enc  163.4236 (raw  234, map, enc-pos   +5.4')  2000 p/s  pulses 1852724  lash unknown  last -
+SLEW  1/8  pos  162.8897  target   -0.4395  enc  162.9620 (raw  228, map, enc-pos   +4.3')  2000 p/s  pulses 1856764  lash unknown  last -
+SLEW  1/8  pos  162.4459  target   -0.4395  enc  162.8082 (raw  226, map, enc-pos  +21.7')  2000 p/s  pulses 1860803  lash unknown  last -
+SLEW  1/8  pos  162.0021  target   -0.4395  enc  162.0838 (raw  217, map, enc-pos   +4.9')  2000 p/s  pulses 1864843  lash unknown  last -
+SLEW  1/8  pos  161.5582  target   -0.4395  enc  161.6672 (raw  212, map, enc-pos   +6.5')  2000 p/s  pulses 1868883  lash unknown  last -
+SLEW  1/8  pos  161.1144  target   -0.4395  enc  161.5005 (raw  210, map, enc-pos  +23.2')  2000 p/s  pulses 1872923  lash unknown  last -
+SLEW  1/8  pos  160.6705  target   -0.4395  enc  160.7732 (raw  202, map, enc-pos   +6.2')  2000 p/s  pulses 1876963  lash unknown  last -
+SLEW  1/8  pos  160.2267  target   -0.4395  enc  160.3338 (raw  197, map, enc-pos   +6.4')  2000 p/s  pulses 1881003  lash unknown  last -
+SLEW  1/8  pos  159.7828  target   -0.4395  enc  160.0005 (raw  193, map, enc-pos  +13.1')  2000 p/s  pulses 1885043  lash unknown  last -
+SLEW  1/8  pos  159.3391  target   -0.4395  enc  159.4236 (raw  186, map, enc-pos   +5.1')  2000 p/s  pulses 1889082  lash unknown  last -
+SLEW  1/8  pos  158.8953  target   -0.4395  enc  159.1159 (raw  182, map, enc-pos  +13.2')  2000 p/s  pulses 1893122  lash unknown  last -
+SLEW  1/8  pos  158.4514  target   -0.4395  enc  158.5774 (raw  175, map, enc-pos   +7.6')  2000 p/s  pulses 1897162  lash unknown  last -
+SLEW  1/8  pos  158.0076  target   -0.4395  enc  158.2505 (raw  171, map, enc-pos  +14.6')  2000 p/s  pulses 1901202  lash unknown  last -
+SLEW  1/8  pos  157.5637  target   -0.4395  enc  157.7505 (raw  165, map, enc-pos  +11.2')  2000 p/s  pulses 1905242  lash unknown  last -
+SLEW  1/8  pos  157.1199  target   -0.4395  enc  157.1928 (raw  158, map, enc-pos   +4.4')  2000 p/s  pulses 1909282  lash unknown  last -
+SLEW  1/8  pos  156.6760  target   -0.4395  enc  156.9620 (raw  155, map, enc-pos  +17.2')  2000 p/s  pulses 1913322  lash unknown  last -
+SLEW  1/8  pos  156.2322  target   -0.4395  enc  156.3338 (raw  147, map, enc-pos   +6.1')  2000 p/s  pulses 1917362  lash unknown  last -
+SLEW  1/8  pos  155.7884  target   -0.4395  enc  156.0005 (raw  143, map, enc-pos  +12.7')  2000 p/s  pulses 1921401  lash unknown  last -
+SLEW  1/8  pos  155.3446  target   -0.4395  enc  155.6672 (raw  139, map, enc-pos  +19.4')  2000 p/s  pulses 1925441  lash unknown  last -
+SLEW  1/8  pos  154.9007  target   -0.4395  enc  155.1928 (raw  133, map, enc-pos  +17.5')  2000 p/s  pulses 1929481  lash unknown  last -
+SLEW  1/8  pos  154.4569  target   -0.4395  enc  154.8082 (raw  128, map, enc-pos  +21.1')  2000 p/s  pulses 1933521  lash unknown  last -
+SLEW  1/8  pos  154.0130  target   -0.4395  enc  154.2697 (raw  121, map, enc-pos  +15.4')  2000 p/s  pulses 1937561  lash unknown  last -
+SLEW  1/8  pos  153.5692  target   -0.4395  enc  153.9620 (raw  117, map, enc-pos  +23.6')  2000 p/s  pulses 1941601  lash unknown  last -
+SLEW  1/8  pos  153.1254  target   -0.4395  enc  153.5005 (raw  111, map, enc-pos  +22.5')  2000 p/s  pulses 1945641  lash unknown  last -
+SLEW  1/8  pos  152.6815  target   -0.4395  enc  153.0005 (raw  105, map, enc-pos  +19.1')  2000 p/s  pulses 1949681  lash unknown  last -
+SLEW  1/8  pos  152.2377  target   -0.4395  enc  152.5838 (raw  100, map, enc-pos  +20.8')  2000 p/s  pulses 1953721  lash unknown  last -
+SLEW  1/8  pos  151.7938  target   -0.4395  enc  152.0838 (raw   94, map, enc-pos  +17.4')  2000 p/s  pulses 1957761  lash unknown  last -
+SLEW  1/8  pos  151.3501  target   -0.4395  enc  151.6671 (raw   89, map, enc-pos  +19.0')  2000 p/s  pulses 1961800  lash unknown  last -
+SLEW  1/8  pos  150.9062  target   -0.4395  enc  151.2505 (raw   84, map, enc-pos  +20.7')  2000 p/s  pulses 1965840  lash unknown  last -
+SLEW  1/8  pos  150.4624  target   -0.4395  enc  150.7505 (raw   78, map, enc-pos  +17.3')  2000 p/s  pulses 1969880  lash unknown  last -
+SLEW  1/8  pos  150.0185  target   -0.4395  enc  150.3338 (raw   73, map, enc-pos  +18.9')  2000 p/s  pulses 1973920  lash unknown  last -
+SLEW  1/8  pos  149.5747  target   -0.4395  enc  149.9171 (raw   68, map, enc-pos  +20.5')  2000 p/s  pulses 1977960  lash unknown  last -
+SLEW  1/8  pos  149.1308  target   -0.4395  enc  149.5005 (raw   63, map, enc-pos  +22.2')  2000 p/s  pulses 1982000  lash unknown  last -
+SLEW  1/8  pos  148.6870  target   -0.4395  enc  149.0838 (raw   58, map, enc-pos  +23.8')  2000 p/s  pulses 1986040  lash unknown  last -
+SLEW  1/8  pos  148.2431  target   -0.4395  enc  148.5838 (raw   52, map, enc-pos  +20.4')  2000 p/s  pulses 1990080  lash unknown  last -
+SLEW  1/8  pos  147.7994  target   -0.4395  enc  148.1928 (raw   47, map, enc-pos  +23.6')  2000 p/s  pulses 1994119  lash unknown  last -
+SLEW  1/8  pos  147.3556  target   -0.4395  enc  147.7312 (raw   41, map, enc-pos  +22.5')  2000 p/s  pulses 1998159  lash unknown  last -
+SLEW  1/8  pos  146.9117  target   -0.4395  enc  147.3338 (raw   36, map, enc-pos  +25.3')  2000 p/s  pulses 2002199  lash unknown  last -
+SLEW  1/8  pos  146.4679  target   -0.4395  enc  146.8338 (raw   30, map, enc-pos  +22.0')  2000 p/s  pulses 2006239  lash unknown  last -
+SLEW  1/8  pos  146.0240  target   -0.4395  enc  146.3338 (raw   24, map, enc-pos  +18.6')  2000 p/s  pulses 2010279  lash unknown  last -
+SLEW  1/8  pos  145.5802  target   -0.4395  enc  145.9171 (raw   19, map, enc-pos  +20.2')  2000 p/s  pulses 2014319  lash unknown  last -
+SLEW  1/8  pos  145.1363  target   -0.4395  enc  145.4095 (raw   13, map, enc-pos  +16.4')  2000 p/s  pulses 2018359  lash unknown  last -
+SLEW  1/8  pos  144.6925  target   -0.4395  enc  144.9550 (raw    8, map, enc-pos  +15.8')  2000 p/s  pulses 2022399  lash unknown  last -
+SLEW  1/8  pos  144.2498  target   -0.4395  enc  144.5005 (raw    3, map, enc-pos  +15.0')  2000 p/s  pulses 2026428  lash unknown  last -
+SLEW  1/8  pos  143.8060  target   -0.4395  enc  144.0389 (raw 4093, map, enc-pos  +14.0')  2000 p/s  pulses 2030468  lash unknown  last -
+SLEW  1/8  pos  143.3621  target   -0.4395  enc  143.6543 (raw 4088, map, enc-pos  +17.5')  2000 p/s  pulses 2034508  lash unknown  last -
+SLEW  1/8  pos  142.9183  target   -0.4395  enc  143.1671 (raw 4082, map, enc-pos  +14.9')  2000 p/s  pulses 2038548  lash unknown  last -
+SLEW  1/8  pos  142.4744  target   -0.4395  enc  142.7504 (raw 4077, map, enc-pos  +16.6')  2000 p/s  pulses 2042588  lash unknown  last -
+SLEW  1/8  pos  142.0317  target   -0.4395  enc  142.3338 (raw 4072, map, enc-pos  +18.1')  2000 p/s  pulses 2046618  lash unknown  last -
+SLEW  1/8  pos  141.5878  target   -0.4395  enc  141.9171 (raw 4067, map, enc-pos  +19.8')  2000 p/s  pulses 2050658  lash unknown  last -
+SLEW  1/8  pos  141.1440  target   -0.4395  enc  141.4171 (raw 4061, map, enc-pos  +16.4')  2000 p/s  pulses 2054698  lash unknown  last -
+SLEW  1/8  pos  140.7001  target   -0.4395  enc  141.0004 (raw 4056, map, enc-pos  +18.0')  2000 p/s  pulses 2058738  lash unknown  last -
+SLEW  1/8  pos  140.2563  target   -0.4395  enc  140.5838 (raw 4051, map, enc-pos  +19.6')  2000 p/s  pulses 2062778  lash unknown  last -
+SLEW  1/8  pos  139.8125  target   -0.4395  enc  140.1671 (raw 4046, map, enc-pos  +21.3')  2000 p/s  pulses 2066818  lash unknown  last -
+SLEW  1/8  pos  139.3687  target   -0.4395  enc  139.7504 (raw 4041, map, enc-pos  +22.9')  2000 p/s  pulses 2070857  lash unknown  last -
+SLEW  1/8  pos  138.9249  target   -0.4395  enc  139.3186 (raw 4036, map, enc-pos  +23.6')  2000 p/s  pulses 2074897  lash unknown  last -
+SLEW  1/8  pos  138.4810  target   -0.4395  enc  138.8641 (raw 4031, map, enc-pos  +23.0')  2000 p/s  pulses 2078937  lash unknown  last -
+SLEW  1/8  pos  138.0372  target   -0.4395  enc  138.4095 (raw 4026, map, enc-pos  +22.3')  2000 p/s  pulses 2082977  lash unknown  last -
+SLEW  1/8  pos  137.5933  target   -0.4395  enc  137.9550 (raw 4021, map, enc-pos  +21.7')  2000 p/s  pulses 2087017  lash unknown  last -
+SLEW  1/8  pos  137.1495  target   -0.4395  enc  137.5913 (raw 4017, map, enc-pos  +26.5')  2000 p/s  pulses 2091057  lash unknown  last -
+SLEW  1/8  pos  136.7056  target   -0.4395  enc  137.0459 (raw 4011, map, enc-pos  +20.4')  2000 p/s  pulses 2095097  lash unknown  last -
+SLEW  1/8  pos  136.2618  target   -0.4395  enc  136.5913 (raw 4006, map, enc-pos  +19.8')  2000 p/s  pulses 2099137  lash unknown  last -
+SLEW  1/8  pos  135.8180  target   -0.4395  enc  136.1158 (raw 4000, map, enc-pos  +17.9')  2000 p/s  pulses 2103176  lash unknown  last -
+SLEW  1/8  pos  135.3742  target   -0.4395  enc  135.8081 (raw 3996, map, enc-pos  +26.0')  2000 p/s  pulses 2107216  lash unknown  last -
+SLEW  1/8  pos  134.9303  target   -0.4395  enc  135.3186 (raw 3990, map, enc-pos  +23.3')  2000 p/s  pulses 2111256  lash unknown  last -
+SLEW  1/8  pos  134.4865  target   -0.4395  enc  134.8640 (raw 3985, map, enc-pos  +22.7')  2000 p/s  pulses 2115296  lash unknown  last -
+SLEW  1/8  pos  134.0427  target   -0.4395  enc  134.4171 (raw 3980, map, enc-pos  +22.5')  2000 p/s  pulses 2119336  lash unknown  last -
+SLEW  1/8  pos  133.5988  target   -0.4395  enc  134.0004 (raw 3975, map, enc-pos  +24.1')  2000 p/s  pulses 2123376  lash unknown  last -
+SLEW  1/8  pos  133.1550  target   -0.4395  enc  133.5838 (raw 3970, map, enc-pos  +25.7')  2000 p/s  pulses 2127416  lash unknown  last -
+SLEW  1/8  pos  132.7111  target   -0.4395  enc  133.1671 (raw 3965, map, enc-pos  +27.4')  2000 p/s  pulses 2131456  lash unknown  last -
+SLEW  1/8  pos  132.2673  target   -0.4395  enc  132.6671 (raw 3959, map, enc-pos  +24.0')  2000 p/s  pulses 2135496  lash unknown  last -
+SLEW  1/8  pos  131.8235  target   -0.4395  enc  132.2504 (raw 3954, map, enc-pos  +25.6')  2000 p/s  pulses 2139535  lash unknown  last -
+SLEW  1/8  pos  131.3797  target   -0.4395  enc  131.8337 (raw 3949, map, enc-pos  +27.2')  2000 p/s  pulses 2143575  lash unknown  last -
+SLEW  1/8  pos  130.9358  target   -0.4395  enc  131.3466 (raw 3943, map, enc-pos  +24.6')  2000 p/s  pulses 2147615  lash unknown  last -
+SLEW  1/8  pos  130.4920  target   -0.4395  enc  130.9619 (raw 3938, map, enc-pos  +28.2')  2000 p/s  pulses 2151655  lash unknown  last -
+SLEW  1/8  pos  130.0481  target   -0.4395  enc  130.5773 (raw 3933, map, enc-pos  +31.8')  2000 p/s  pulses 2155695  lash unknown  last -
+SLEW  1/8  pos  129.6043  target   -0.4395  enc  130.0459 (raw 3927, map, enc-pos  +26.5')  2000 p/s  pulses 2159735  lash unknown  last -
+SLEW  1/8  pos  129.1604  target   -0.4395  enc  129.5913 (raw 3922, map, enc-pos  +25.9')  2000 p/s  pulses 2163775  lash unknown  last -
+SLEW  1/8  pos  128.7166  target   -0.4395  enc  129.1671 (raw 3917, map, enc-pos  +27.0')  2000 p/s  pulses 2167815  lash unknown  last -
+SLEW  1/8  pos  128.2729  target   -0.4395  enc  128.7504 (raw 3912, map, enc-pos  +28.7')  2000 p/s  pulses 2171854  lash unknown  last -
+SLEW  1/8  pos  127.8290  target   -0.4395  enc  128.2504 (raw 3906, map, enc-pos  +25.3')  2000 p/s  pulses 2175894  lash unknown  last -
+SLEW  1/8  pos  127.3852  target   -0.4395  enc  127.8337 (raw 3901, map, enc-pos  +26.9')  2000 p/s  pulses 2179934  lash unknown  last -
+SLEW  1/8  pos  126.9413  target   -0.4395  enc  127.4095 (raw 3896, map, enc-pos  +28.1')  2000 p/s  pulses 2183974  lash unknown  last -
+SLEW  1/8  pos  126.4975  target   -0.4395  enc  126.9549 (raw 3891, map, enc-pos  +27.4')  2000 p/s  pulses 2188014  lash unknown  last -
+SLEW  1/8  pos  126.0536  target   -0.4395  enc  126.5004 (raw 3886, map, enc-pos  +26.8')  2000 p/s  pulses 2192054  lash unknown  last -
+SLEW  1/8  pos  125.6098  target   -0.4395  enc  126.0837 (raw 3881, map, enc-pos  +28.4')  2000 p/s  pulses 2196094  lash unknown  last -
+SLEW  1/8  pos  125.1659  target   -0.4395  enc  125.6671 (raw 3876, map, enc-pos  +30.1')  2000 p/s  pulses 2200134  lash unknown  last -
+SLEW  1/8  pos  124.7222  target   -0.4395  enc  125.1367 (raw 3870, map, enc-pos  +24.9')  2000 p/s  pulses 2204173  lash unknown  last -
+SLEW  1/8  pos  124.2783  target   -0.4395  enc  124.6822 (raw 3865, map, enc-pos  +24.2')  2000 p/s  pulses 2208213  lash unknown  last -
+SLEW  1/8  pos  123.8345  target   -0.4395  enc  124.2504 (raw 3860, map, enc-pos  +25.0')  2000 p/s  pulses 2212253  lash unknown  last -
+SLEW  1/8  pos  123.3906  target   -0.4395  enc  123.8337 (raw 3855, map, enc-pos  +26.6')  2000 p/s  pulses 2216293  lash unknown  last -
+SLEW  1/8  pos  122.9468  target   -0.4395  enc  123.3337 (raw 3849, map, enc-pos  +23.2')  2000 p/s  pulses 2220333  lash unknown  last -
+SLEW  1/8  pos  122.5029  target   -0.4395  enc  122.9170 (raw 3844, map, enc-pos  +24.8')  2000 p/s  pulses 2224373  lash unknown  last -
+SLEW  1/8  pos  122.0591  target   -0.4395  enc  122.5837 (raw 3840, map, enc-pos  +31.5')  2000 p/s  pulses 2228413  lash unknown  last -
+SLEW  1/8  pos  121.6154  target   -0.4395  enc  122.1367 (raw 3835, map, enc-pos  +31.3')  2000 p/s  pulses 2232452  lash unknown  last -
+SLEW  1/8  pos  121.1715  target   -0.4395  enc  121.6822 (raw 3830, map, enc-pos  +30.6')  2000 p/s  pulses 2236492  lash unknown  last -
+SLEW  1/8  pos  120.7277  target   -0.4395  enc  121.2504 (raw 3825, map, enc-pos  +31.4')  2000 p/s  pulses 2240532  lash unknown  last -
+SLEW  1/8  pos  120.2838  target   -0.4395  enc  120.8337 (raw 3820, map, enc-pos  +33.0')  2000 p/s  pulses 2244572  lash unknown  last -
+SLEW  1/8  pos  119.8400  target   -0.4395  enc  120.4170 (raw 3815, map, enc-pos  +34.6')  2000 p/s  pulses 2248612  lash unknown  last -
+SLEW  1/8  pos  119.3961  target   -0.4395  enc  119.9170 (raw 3809, map, enc-pos  +31.3')  2000 p/s  pulses 2252652  lash unknown  last -
+SLEW  1/8  pos  118.9523  target   -0.4395  enc  119.5004 (raw 3804, map, enc-pos  +32.9')  2000 p/s  pulses 2256692  lash unknown  last -
+SLEW  1/8  pos  118.5085  target   -0.4395  enc  119.0837 (raw 3799, map, enc-pos  +34.5')  2000 p/s  pulses 2260731  lash unknown  last -
+SLEW  1/8  pos  118.0647  target   -0.4395  enc  118.6670 (raw 3794, map, enc-pos  +36.1')  2000 p/s  pulses 2264771  lash unknown  last -
+SLEW  1/8  pos  117.6208  target   -0.4395  enc  118.2504 (raw 3789, map, enc-pos  +37.8')  2000 p/s  pulses 2268811  lash unknown  last -
+SLEW  1/8  pos  117.1770  target   -0.4395  enc  117.8337 (raw 3784, map, enc-pos  +39.4')  2000 p/s  pulses 2272851  lash unknown  last -
+SLEW  1/8  pos  116.7331  target   -0.4395  enc  117.3337 (raw 3778, map, enc-pos  +36.0')  2000 p/s  pulses 2276891  lash unknown  last -
+SLEW  1/8  pos  116.2893  target   -0.4395  enc  116.9170 (raw 3773, map, enc-pos  +37.7')  2000 p/s  pulses 2280931  lash unknown  last -
+SLEW  1/8  pos  115.8454  target   -0.4395  enc  116.5004 (raw 3768, map, enc-pos  +39.3')  2000 p/s  pulses 2284971  lash unknown  last -
+SLEW  1/8  pos  115.4016  target   -0.4395  enc  116.0458 (raw 3763, map, enc-pos  +38.7')  2000 p/s  pulses 2289011  lash unknown  last -
+SLEW  1/8  pos  114.9578  target   -0.4395  enc  115.5913 (raw 3758, map, enc-pos  +38.0')  2000 p/s  pulses 2293051  lash unknown  last -
+SLEW  1/8  pos  114.5139  target   -0.4395  enc  115.1367 (raw 3753, map, enc-pos  +37.4')  2000 p/s  pulses 2297091  lash unknown  last -
+SLEW  1/8  pos  114.0702  target   -0.4395  enc  114.6822 (raw 3748, map, enc-pos  +36.7')  2000 p/s  pulses 2301130  lash unknown  last -
+SLEW  1/8  pos  113.6263  target   -0.4395  enc  114.2696 (raw 3743, map, enc-pos  +38.6')  2000 p/s  pulses 2305170  lash unknown  last -
+SLEW  1/8  pos  113.1825  target   -0.4395  enc  113.8080 (raw 3737, map, enc-pos  +37.5')  2000 p/s  pulses 2309210  lash unknown  last -
+SLEW  1/8  pos  112.7386  target   -0.4395  enc  113.4170 (raw 3732, map, enc-pos  +40.7')  2000 p/s  pulses 2313250  lash unknown  last -
+SLEW  1/8  pos  112.2948  target   -0.4395  enc  113.0003 (raw 3727, map, enc-pos  +42.3')  2000 p/s  pulses 2317290  lash unknown  last -
+SLEW  1/8  pos  111.8509  target   -0.4395  enc  112.5004 (raw 3721, map, enc-pos  +39.0')  2000 p/s  pulses 2321330  lash unknown  last -
+SLEW  1/8  pos  111.4071  target   -0.4395  enc  112.0458 (raw 3716, map, enc-pos  +38.3')  2000 p/s  pulses 2325370  lash unknown  last -
+SLEW  1/8  pos  110.9632  target   -0.4395  enc  111.5912 (raw 3711, map, enc-pos  +37.7')  2000 p/s  pulses 2329410  lash unknown  last -
+SLEW  1/8  pos  110.5194  target   -0.4395  enc  111.1670 (raw 3706, map, enc-pos  +38.9')  2000 p/s  pulses 2333450  lash unknown  last -
+SLEW  1/8  pos  110.0755  target   -0.4395  enc  110.7503 (raw 3701, map, enc-pos  +40.5')  2000 p/s  pulses 2337490  lash unknown  last -
+SLEW  1/8  pos  109.6318  target   -0.4395  enc  110.3337 (raw 3696, map, enc-pos  +42.1')  2000 p/s  pulses 2341529  lash unknown  last -
+SLEW  1/8  pos  109.1880  target   -0.4395  enc  109.8337 (raw 3690, map, enc-pos  +38.7')  2000 p/s  pulses 2345569  lash unknown  last -
+SLEW  1/8  pos  108.7441  target   -0.4395  enc  109.4170 (raw 3685, map, enc-pos  +40.4')  2000 p/s  pulses 2349609  lash unknown  last -
+SLEW  1/8  pos  108.3003  target   -0.4395  enc  109.0003 (raw 3680, map, enc-pos  +42.0')  2000 p/s  pulses 2353649  lash unknown  last -
+SLEW  1/8  pos  107.8564  target   -0.4395  enc  108.5837 (raw 3675, map, enc-pos  +43.6')  2000 p/s  pulses 2357689  lash unknown  last -
+SLEW  1/8  pos  107.4126  target   -0.4395  enc  108.1367 (raw 3670, map, enc-pos  +43.4')  2000 p/s  pulses 2361729  lash unknown  last -
+SLEW  1/8  pos  106.9687  target   -0.4395  enc  107.6821 (raw 3665, map, enc-pos  +42.8')  2000 p/s  pulses 2365769  lash unknown  last -
+SLEW  1/8  pos  106.5249  target   -0.4395  enc  107.1670 (raw 3659, map, enc-pos  +38.5')  2000 p/s  pulses 2369809  lash unknown  last -
+SLEW  1/8  pos  106.0811  target   -0.4395  enc  106.7503 (raw 3654, map, enc-pos  +40.2')  2000 p/s  pulses 2373848  lash unknown  last -
+SLEW  1/8  pos  105.6373  target   -0.4395  enc  106.3465 (raw 3649, map, enc-pos  +42.6')  2000 p/s  pulses 2377888  lash unknown  last -
+SLEW  1/8  pos  105.1934  target   -0.4395  enc  105.9619 (raw 3644, map, enc-pos  +46.1')  2000 p/s  pulses 2381928  lash unknown  last -
+SLEW  1/8  pos  104.7496  target   -0.4395  enc  105.5772 (raw 3639, map, enc-pos  +49.7')  2000 p/s  pulses 2385968  lash unknown  last -
+SLEW  1/8  pos  104.3057  target   -0.4395  enc  105.0458 (raw 3633, map, enc-pos  +44.4')  2000 p/s  pulses 2390008  lash unknown  last -
+SLEW  1/8  pos  103.8619  target   -0.4395  enc  104.6821 (raw 3629, map, enc-pos  +49.2')  2000 p/s  pulses 2394048  lash unknown  last -
+SLEW  1/8  pos  103.4180  target   -0.4395  enc  104.2276 (raw 3624, map, enc-pos  +48.6')  2000 p/s  pulses 2398088  lash unknown  last -
+SLEW  1/8  pos  102.9742  target   -0.4395  enc  103.6821 (raw 3618, map, enc-pos  +42.5')  2000 p/s  pulses 2402128  lash unknown  last -
+SLEW  1/8  pos  102.5305  target   -0.4395  enc  103.2695 (raw 3613, map, enc-pos  +44.3')  2000 p/s  pulses 2406167  lash unknown  last -
+SLEW  1/8  pos  102.0866  target   -0.4395  enc  102.8849 (raw 3608, map, enc-pos  +47.9')  2000 p/s  pulses 2410207  lash unknown  last -
+SLEW  1/8  pos  101.6428  target   -0.4395  enc  102.4170 (raw 3602, map, enc-pos  +46.5')  2000 p/s  pulses 2414247  lash unknown  last -
+SLEW  1/8  pos  101.1989  target   -0.4395  enc  101.9170 (raw 3596, map, enc-pos  +43.1')  2000 p/s  pulses 2418287  lash unknown  last -
+SLEW  1/8  pos  100.7551  target   -0.4395  enc  101.5003 (raw 3591, map, enc-pos  +44.7')  2000 p/s  pulses 2422327  lash unknown  last -
+SLEW  1/8  pos  100.3112  target   -0.4395  enc  101.0458 (raw 3586, map, enc-pos  +44.1')  2000 p/s  pulses 2426367  lash unknown  last -
+SLEW  1/8  pos   99.8674  target   -0.4395  enc  100.5912 (raw 3581, map, enc-pos  +43.4')  2000 p/s  pulses 2430407  lash unknown  last -
+SLEW  1/8  pos   99.4235  target   -0.4395  enc  100.1367 (raw 3576, map, enc-pos  +42.8')  2000 p/s  pulses 2434447  lash unknown  last -
+SLEW  1/8  pos   98.9797  target   -0.4395  enc   99.5912 (raw 3570, map, enc-pos  +36.7')  2000 p/s  pulses 2438487  lash unknown  last -
+SLEW  1/8  pos   98.5359  target   -0.4395  enc   99.2503 (raw 3566, map, enc-pos  +42.9')  2000 p/s  pulses 2442526  lash unknown  last -
+SLEW  1/8  pos   98.0921  target   -0.4395  enc   98.7503 (raw 3560, map, enc-pos  +39.5')  2000 p/s  pulses 2446566  lash unknown  last -
+SLEW  1/8  pos   97.6482  target   -0.4395  enc   98.3336 (raw 3555, map, enc-pos  +41.1')  2000 p/s  pulses 2450606  lash unknown  last -
+SLEW  1/8  pos   97.2044  target   -0.4395  enc   97.9170 (raw 3550, map, enc-pos  +42.8')  2000 p/s  pulses 2454646  lash unknown  last -
+SLEW  1/8  pos   96.7605  target   -0.4395  enc   97.4170 (raw 3544, map, enc-pos  +39.4')  2000 p/s  pulses 2458686  lash unknown  last -
+SLEW  1/8  pos   96.3167  target   -0.4395  enc   97.0003 (raw 3539, map, enc-pos  +41.0')  2000 p/s  pulses 2462726  lash unknown  last -
+SLEW  1/8  pos   95.8729  target   -0.4395  enc   96.5003 (raw 3533, map, enc-pos  +37.6')  2000 p/s  pulses 2466766  lash unknown  last -
+SLEW  1/8  pos   95.4290  target   -0.4395  enc   96.0836 (raw 3528, map, enc-pos  +39.3')  2000 p/s  pulses 2470806  lash unknown  last -
+SLEW  1/8  pos   94.9852  target   -0.4395  enc   95.6670 (raw 3523, map, enc-pos  +40.9')  2000 p/s  pulses 2474846  lash unknown  last -
+SLEW  1/8  pos   94.5414  target   -0.4395  enc   95.1670 (raw 3517, map, enc-pos  +37.5')  2000 p/s  pulses 2478885  lash unknown  last -
+SLEW  1/8  pos   94.0976  target   -0.4395  enc   94.7503 (raw 3512, map, enc-pos  +39.2')  2000 p/s  pulses 2482925  lash unknown  last -
+SLEW  1/8  pos   93.6537  target   -0.4395  enc   94.3185 (raw 3507, map, enc-pos  +39.9')  2000 p/s  pulses 2486965  lash unknown  last -
+SLEW  1/8  pos   93.2110  target   -0.4395  enc   93.8639 (raw 3502, map, enc-pos  +39.2')  2000 p/s  pulses 2490995  lash unknown  last -
+SLEW  1/8  pos   92.7671  target   -0.4395  enc   93.4169 (raw 3497, map, enc-pos  +39.0')  2000 p/s  pulses 2495035  lash unknown  last -
+SLEW  1/8  pos   92.3233  target   -0.4395  enc   92.9170 (raw 3491, map, enc-pos  +35.6')  2000 p/s  pulses 2499075  lash unknown  last -
+SLEW  1/8  pos   91.8795  target   -0.4395  enc   92.5003 (raw 3486, map, enc-pos  +37.2')  2000 p/s  pulses 2503114  lash unknown  last -
+SLEW  1/8  pos   91.4357  target   -0.4395  enc   92.0836 (raw 3481, map, enc-pos  +38.9')  2000 p/s  pulses 2507154  lash unknown  last -
+SLEW  1/8  pos   90.9929  target   -0.4395  enc   91.5836 (raw 3475, map, enc-pos  +35.4')  2000 p/s  pulses 2511184  lash unknown  last -
+SLEW  1/8  pos   90.5491  target   -0.4395  enc   91.0836 (raw 3469, map, enc-pos  +32.1')  2000 p/s  pulses 2515224  lash unknown  last -
+SLEW  1/8  pos   90.1052  target   -0.4395  enc   90.5836 (raw 3463, map, enc-pos  +28.7')  2000 p/s  pulses 2519264  lash unknown  last -
+SLEW  1/8  pos   89.6614  target   -0.4395  enc   90.1669 (raw 3458, map, enc-pos  +30.3')  2000 p/s  pulses 2523304  lash unknown  last -
+SLEW  1/8  pos   89.2176  target   -0.4395  enc   89.7503 (raw 3453, map, enc-pos  +32.0')  2000 p/s  pulses 2527344  lash unknown  last -
+SLEW  1/8  pos   88.7737  target   -0.4395  enc   89.3336 (raw 3448, map, enc-pos  +33.6')  2000 p/s  pulses 2531384  lash unknown  last -
+SLEW  1/8  pos   88.3299  target   -0.4395  enc   88.8336 (raw 3442, map, enc-pos  +30.2')  2000 p/s  pulses 2535424  lash unknown  last -
+SLEW  1/8  pos   87.8861  target   -0.4395  enc   88.4169 (raw 3437, map, enc-pos  +31.8')  2000 p/s  pulses 2539463  lash unknown  last -
+SLEW  1/8  pos   87.4423  target   -0.4395  enc   87.9169 (raw 3431, map, enc-pos  +28.5')  2000 p/s  pulses 2543503  lash unknown  last -
+SLEW  1/8  pos   86.9984  target   -0.4395  enc   87.5003 (raw 3426, map, enc-pos  +30.1')  2000 p/s  pulses 2547543  lash unknown  last -
+SLEW  1/8  pos   86.5546  target   -0.4395  enc   87.0003 (raw 3420, map, enc-pos  +26.7')  2000 p/s  pulses 2551583  lash unknown  last -
+SLEW  1/8  pos   86.1107  target   -0.4395  enc   86.5836 (raw 3415, map, enc-pos  +28.4')  2000 p/s  pulses 2555623  lash unknown  last -
+SLEW  1/8  pos   85.6669  target   -0.4395  enc   86.1669 (raw 3410, map, enc-pos  +30.0')  2000 p/s  pulses 2559663  lash unknown  last -
+SLEW  1/8  pos   85.2230  target   -0.4395  enc   85.7503 (raw 3405, map, enc-pos  +31.6')  2000 p/s  pulses 2563703  lash unknown  last -
+SLEW  1/8  pos   84.7792  target   -0.4395  enc   85.2503 (raw 3399, map, enc-pos  +28.3')  2000 p/s  pulses 2567743  lash unknown  last -
+SLEW  1/8  pos   84.3354  target   -0.4395  enc   84.7503 (raw 3393, map, enc-pos  +24.9')  2000 p/s  pulses 2571782  lash unknown  last -
+SLEW  1/8  pos   83.8916  target   -0.4395  enc   84.3464 (raw 3388, map, enc-pos  +27.3')  2000 p/s  pulses 2575822  lash unknown  last -
+SLEW  1/8  pos   83.4478  target   -0.4395  enc   83.8849 (raw 3382, map, enc-pos  +26.2')  2000 p/s  pulses 2579862  lash unknown  last -
+SLEW  1/8  pos   83.0039  target   -0.4395  enc   83.5003 (raw 3377, map, enc-pos  +29.8')  2000 p/s  pulses 2583902  lash unknown  last -
+SLEW  1/8  pos   82.5601  target   -0.4395  enc   83.0003 (raw 3371, map, enc-pos  +26.4')  2000 p/s  pulses 2587942  lash unknown  last -
+SLEW  1/8  pos   82.1162  target   -0.4395  enc   82.5836 (raw 3366, map, enc-pos  +28.0')  2000 p/s  pulses 2591982  lash unknown  last -
+SLEW  1/8  pos   81.6724  target   -0.4395  enc   82.1669 (raw 3361, map, enc-pos  +29.7')  2000 p/s  pulses 2596022  lash unknown  last -
+SLEW  1/8  pos   81.2285  target   -0.4395  enc   81.6669 (raw 3355, map, enc-pos  +26.3')  2000 p/s  pulses 2600062  lash unknown  last -
+SLEW  1/8  pos   80.7847  target   -0.4395  enc   81.2275 (raw 3350, map, enc-pos  +26.6')  2000 p/s  pulses 2604102  lash unknown  last -
+SLEW  1/8  pos   80.3408  target   -0.4395  enc   80.6821 (raw 3344, map, enc-pos  +20.5')  2000 p/s  pulses 2608142  lash unknown  last -
+SLEW  1/8  pos   79.8971  target   -0.4395  enc   80.2502 (raw 3339, map, enc-pos  +21.2')  2000 p/s  pulses 2612181  lash unknown  last -
+SLEW  1/8  pos   79.4532  target   -0.4395  enc   79.7503 (raw 3333, map, enc-pos  +17.8')  2000 p/s  pulses 2616221  lash unknown  last -
+SLEW  1/8  pos   79.0094  target   -0.4395  enc   79.3336 (raw 3328, map, enc-pos  +19.5')  2000 p/s  pulses 2620261  lash unknown  last -
+SLEW  1/8  pos   78.5655  target   -0.4395  enc   78.8336 (raw 3322, map, enc-pos  +16.1')  2000 p/s  pulses 2624301  lash unknown  last -
+SLEW  1/8  pos   78.1217  target   -0.4395  enc   78.3336 (raw 3316, map, enc-pos  +12.7')  2000 p/s  pulses 2628341  lash unknown  last -
+SLEW  1/8  pos   77.6778  target   -0.4395  enc   77.9169 (raw 3311, map, enc-pos  +14.3')  2000 p/s  pulses 2632381  lash unknown  last -
+SLEW  1/8  pos   77.2340  target   -0.4395  enc   77.4169 (raw 3305, map, enc-pos  +11.0')  2000 p/s  pulses 2636421  lash unknown  last -
+SLEW  1/8  pos   76.7901  target   -0.4395  enc   77.0002 (raw 3300, map, enc-pos  +12.6')  2000 p/s  pulses 2640461  lash unknown  last -
+SLEW  1/8  pos   76.3464  target   -0.4395  enc   76.5836 (raw 3295, map, enc-pos  +14.2')  2000 p/s  pulses 2644500  lash unknown  last -
+SLEW  1/8  pos   75.9026  target   -0.4395  enc   76.1156 (raw 3289, map, enc-pos  +12.8')  2000 p/s  pulses 2648540  lash unknown  last -
+SLEW  1/8  pos   75.4587  target   -0.4395  enc   75.7310 (raw 3284, map, enc-pos  +16.3')  2000 p/s  pulses 2652580  lash unknown  last -
+SLEW  1/8  pos   75.0149  target   -0.4395  enc   75.2275 (raw 3278, map, enc-pos  +12.8')  2000 p/s  pulses 2656620  lash unknown  last -
+SLEW  1/8  pos   74.5710  target   -0.4395  enc   74.7729 (raw 3273, map, enc-pos  +12.1')  2000 p/s  pulses 2660660  lash unknown  last -
+SLEW  1/8  pos   74.1272  target   -0.4395  enc   74.2694 (raw 3267, map, enc-pos   +8.5')  2000 p/s  pulses 2664700  lash unknown  last -
+SLEW  1/8  pos   73.6833  target   -0.4395  enc   73.8848 (raw 3262, map, enc-pos  +12.1')  2000 p/s  pulses 2668740  lash unknown  last -
+SLEW  1/8  pos   73.2395  target   -0.4395  enc   73.4169 (raw 3256, map, enc-pos  +10.6')  2000 p/s  pulses 2672780  lash unknown  last -
+SLEW  1/8  pos   72.7956  target   -0.4395  enc   72.9169 (raw 3250, map, enc-pos   +7.3')  2000 p/s  pulses 2676820  lash unknown  last -
+SLEW  1/8  pos   72.3519  target   -0.4395  enc   72.5002 (raw 3245, map, enc-pos   +8.9')  2000 p/s  pulses 2680859  lash unknown  last -
+SLEW  1/8  pos   71.9080  target   -0.4395  enc   72.0387 (raw 3239, map, enc-pos   +7.8')  2000 p/s  pulses 2684899  lash unknown  last -
+SLEW  1/8  pos   71.4642  target   -0.4395  enc   71.6541 (raw 3234, map, enc-pos  +11.4')  2000 p/s  pulses 2688939  lash unknown  last -
+SLEW  1/8  pos   71.0203  target   -0.4395  enc   71.2275 (raw 3229, map, enc-pos  +12.4')  2000 p/s  pulses 2692979  lash unknown  last -
+SLEW  1/8  pos   70.5765  target   -0.4395  enc   70.7729 (raw 3224, map, enc-pos  +11.8')  2000 p/s  pulses 2697019  lash unknown  last -
+SLEW  1/8  pos   70.1327  target   -0.4395  enc   70.3335 (raw 3219, map, enc-pos  +12.1')  2000 p/s  pulses 2701059  lash unknown  last -
+SLEW  1/8  pos   69.6889  target   -0.4395  enc   69.9169 (raw 3214, map, enc-pos  +13.7')  2000 p/s  pulses 2705098  lash unknown  last -
+SLEW  1/8  pos   69.2451  target   -0.4395  enc   69.4233 (raw 3208, map, enc-pos  +10.7')  2000 p/s  pulses 2709138  lash unknown  last -
+SLEW  1/8  pos   68.8012  target   -0.4395  enc   68.9618 (raw 3202, map, enc-pos   +9.6')  2000 p/s  pulses 2713178  lash unknown  last -
+SLEW  1/8  pos   68.3574  target   -0.4395  enc   68.5002 (raw 3196, map, enc-pos   +8.6')  2000 p/s  pulses 2717218  lash unknown  last -
+SLEW  1/8  pos   67.9135  target   -0.4395  enc   68.0002 (raw 3190, map, enc-pos   +5.2')  2000 p/s  pulses 2721258  lash unknown  last -
+SLEW  1/8  pos   67.4697  target   -0.4395  enc   67.6669 (raw 3186, map, enc-pos  +11.8')  2000 p/s  pulses 2725298  lash unknown  last -
+SLEW  1/8  pos   67.0258  target   -0.4395  enc   67.1669 (raw 3180, map, enc-pos   +8.5')  2000 p/s  pulses 2729338  lash unknown  last -
+SLEW  1/8  pos   66.5820  target   -0.4395  enc   66.7502 (raw 3175, map, enc-pos  +10.1')  2000 p/s  pulses 2733378  lash unknown  last -
+SLEW  1/8  pos   66.1381  target   -0.4395  enc   66.3335 (raw 3170, map, enc-pos  +11.7')  2000 p/s  pulses 2737418  lash unknown  last -
+SLEW  1/8  pos   65.6943  target   -0.4395  enc   65.8335 (raw 3164, map, enc-pos   +8.4')  2000 p/s  pulses 2741458  lash unknown  last -
+SLEW  1/8  pos   65.2505  target   -0.4395  enc   65.4233 (raw 3159, map, enc-pos  +10.4')  2000 p/s  pulses 2745497  lash unknown  last -
+SLEW  1/8  pos   64.8067  target   -0.4395  enc   64.9617 (raw 3153, map, enc-pos   +9.3')  2000 p/s  pulses 2749537  lash unknown  last -
+SLEW  1/8  pos   64.3629  target   -0.4395  enc   64.5002 (raw 3147, map, enc-pos   +8.2')  2000 p/s  pulses 2753577  lash unknown  last -
+SLEW  1/8  pos   63.9190  target   -0.4395  enc   64.0835 (raw 3142, map, enc-pos   +9.9')  2000 p/s  pulses 2757617  lash unknown  last -
+SLEW  1/8  pos   63.4752  target   -0.4395  enc   63.6669 (raw 3137, map, enc-pos  +11.5')  2000 p/s  pulses 2761657  lash unknown  last -
+SLEW  1/8  pos   63.0313  target   -0.4395  enc   63.1669 (raw 3131, map, enc-pos   +8.1')  2000 p/s  pulses 2765697  lash unknown  last -
+SLEW  1/8  pos   62.5876  target   -0.4395  enc   62.7502 (raw 3126, map, enc-pos   +9.8')  2000 p/s  pulses 2769736  lash unknown  last -
+SLEW  1/8  pos   62.1437  target   -0.4395  enc   62.2694 (raw 3120, map, enc-pos   +7.5')  2000 p/s  pulses 2773776  lash unknown  last -
+SLEW  1/8  pos   61.6999  target   -0.4395  enc   61.8079 (raw 3114, map, enc-pos   +6.5')  2000 p/s  pulses 2777816  lash unknown  last -
+SLEW  1/8  pos   61.2560  target   -0.4395  enc   61.3335 (raw 3108, map, enc-pos   +4.6')  2000 p/s  pulses 2781856  lash unknown  last -
+SLEW  1/8  pos   60.8122  target   -0.4395  enc   60.9169 (raw 3103, map, enc-pos   +6.3')  2000 p/s  pulses 2785896  lash unknown  last -
+SLEW  1/8  pos   60.3683  target   -0.4395  enc   60.5002 (raw 3098, map, enc-pos   +7.9')  2000 p/s  pulses 2789936  lash unknown  last -
+SLEW  1/8  pos   59.9245  target   -0.4395  enc   60.0835 (raw 3093, map, enc-pos   +9.5')  2000 p/s  pulses 2793976  lash unknown  last -
+SLEW  1/8  pos   59.4806  target   -0.4395  enc   59.6669 (raw 3088, map, enc-pos  +11.2')  2000 p/s  pulses 2798016  lash unknown  last -
+SLEW  1/8  pos   59.0368  target   -0.4395  enc   59.1668 (raw 3082, map, enc-pos   +7.8')  2000 p/s  pulses 2802056  lash unknown  last -
+SLEW  1/8  pos   58.5929  target   -0.4395  enc   58.7502 (raw 3077, map, enc-pos   +9.4')  2000 p/s  pulses 2806096  lash unknown  last -
+SLEW  1/8  pos   58.1492  target   -0.4395  enc   58.3463 (raw 3072, map, enc-pos  +11.8')  2000 p/s  pulses 2810135  lash unknown  last -
+SLEW  1/8  pos   57.7054  target   -0.4395  enc   57.8848 (raw 3066, map, enc-pos  +10.8')  2000 p/s  pulses 2814175  lash unknown  last -
+SLEW  1/8  pos   57.2615  target   -0.4395  enc   57.4093 (raw 3060, map, enc-pos   +8.9')  2000 p/s  pulses 2818215  lash unknown  last -
+SLEW  1/8  pos   56.8177  target   -0.4395  enc   56.9547 (raw 3055, map, enc-pos   +8.2')  2000 p/s  pulses 2822255  lash unknown  last -
+SLEW  1/8  pos   56.3738  target   -0.4395  enc   56.4168 (raw 3049, map, enc-pos   +2.6')  2000 p/s  pulses 2826295  lash unknown  last -
+SLEW  1/8  pos   55.9300  target   -0.4395  enc   56.0002 (raw 3044, map, enc-pos   +4.2')  2000 p/s  pulses 2830335  lash unknown  last -
+SLEW  1/8  pos   55.4861  target   -0.4395  enc   55.5835 (raw 3039, map, enc-pos   +5.8')  2000 p/s  pulses 2834375  lash unknown  last -
+SLEW  1/8  pos   55.0423  target   -0.4395  enc   55.1925 (raw 3034, map, enc-pos   +9.0')  2000 p/s  pulses 2838415  lash unknown  last -
+SLEW  1/8  pos   54.5985  target   -0.4395  enc   54.8079 (raw 3029, map, enc-pos  +12.6')  2000 p/s  pulses 2842454  lash unknown  last -
+SLEW  1/8  pos   54.1547  target   -0.4395  enc   54.3335 (raw 3023, map, enc-pos  +10.7')  2000 p/s  pulses 2846494  lash unknown  last -
+SLEW  1/8  pos   53.7108  target   -0.4395  enc   53.9168 (raw 3018, map, enc-pos  +12.4')  2000 p/s  pulses 2850534  lash unknown  last -
+SLEW  1/8  pos   53.2670  target   -0.4395  enc   53.4168 (raw 3012, map, enc-pos   +9.0')  2000 p/s  pulses 2854574  lash unknown  last -
+SLEW  1/8  pos   52.8231  target   -0.4395  enc   53.0002 (raw 3007, map, enc-pos  +10.6')  2000 p/s  pulses 2858614  lash unknown  last -
+SLEW  1/8  pos   52.3793  target   -0.4395  enc   52.5835 (raw 3002, map, enc-pos  +12.3')  2000 p/s  pulses 2862654  lash unknown  last -
+SLEW  1/8  pos   51.9354  target   -0.4395  enc   52.1668 (raw 2997, map, enc-pos  +13.9')  2000 p/s  pulses 2866694  lash unknown  last -
+SLEW  1/8  pos   51.4916  target   -0.4395  enc   51.6668 (raw 2991, map, enc-pos  +10.5')  2000 p/s  pulses 2870734  lash unknown  last -
+SLEW  1/8  pos   51.0478  target   -0.4395  enc   51.2694 (raw 2986, map, enc-pos  +13.3')  2000 p/s  pulses 2874774  lash unknown  last -
+SLEW  1/8  pos   50.6039  target   -0.4395  enc   50.8848 (raw 2981, map, enc-pos  +16.9')  2000 p/s  pulses 2878814  lash unknown  last -
+SLEW  1/8  pos   50.1602  target   -0.4395  enc   50.5002 (raw 2976, map, enc-pos  +20.4')  2000 p/s  pulses 2882853  lash unknown  last -
+SLEW  1/8  pos   49.7163  target   -0.4395  enc   50.0002 (raw 2970, map, enc-pos  +17.0')  2000 p/s  pulses 2886893  lash unknown  last -
+SLEW  1/8  pos   49.2725  target   -0.4395  enc   49.5835 (raw 2965, map, enc-pos  +18.7')  2000 p/s  pulses 2890933  lash unknown  last -
+SLEW  1/8  pos   48.8286  target   -0.4395  enc   49.1668 (raw 2960, map, enc-pos  +20.3')  2000 p/s  pulses 2894973  lash unknown  last -
+SLEW  1/8  pos   48.3848  target   -0.4395  enc   48.7502 (raw 2955, map, enc-pos  +21.9')  2000 p/s  pulses 2899013  lash unknown  last -
+SLEW  1/8  pos   47.9409  target   -0.4395  enc   48.2694 (raw 2949, map, enc-pos  +19.7')  2000 p/s  pulses 2903053  lash unknown  last -
+SLEW  1/8  pos   47.4971  target   -0.4395  enc   47.9617 (raw 2945, map, enc-pos  +27.9')  2000 p/s  pulses 2907093  lash unknown  last -
+SLEW  1/8  pos   47.0532  target   -0.4395  enc   47.5002 (raw 2939, map, enc-pos  +26.8')  2000 p/s  pulses 2911133  lash unknown  last -
+SLEW  1/8  pos   46.6095  target   -0.4395  enc   47.0456 (raw 2934, map, enc-pos  +26.2')  2000 p/s  pulses 2915172  lash unknown  last -
+SLEW  1/8  pos   46.1656  target   -0.4395  enc   46.5002 (raw 2928, map, enc-pos  +20.1')  2000 p/s  pulses 2919212  lash unknown  last -
+SLEW  1/8  pos   45.7218  target   -0.4395  enc   46.0835 (raw 2923, map, enc-pos  +21.7')  2000 p/s  pulses 2923252  lash unknown  last -
+SLEW  1/8  pos   45.2780  target   -0.4395  enc   45.5835 (raw 2917, map, enc-pos  +18.3')  2000 p/s  pulses 2927292  lash unknown  last -
+SLEW  1/8  pos   44.8341  target   -0.4395  enc   45.1925 (raw 2912, map, enc-pos  +21.5')  2000 p/s  pulses 2931332  lash unknown  last -
+SLEW  1/8  pos   44.3903  target   -0.4395  enc   44.8078 (raw 2907, map, enc-pos  +25.1')  2000 p/s  pulses 2935372  lash unknown  last -
+SLEW  1/8  pos   43.9464  target   -0.4395  enc   44.4168 (raw 2902, map, enc-pos  +28.2')  2000 p/s  pulses 2939412  lash unknown  last -
+SLEW  1/8  pos   43.5026  target   -0.4395  enc   44.0001 (raw 2897, map, enc-pos  +29.9')  2000 p/s  pulses 2943452  lash unknown  last -
+SLEW  1/8  pos   43.0588  target   -0.4395  enc   43.5835 (raw 2892, map, enc-pos  +31.5')  2000 p/s  pulses 2947491  lash unknown  last -
+SLEW  1/8  pos   42.6150  target   -0.4395  enc   43.0835 (raw 2886, map, enc-pos  +28.1')  2000 p/s  pulses 2951531  lash unknown  last -
+SLEW  1/8  pos   42.1722  target   -0.4395  enc   42.6668 (raw 2881, map, enc-pos  +29.7')  2000 p/s  pulses 2955561  lash unknown  last -
+SLEW  1/8  pos   41.7284  target   -0.4395  enc   42.2693 (raw 2876, map, enc-pos  +32.5')  2000 p/s  pulses 2959601  lash unknown  last -
+SLEW  1/8  pos   41.2845  target   -0.4395  enc   41.8078 (raw 2870, map, enc-pos  +31.4')  2000 p/s  pulses 2963641  lash unknown  last -
+SLEW  1/8  pos   40.8407  target   -0.4395  enc   41.4168 (raw 2865, map, enc-pos  +34.6')  2000 p/s  pulses 2967681  lash unknown  last -
+SLEW  1/8  pos   40.3968  target   -0.4395  enc   41.0001 (raw 2860, map, enc-pos  +36.2')  2000 p/s  pulses 2971721  lash unknown  last -
+SLEW  1/8  pos   39.9530  target   -0.4395  enc   40.5835 (raw 2855, map, enc-pos  +37.8')  2000 p/s  pulses 2975761  lash unknown  last -
+SLEW  1/8  pos   39.5093  target   -0.4395  enc   40.1924 (raw 2850, map, enc-pos  +41.0')  2000 p/s  pulses 2979800  lash unknown  last -
+SLEW  1/8  pos   39.0654  target   -0.4395  enc   39.7309 (raw 2844, map, enc-pos  +39.9')  2000 p/s  pulses 2983840  lash unknown  last -
+SLEW  1/8  pos   38.6216  target   -0.4395  enc   39.3334 (raw 2839, map, enc-pos  +42.7')  2000 p/s  pulses 2987880  lash unknown  last -
+SLEW  1/8  pos   38.1777  target   -0.4395  enc   38.8335 (raw 2833, map, enc-pos  +39.3')  2000 p/s  pulses 2991920  lash unknown  last -
+SLEW  1/8  pos   37.7339  target   -0.4395  enc   38.4168 (raw 2828, map, enc-pos  +41.0')  2000 p/s  pulses 2995960  lash unknown  last -
+SLEW  1/8  pos   37.2900  target   -0.4395  enc   38.0001 (raw 2823, map, enc-pos  +42.6')  2000 p/s  pulses 3000000  lash unknown  last -
+SLEW  1/8  pos   36.8462  target   -0.4395  enc   37.5835 (raw 2818, map, enc-pos  +44.2')  2000 p/s  pulses 3004040  lash unknown  last -
+SLEW  1/8  pos   36.4023  target   -0.4395  enc   37.1668 (raw 2813, map, enc-pos  +45.9')  2000 p/s  pulses 3008080  lash unknown  last -
+SLEW  1/8  pos   35.9585  target   -0.4395  enc   36.7501 (raw 2808, map, enc-pos  +47.5')  2000 p/s  pulses 3012120  lash unknown  last -
+SLEW  1/8  pos   35.5147  target   -0.4395  enc   36.2501 (raw 2802, map, enc-pos  +44.1')  2000 p/s  pulses 3016159  lash unknown  last -
+SLEW  1/8  pos   35.0709  target   -0.4395  enc   35.8334 (raw 2797, map, enc-pos  +45.8')  2000 p/s  pulses 3020199  lash unknown  last -
+SLEW  1/8  pos   34.6270  target   -0.4395  enc   35.4168 (raw 2792, map, enc-pos  +47.4')  2000 p/s  pulses 3024239  lash unknown  last -
+SLEW  1/8  pos   34.1832  target   -0.4395  enc   34.9168 (raw 2786, map, enc-pos  +44.0')  2000 p/s  pulses 3028279  lash unknown  last -
+SLEW  1/8  pos   33.7393  target   -0.4395  enc   34.5001 (raw 2781, map, enc-pos  +45.6')  2000 p/s  pulses 3032319  lash unknown  last -
+SLEW  1/8  pos   33.2955  target   -0.4395  enc   34.1155 (raw 2776, map, enc-pos  +49.2')  2000 p/s  pulses 3036359  lash unknown  last -
+SLEW  1/8  pos   32.8516  target   -0.4395  enc   33.6540 (raw 2770, map, enc-pos  +48.1')  2000 p/s  pulses 3040399  lash unknown  last -
+SLEW  1/8  pos   32.4078  target   -0.4395  enc   33.2501 (raw 2765, map, enc-pos  +50.5')  2000 p/s  pulses 3044439  lash unknown  last -
+SLEW  1/8  pos   31.9641  target   -0.4395  enc   32.8334 (raw 2760, map, enc-pos  +52.2')  2000 p/s  pulses 3048478  lash unknown  last -
+SLEW  1/8  pos   31.5202  target   -0.4395  enc   32.4092 (raw 2755, map, enc-pos  +53.3')  2000 p/s  pulses 3052518  lash unknown  last -
+SLEW  1/8  pos   31.0764  target   -0.4395  enc   31.8637 (raw 2749, map, enc-pos  +47.2')  2000 p/s  pulses 3056558  lash unknown  last -
+SLEW  1/8  pos   30.6325  target   -0.4395  enc   31.4232 (raw 2744, map, enc-pos  +47.4')  2000 p/s  pulses 3060598  lash unknown  last -
+SLEW  1/8  pos   30.1887  target   -0.4395  enc   31.0385 (raw 2739, map, enc-pos  +51.0')  2000 p/s  pulses 3064638  lash unknown  last -
+SLEW  1/8  pos   29.7448  target   -0.4395  enc   30.6539 (raw 2734, map, enc-pos  +54.5')  2000 p/s  pulses 3068678  lash unknown  last -
+SLEW  1/8  pos   29.3010  target   -0.4395  enc   30.1668 (raw 2728, map, enc-pos  +51.9')  2000 p/s  pulses 3072718  lash unknown  last -
+SLEW  1/8  pos   28.8571  target   -0.4395  enc   29.7501 (raw 2723, map, enc-pos  +53.6')  2000 p/s  pulses 3076758  lash unknown  last -
+SLEW  1/8  pos   28.4133  target   -0.4395  enc   29.3462 (raw 2718, map, enc-pos  +56.0')  2000 p/s  pulses 3080798  lash unknown  last -
+SLEW  1/8  pos   27.9695  target   -0.4395  enc   28.9616 (raw 2713, map, enc-pos  +59.5')  2000 p/s  pulses 3084837  lash unknown  last -
+SLEW  1/8  pos   27.5257  target   -0.4395  enc   28.5001 (raw 2707, map, enc-pos  +58.5')  2000 p/s  pulses 3088877  lash unknown  last -
+SLEW  1/8  pos   27.0818  target   -0.4395  enc   28.0001 (raw 2701, map, enc-pos  +55.1')  2000 p/s  pulses 3092917  lash unknown  last -
+SLEW  1/8  pos   26.6380  target   -0.4395  enc   27.5834 (raw 2696, map, enc-pos  +56.7')  2000 p/s  pulses 3096957  lash unknown  last -
+SLEW  1/8  pos   26.1942  target   -0.4395  enc   27.1667 (raw 2691, map, enc-pos  +58.4')  2000 p/s  pulses 3100997  lash unknown  last -
+SLEW  1/8  pos   25.7503  target   -0.4395  enc   26.7501 (raw 2686, map, enc-pos  +60.0')  2000 p/s  pulses 3105037  lash unknown  last -
+SLEW  1/8  pos   25.3065  target   -0.4395  enc   26.3183 (raw 2681, map, enc-pos  +60.7')  2000 p/s  pulses 3109077  lash unknown  last -
+SLEW  1/8  pos   24.8626  target   -0.4395  enc   25.8637 (raw 2676, map, enc-pos  +60.1')  2000 p/s  pulses 3113117  lash unknown  last -
+SLEW  1/8  pos   24.4189  target   -0.4395  enc   25.4167 (raw 2671, map, enc-pos  +59.9')  2000 p/s  pulses 3117156  lash unknown  last -
+SLEW  1/8  pos   23.9750  target   -0.4395  enc   24.9167 (raw 2665, map, enc-pos  +56.5')  2000 p/s  pulses 3121196  lash unknown  last -
+SLEW  1/8  pos   23.5312  target   -0.4395  enc   24.4167 (raw 2659, map, enc-pos  +53.1')  2000 p/s  pulses 3125236  lash unknown  last -
+SLEW  1/8  pos   23.0873  target   -0.4395  enc   24.0001 (raw 2654, map, enc-pos  +54.8')  2000 p/s  pulses 3129276  lash unknown  last -
+SLEW  1/8  pos   22.6435  target   -0.4395  enc   23.5834 (raw 2649, map, enc-pos  +56.4')  2000 p/s  pulses 3133316  lash unknown  last -
+SLEW  1/8  pos   22.1996  target   -0.4395  enc   23.1155 (raw 2643, map, enc-pos  +54.9')  2000 p/s  pulses 3137356  lash unknown  last -
+SLEW  1/8  pos   21.7558  target   -0.4395  enc   22.7309 (raw 2638, map, enc-pos  +58.5')  2000 p/s  pulses 3141396  lash unknown  last -
+SLEW  1/8  pos   21.3119  target   -0.4395  enc   22.3334 (raw 2633, map, enc-pos  +61.3')  2000 p/s  pulses 3145436  lash unknown  last -
+SLEW  1/8  pos   20.8681  target   -0.4395  enc   21.9167 (raw 2628, map, enc-pos  +62.9')  2000 p/s  pulses 3149476  lash unknown  last -
+SLEW  1/8  pos   20.4244  target   -0.4395  enc   21.4167 (raw 2622, map, enc-pos  +59.5')  2000 p/s  pulses 3153515  lash unknown  last -
+SLEW  1/8  pos   19.9805  target   -0.4395  enc   21.0001 (raw 2617, map, enc-pos  +61.2')  2000 p/s  pulses 3157555  lash unknown  last -
+SLEW  1/8  pos   19.5367  target   -0.4395  enc   20.5001 (raw 2611, map, enc-pos  +57.8')  2000 p/s  pulses 3161595  lash unknown  last -
+SLEW  1/8  pos   19.0928  target   -0.4395  enc   20.0834 (raw 2606, map, enc-pos  +59.4')  2000 p/s  pulses 3165635  lash unknown  last -
+SLEW  1/8  pos   18.6490  target   -0.4395  enc   19.5834 (raw 2600, map, enc-pos  +56.1')  2000 p/s  pulses 3169675  lash unknown  last -
+SLEW  1/8  pos   18.2051  target   -0.4395  enc   19.1667 (raw 2595, map, enc-pos  +57.7')  2000 p/s  pulses 3173715  lash unknown  last -
+SLEW  1/8  pos   17.7613  target   -0.4395  enc   18.7501 (raw 2590, map, enc-pos  +59.3')  2000 p/s  pulses 3177755  lash unknown  last -
+SLEW  1/8  pos   17.3174  target   -0.4395  enc   18.3334 (raw 2585, map, enc-pos  +61.0')  2000 p/s  pulses 3181795  lash unknown  last -
+SLEW  1/8  pos   16.8737  target   -0.4395  enc   17.8334 (raw 2579, map, enc-pos  +57.6')  2000 p/s  pulses 3185834  lash unknown  last -
+SLEW  1/8  pos   16.4298  target   -0.4395  enc   17.4231 (raw 2574, map, enc-pos  +59.6')  2000 p/s  pulses 3189874  lash unknown  last -
+SLEW  1/8  pos   15.9860  target   -0.4395  enc   16.9616 (raw 2568, map, enc-pos  +58.5')  2000 p/s  pulses 3193914  lash unknown  last -
+SLEW  1/8  pos   15.5421  target   -0.4395  enc   16.5770 (raw 2563, map, enc-pos  +62.1')  2000 p/s  pulses 3197954  lash unknown  last -
+SLEW  1/8  pos   15.0983  target   -0.4395  enc   16.1667 (raw 2558, map, enc-pos  +64.1')  2000 p/s  pulses 3201994  lash unknown  last -
+SLEW  1/8  pos   14.6544  target   -0.4395  enc   15.7501 (raw 2553, map, enc-pos  +65.7')  2000 p/s  pulses 3206034  lash unknown  last -
+SLEW  1/8  pos   14.2106  target   -0.4395  enc   15.3182 (raw 2548, map, enc-pos  +66.5')  2000 p/s  pulses 3210074  lash unknown  last -
+SLEW  1/8  pos   13.7667  target   -0.4395  enc   14.8637 (raw 2543, map, enc-pos  +65.8')  2000 p/s  pulses 3214114  lash unknown  last -
+SLEW  1/8  pos   13.3229  target   -0.4395  enc   14.3334 (raw 2537, map, enc-pos  +60.6')  2000 p/s  pulses 3218154  lash unknown  last -
+SLEW  1/8  pos   12.8791  target   -0.4395  enc   13.9167 (raw 2532, map, enc-pos  +62.3')  2000 p/s  pulses 3222194  lash unknown  last -
+SLEW  1/8  pos   12.4352  target   -0.4395  enc   13.4231 (raw 2526, map, enc-pos  +59.3')  2000 p/s  pulses 3226234  lash unknown  last -
+SLEW  1/8  pos   11.9915  target   -0.4395  enc   13.0385 (raw 2521, map, enc-pos  +62.8')  2000 p/s  pulses 3230273  lash unknown  last -
+SLEW  1/8  pos   11.5476  target   -0.4395  enc   12.5770 (raw 2515, map, enc-pos  +61.8')  2000 p/s  pulses 3234313  lash unknown  last -
+SLEW  1/8  pos   11.1038  target   -0.4395  enc   12.1667 (raw 2510, map, enc-pos  +63.8')  2000 p/s  pulses 3238353  lash unknown  last -
+SLEW  1/8  pos   10.6599  target   -0.4395  enc   11.7500 (raw 2505, map, enc-pos  +65.4')  2000 p/s  pulses 3242393  lash unknown  last -
+SLEW  1/8  pos   10.2161  target   -0.4395  enc   11.3334 (raw 2500, map, enc-pos  +67.0')  2000 p/s  pulses 3246433  lash unknown  last -
+SLEW  1/8  pos    9.7722  target   -0.4395  enc   10.9167 (raw 2495, map, enc-pos  +68.7')  2000 p/s  pulses 3250473  lash unknown  last -
+SLEW  1/8  pos    9.3284  target   -0.4395  enc   10.5000 (raw 2490, map, enc-pos  +70.3')  2000 p/s  pulses 3254513  lash unknown  last -
+SLEW  1/8  pos    8.8845  target   -0.4395  enc   10.0000 (raw 2484, map, enc-pos  +66.9')  2000 p/s  pulses 3258553  lash unknown  last -
+SLEW  1/8  pos    8.4408  target   -0.4395  enc    9.5834 (raw 2479, map, enc-pos  +68.6')  2000 p/s  pulses 3262592  lash unknown  last -
+SLEW  1/8  pos    7.9969  target   -0.4395  enc    9.0834 (raw 2473, map, enc-pos  +65.2')  2000 p/s  pulses 3266632  lash unknown  last -
+SLEW  1/8  pos    7.5531  target   -0.4395  enc    8.6667 (raw 2468, map, enc-pos  +66.8')  2000 p/s  pulses 3270672  lash unknown  last -
+SLEW  1/8  pos    7.1093  target   -0.4395  enc    8.2500 (raw 2463, map, enc-pos  +68.4')  2000 p/s  pulses 3274712  lash unknown  last -
+SLEW  1/8  pos    6.6654  target   -0.4395  enc    7.8334 (raw 2458, map, enc-pos  +70.1')  2000 p/s  pulses 3278752  lash unknown  last -
+SLEW  1/8  pos    6.2216  target   -0.4395  enc    7.4167 (raw 2453, map, enc-pos  +71.7')  2000 p/s  pulses 3282792  lash unknown  last -
+SLEW  1/8  pos    5.7777  target   -0.4395  enc    7.0000 (raw 2448, map, enc-pos  +73.3')  2000 p/s  pulses 3286832  lash unknown  last -
+SLEW  1/8  pos    5.3339  target   -0.4395  enc    6.5000 (raw 2442, map, enc-pos  +70.0')  2000 p/s  pulses 3290872  lash unknown  last -
+SLEW  1/8  pos    4.8900  target   -0.4395  enc    6.0833 (raw 2437, map, enc-pos  +71.6')  2000 p/s  pulses 3294912  lash unknown  last -
+SLEW  1/8  pos    4.4463  target   -0.4395  enc    5.5834 (raw 2431, map, enc-pos  +68.2')  2000 p/s  pulses 3298951  lash unknown  last -
+SLEW  1/8  pos    4.0024  target   -0.4395  enc    5.1667 (raw 2426, map, enc-pos  +69.9')  2000 p/s  pulses 3302991  lash unknown  last -
+SLEW  1/8  pos    3.5586  target   -0.4395  enc    4.7500 (raw 2421, map, enc-pos  +71.5')  2000 p/s  pulses 3307031  lash unknown  last -
+SLEW  1/8  pos    3.1147  target   -0.4395  enc    4.3182 (raw 2416, map, enc-pos  +72.2')  2000 p/s  pulses 3311071  lash unknown  last -
+SLEW  1/8  pos    2.6709  target   -0.4395  enc    3.9546 (raw 2412, map, enc-pos  +77.0')  2000 p/s  pulses 3315111  lash unknown  last -
+SLEW  1/8  pos    2.2270  target   -0.4395  enc    3.5000 (raw 2407, map, enc-pos  +76.4')  2000 p/s  pulses 3319151  lash unknown  last -
+SLEW  1/8  pos    1.7832  target   -0.4395  enc    3.0455 (raw 2402, map, enc-pos  +75.7')  2000 p/s  pulses 3323191  lash unknown  last -
+SLEW  1/8  pos    1.3393  target   -0.4395  enc    2.5000 (raw 2396, map, enc-pos  +69.6')  2000 p/s  pulses 3327231  lash unknown  last -
+SLEW  1/8  pos    0.8956  target   -0.4395  enc    2.0000 (raw 2390, map, enc-pos  +66.3')  2000 p/s  pulses 3331270  lash unknown  last -
+SLEW  1/8  pos    0.4518  target   -0.4395  enc    1.5833 (raw 2385, map, enc-pos  +67.9')  2000 p/s  pulses 3335310  lash unknown  last -
+SLEW  1/8  pos    0.0079  target   -0.4395  enc    1.1364 (raw 2380, map, enc-pos  +67.7')  2000 p/s  pulses 3339350  lash unknown  last -
+SLEW  1/8  pos   -0.4221  target   -0.4395  enc    0.6818 (raw 2375, map, enc-pos  +66.2')  1113 p/s  pulses 3343264  lash unknown  last -
+SLEW  1/8  pos   -0.0833  target    0.0000  enc    0.6818 (raw 2375, map, enc-pos  +45.9')  2000 p/s  pulses 3346664  lash unknown  last -
+IDLE  1/8  pos    0.0000  target    0.0000  enc    0.6818 (raw 2375, map, enc-pos  +40.9')  pulses 3347422  lash taken up  last arrived
+### rewind -> IDLE  1/8  pos    0.0000  target    0.0000  enc    0.6818 (raw 2375, map, enc-pos  +40.9')  pulses 3347422  lash taken up  last arrived (13.9 min)
+>>> s
+IDLE  1/8  pos    0.0000  target    0.0000  enc    0.6818 (raw 2375, map, enc-pos  +40.9')  pulses 3347422  lash taken up  last arrived
+### IDLE  1/8  pos    0.0000  target    0.0000  enc    0.6818 (raw 2375, map, enc-pos  +40.9')  pulses 3347422  lash taken up  last arrived
+>>> s
+IDLE  1/8  pos    0.0000  target    0.0000  enc    0.6818 (raw 2375, map, enc-pos  +40.9')  pulses 3347422  lash taken up  last arrived
+### IDLE  1/8  pos    0.0000  target    0.0000  enc    0.6818 (raw 2375, map, enc-pos  +40.9')  pulses 3347422  lash taken up  last arrived
+### === end

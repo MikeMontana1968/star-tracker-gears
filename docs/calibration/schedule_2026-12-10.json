@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "site": { "lat": 34.6, "lon": -120.4, "tz_offset_min": -480 },
+  "defaults": {
+    "start": { "event": "dusk_astronomical", "offset_min": 10 },
+    "stop":  { "event": "sunrise", "offset_min": 0 },
+    "start_angle_deg": 0.0,
+    "camera": "night_timelapse",
+    "camera_policy": "best_effort",
+    "gps_policy": "none"
+  },
+  "nights": [
+    { "date": "2026-12-10", "start": { "utc": "2026-12-11T06:00:00Z" }, "stop": { "event": "sunrise", "offset_min": 0 } }
+  ],
+  "repeat_after_list": false
+}
