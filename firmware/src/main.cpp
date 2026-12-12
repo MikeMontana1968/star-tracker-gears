@@ -278,6 +278,7 @@ void setup() {
   limits.travel_min_deg = TRAVEL_MIN_DEG;
   limits.travel_max_deg = TRAVEL_MAX_DEG;
   sstore.load(clk.utc(), Serial);
+  camera.clock(&clk);                           // the camera-clock step reads the RTC through this
   camera.begin();                               // camera profile + the core-0 camera task
   store.on_completed = [] { sstore.markGood(); };
 

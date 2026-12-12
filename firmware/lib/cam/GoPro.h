@@ -10,8 +10,10 @@
 //                 wait for the STA join; status answers -> awake. Else
 //                 wake-on-LAN x3 (UDP 9, unicast + broadcast) and poll; still
 //                 nothing -> cycle the camera rail (GPIO 32) and try once more
-//    configure()  mode command, every profile setting, then READ BACK the
-//                 status/settings and fail on any mismatch, with which one
+//    configure()  the camera clock (profile set_time: local time from the
+//                 tracker's GPS-set RTC, best effort), then the mode command,
+//                 every profile setting, then READ BACK the status/settings and
+//                 fail on any mismatch, with which one
 //    start()      shutter on, until the recording key reads 1
 //    stop()       shutter off, until it reads 0; then sleep (profile)
 //    discover()   /gp/gpControl/info, /status and the whole /gp/gpControl
@@ -51,6 +53,8 @@ struct Io {
   virtual bool     blePairBegin(char *err, size_t n) { snprintf(err, n, "no Bluetooth"); return false; }
   virtual void     blePairEnd() {}
   virtual bool     cancelled() { return false; }
+  // the tracker's UTC (seconds) for setting the camera clock; 0 = not known
+  virtual int64_t  utc() { return 0; }
   virtual ~Io() {}
 };
 
@@ -65,7 +69,12 @@ struct State {
   uint32_t ble_ap_on = 0, ble_fails = 0;     // BLE AP-on acknowledged / failed
   char     ble_error[64] = {};
   char     error[80] = {};
+  char     clock[64] = "not set";     // the last camera-clock step, for /api/status
 };
+
+// the HERO5/6 date_time encoding: %YY%MM%DD%HH%MM%SS, each a hex byte, year - 2000
+void formatGpDateTime(int64_t local, char *out, size_t n);
+bool parseGpDateTime(const char *s, int64_t *local);
 
 class GoPro {
  public:
@@ -83,6 +92,7 @@ class GoPro {
   bool status();                 // one status read into state(); false if no answer
 
  private:
+  void setClock();               // best effort: a wrong clock never costs the night
   bool waitJoin(uint64_t until);
   void bleWake();
   bool waitAwake(uint64_t until);

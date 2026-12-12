@@ -103,6 +103,23 @@ bool parseProfile(const char *json, size_t len, Profile *p, app::Messages *err) 
     copyStr(c["shutter_on"], p->cmd_shutter_on, sizeof p->cmd_shutter_on, "commands.shutter_on", true, err, true);
     copyStr(c["shutter_off"], p->cmd_shutter_off, sizeof p->cmd_shutter_off, "commands.shutter_off", true, err, true);
     copyStr(c["sleep"], p->cmd_sleep, sizeof p->cmd_sleep, "commands.sleep", false, err, true);
+    if (copyStr(c["set_time"], p->cmd_set_time, sizeof p->cmd_set_time, "commands.set_time", false, err, true) &&
+        p->cmd_set_time[0] && !strstr(p->cmd_set_time, "{datetime}"))
+      err->add("commands.set_time: must contain {datetime}");
+  }
+
+  JsonVariantConst ck = o["clock"];
+  if (!ck.isNull()) {
+    if (!ck.is<JsonObjectConst>()) err->add("clock: must be an object");
+    else {
+      if (!ck["utc_offset_min"].is<int>()) err->add("clock.utc_offset_min: missing or not a whole number");
+      else p->clock_offset_min = intOr(ck["utc_offset_min"], 0, "clock.utc_offset_min", -840, 840, err);
+      const char *dst = ck["dst"] | "none";
+      if (!strcmp(dst, "us")) p->clock_us_dst = true;
+      else if (strcmp(dst, "none")) err->add("clock.dst: '%s' is not \"us\" or \"none\"", dst);
+    }
+  } else if (p->cmd_set_time[0]) {
+    err->add("clock: missing (commands.set_time needs utc_offset_min: the camera keeps local time)");
   }
 
   JsonObjectConst vm = o["verify_mode"];
@@ -139,6 +156,7 @@ bool parseProfile(const char *json, size_t len, Profile *p, app::Messages *err) 
     p->key_recording = intOr(k["recording"], p->key_recording, "status_keys.recording", 1, 999, err);
     p->key_battery = intOr(k["battery_pct"], p->key_battery, "status_keys.battery_pct", 1, 999, err);
     p->key_sd_kb = intOr(k["sd_free_kb"], p->key_sd_kb, "status_keys.sd_free_kb", 1, 999, err);
+    if (!k["clock"].isNull()) p->key_clock = intOr(k["clock"], -1, "status_keys.clock", 1, 999, err);
   }
   if (!o["sleep_after_stop"].isNull()) p->sleep_after_stop = o["sleep_after_stop"] | true;
   if (!o["ble_wake"].isNull()) p->ble_wake = o["ble_wake"] | true;

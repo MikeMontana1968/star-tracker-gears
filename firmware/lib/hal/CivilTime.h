@@ -41,3 +41,24 @@ inline Civil fromUnix(int64_t t) {
   c.hour = (int)(secs / 3600); c.minute = (int)(secs / 60 % 60); c.second = (int)(secs % 60);
   return c;
 }
+
+// 0 = Sunday. 1970-01-01 (day 0) was a Thursday.
+inline int weekdayOf(int64_t days) { return (int)(((days + 4) % 7 + 7) % 7); }
+
+// US daylight saving (rules since 2007): from 2:00 standard time on the second Sunday
+// of March until 2:00 daylight time (= 1:00 standard) on the first Sunday of November.
+// std_offset_min is the zone's STANDARD offset (Pacific: -480).
+inline bool usDstActive(int64_t utc, int std_offset_min) {
+  int64_t std_t = utc + (int64_t)std_offset_min * 60;
+  int y = fromUnix(std_t).year;
+  int64_t mar8 = daysFromCivil(y, 3, 8), nov1 = daysFromCivil(y, 11, 1);
+  int64_t start = (mar8 + (7 - weekdayOf(mar8)) % 7) * 86400 + 2 * 3600;
+  int64_t end = (nov1 + (7 - weekdayOf(nov1)) % 7) * 86400 + 1 * 3600;
+  return std_t >= start && std_t < end;
+}
+
+// local wall-clock seconds: UTC + the standard offset, + 1 h while US DST is on
+inline int64_t localUnix(int64_t utc, int std_offset_min, bool us_dst) {
+  int64_t t = utc + (int64_t)std_offset_min * 60;
+  return us_dst && usDstActive(utc, std_offset_min) ? t + 3600 : t;
+}

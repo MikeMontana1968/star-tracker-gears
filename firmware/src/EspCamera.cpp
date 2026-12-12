@@ -19,6 +19,10 @@ class EspCamIo : public cam::Io {
   uint64_t ms() override { return millis(); }
   void delay(uint32_t ms) override { vTaskDelay(pdMS_TO_TICKS(ms)); }
   bool joined() override { return (WiFi.getMode() & WIFI_STA) && WiFi.status() == WL_CONNECTED; }
+  int64_t utc() override {
+    int64_t b = cam_.utc_at_begin_;
+    return b ? b + (int64_t)((uint32_t)millis() - cam_.ms_at_begin_) / 1000 : 0;
+  }
   int get(const char *path, std::string *body, uint32_t timeout_ms) override {
     if (!joined()) return -1;
     WiFiClient c;
@@ -181,6 +185,8 @@ void EspCamera::begin(app::CamStep s) {
   static const char *const names[] = {"wake", "config", "start", "stop", "discover", "pair"};
   strncpy(last_step_, names[(int)s], sizeof last_step_ - 1);
   if (!prof_.valid) { result_ = (uint8_t)app::Op::Fail; return; }
+  ms_at_begin_ = millis();
+  utc_at_begin_ = clk_ && !clk_->lostPower() ? clk_->utc() : 0;
   cancel_ = false;
   step_ = (uint8_t)s;
   result_ = (uint8_t)app::Op::Pending;
@@ -241,6 +247,7 @@ void EspCamera::status(JsonObject o) {
   b["ap_on_fail"] = s.ble_fails;
   b["last_error"] = (const char *)s.ble_error;
   o["last_error"] = (const char *)s.error;
+  o["clock"] = (const char *)s.clock;
 }
 
 void EspCamera::files(JsonObject o) {

@@ -1,12 +1,70 @@
 #include "GoPro.h"
 #include <ArduinoJson.h>
+#include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include "CivilTime.h"
 
 namespace cam {
 
 using app::Op;
+
+void formatGpDateTime(int64_t local, char *out, size_t n) {
+  Civil c = fromUnix(local);
+  snprintf(out, n, "%%%02x%%%02x%%%02x%%%02x%%%02x%%%02x", (c.year - 2000) & 0xFF, c.month, c.day,
+           c.hour, c.minute, c.second);
+}
+
+bool parseGpDateTime(const char *s, int64_t *local) {
+  int v[6];
+  for (int i = 0; i < 6; i++) {
+    if (!s || s[0] != '%' || !isxdigit((unsigned char)s[1]) || !isxdigit((unsigned char)s[2])) return false;
+    char h[3] = {s[1], s[2], 0};
+    v[i] = (int)strtol(h, nullptr, 16);
+    s += 3;
+  }
+  if (v[1] < 1 || v[1] > 12 || v[2] < 1 || v[2] > 31 || v[3] > 23 || v[4] > 59 || v[5] > 60) return false;
+  *local = toUnix(Civil{2000 + v[0], v[1], v[2], v[3], v[4], v[5]});
+  return true;
+}
+
+// Dec 11 2026: the camera's clock stamps every file. Set it from the tracker's RTC
+// (GPS-disciplined) in the camera's local time. Never fails the configure: the
+// outcome goes to state().clock.
+void GoPro::setClock() {
+  if (!p_.cmd_set_time[0]) { snprintf(st_.clock, sizeof st_.clock, "not configured"); return; }
+  int64_t utc = io_.utc();
+  if (utc < 1700000000) { snprintf(st_.clock, sizeof st_.clock, "skipped: tracker time unknown"); return; }
+  int64_t want = localUnix(utc, p_.clock_offset_min, p_.clock_us_dst);
+  char dt[24], path[128];
+  formatGpDateTime(want, dt, sizeof dt);
+  const char *at = strstr(p_.cmd_set_time, "{datetime}");
+  snprintf(path, sizeof path, "%.*s%s%s", (int)(at - p_.cmd_set_time), p_.cmd_set_time, dt, at + 10);
+  Civil c = fromUnix(want);
+  if (!cmd(path)) {
+    snprintf(st_.clock, sizeof st_.clock, "refused (%04d-%02d-%02d %02d:%02d:%02d)", c.year, c.month, c.day, c.hour, c.minute, c.second);
+    return;
+  }
+  if (p_.key_clock < 0) {
+    snprintf(st_.clock, sizeof st_.clock, "set %04d-%02d-%02d %02d:%02d:%02d, not read back", c.year, c.month, c.day, c.hour, c.minute, c.second);
+    return;
+  }
+  io_.delay(300);
+  if (!status()) { snprintf(st_.clock, sizeof st_.clock, "set, but no status to read it back"); return; }
+  JsonDocument d;
+  deserializeJson(d, last_);
+  char k[8]; snprintf(k, sizeof k, "%d", p_.key_clock);
+  int64_t got;
+  if (!parseGpDateTime(d["status"][k] | "", &got)) {
+    snprintf(st_.clock, sizeof st_.clock, "set, but status %d is not a date", p_.key_clock);
+    return;
+  }
+  long off = (long)(got - localUnix(io_.utc(), p_.clock_offset_min, p_.clock_us_dst));
+  if (labs(off) > 5) snprintf(st_.clock, sizeof st_.clock, "set, but reads %+ld s off", off);
+  else snprintf(st_.clock, sizeof st_.clock, "ok %04d-%02d-%02d %02d:%02d:%02d local", c.year, c.month, c.day, c.hour, c.minute, c.second);
+}
 
 Op GoPro::fail(const char *fmt, ...) {
   va_list ap; va_start(ap, fmt);
@@ -150,6 +208,7 @@ Op GoPro::configure(const char *preset) {
     cmd(p_.cmd_shutter_off);
     if (!waitRecording(false, p_.stop_ms)) return fail("a leftover recording would not stop");
   }
+  setClock();
   if (!cmd(p_.cmd_mode)) return fail("mode command refused");
   io_.delay(500);
   if (apply(p_.settings, p_.n_settings) != Op::Ok) return Op::Fail;

@@ -318,6 +318,23 @@ regenerate.
     recheck after the bearing rebuild + recalibration. Runner:
     tools/Run-EnduranceLoop.ps1 restarts runs after a fault (gives up after 3
     quick fails); STOP file in docs/calibration/endurance ends it.
+32. **Camera clock set every night (built + VERIFIED on the HERO6 2026-12-11).**
+    Discover confirmed the dump has `/command/setup/date_time` and status 40 =
+    `date_time` (it read 2016-01-09: the camera clock had reset). The device profile
+    now has set_time/clock/status_keys.clock; a 1-min camera test_track gave
+    camera.clock "ok 2026-12-11 17:48:34 local" (read back within 5 s).
+    `GoPro::configure()` first sends profile `commands.set_time`
+    (`/gp/gpControl/command/setup/date_time?p={datetime}`, %YY%MM%DD%HH%MM%SS hex,
+    year-2000) with LOCAL time = RTC UTC + `clock.utc_offset_min` (-480) + 1 h under
+    the US DST rule (`clock.dst: "us"`, CivilTime.h `usDstActive`), then reads status
+    key `status_keys.clock` (40) back, +-5 s. Best effort: never fails the night;
+    outcome in `/api/status` camera.clock. The RTC is snapshotted on core 1 at step
+    begin (no I2C from the camera task). Host tests in test_cam. **To do with the
+    tracker + HERO6:** flash esp32-oled; run `discover` and confirm status "40" in
+    /camera/status.json is a %..-encoded date; add set_time + clock + status_keys.clock
+    to the DEVICE profile (it has a night_timelapse preset the repo copy lacks; PUT
+    keeps the stored password when it is masked); then a 1-min camera test_track and
+    check camera.clock reads "ok ... local" and the camera's menu shows the time.
 31. **Camera BLE wake: the HERO5 loses the bond; next, a HERO6 (2026-12-02).**
     Firmware d9a8b5c: BLE AP-on before every wake (4 tries in ~30 s), a failed
     best_effort camera retried every 5 min while tracking, stop brings a dropped

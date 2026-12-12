@@ -7,8 +7,10 @@
     "mode": "/gp/gpControl/command/sub_mode?mode=2&sub_mode=2",
     "shutter_on": "/gp/gpControl/command/shutter?p=1",
     "shutter_off": "/gp/gpControl/command/shutter?p=0",
-    "sleep": "/gp/gpControl/command/system/sleep"
+    "sleep": "/gp/gpControl/command/system/sleep",
+    "set_time": "/gp/gpControl/command/setup/date_time?p={datetime}"
   },
+  "clock": { "utc_offset_min": -480, "dst": "us" },
   "verify_mode": { "mode_key": 43, "mode": 2, "submode_key": 44, "submode": 2 },
   "settings": [
     { "name": "protune",        "id": 34, "value": 1 },
@@ -27,7 +29,7 @@
     "timelapse_20s_1m":  [ { "name": "shutter_20s", "id": 31, "value": 5 }, { "name": "interval_1min", "id": 32, "value": 60 } ],
     "daylapse_auto_1m":  [ { "name": "shutter_auto", "id": 31, "value": 0 }, { "name": "interval_1min", "id": 32, "value": 60 } ]
   },
-  "status_keys": { "recording": 10, "battery_pct": 70, "sd_free_kb": 54 },
+  "status_keys": { "recording": 10, "battery_pct": 70, "sd_free_kb": 54, "clock": 40 },
   "sleep_after_stop": false,
   "timing": { "join_s": 20, "wake_s": 45, "stop_s": 45, "http_timeout_ms": 2500 }
 }

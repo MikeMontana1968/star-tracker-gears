@@ -14,3 +14,25 @@
 2026-12-10 21:50:28  fsm  05:50:22Z [CAM_START] camera recording
 2026-12-10 22:00:00  ser  1796968800 [WAIT_START] tracking from 0.000 deg
 2026-12-10 22:00:07  fsm  06:00:00Z [WAIT_START] tracking from 0.000 deg
+2026-12-11 01:02:05  ser  1796979724 [TRACK] divergence 0.50 deg
+2026-12-11 01:02:07  fsm  09:02:04Z [TRACK] divergence 0.50 deg
+2026-12-11 06:38:43  ser  1796999923 [TRACK] stop time reached, 130.034 deg
+2026-12-11 06:38:43  ser  E (31869618) wifi:timeout when WiFi un-init, type=4
+2026-12-11 06:38:43  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-11 06:38:44  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-11 06:38:50  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-11 06:38:50  ser  ble: camera AP on try 1 failed: camera not reachable over BLE
+2026-12-11 06:38:56  ser  ble: camera AP on (acknowledged) in 12645 ms
+2026-12-11 06:38:57  fsm  14:38:43Z [TRACK] stop time reached, 130.034 deg
+2026-12-11 06:39:09  ser  camera stop: ok
+2026-12-11 06:39:09  ser  [31878410][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-11 06:39:09  ser  radio: off
+2026-12-11 06:39:09  ser  E (31895203) wifi:timeout when WiFi un-init, type=4
+2026-12-11 06:49:05  ser  1797000545 [REWIND] parked
+2026-12-11 06:49:05  ser  NIGHT REPORT {"day":20797,"plan_start":1796968800,"plan_stop":1796999923,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1796968800,"track_stop":1796999923,"max_div_deg":0.926,"min_battery_v":12.27,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":1,"resumes":0,"fallback":0,"test":false}
+2026-12-11 06:49:06  ser  1797000545 [IDLE] nothing scheduled
+2026-12-11 06:49:06  ser  1797000545 [IDLE] sleep, wake at 1797022145
+2026-12-11 06:49:06  ser  (stay-awake: holding until 1797022145 or the button, then restarting)
+2026-12-11 06:49:06  fsm  14:49:05Z [REWIND] parked
+2026-12-11 06:49:06  fsm  14:49:05Z [IDLE] nothing scheduled
+2026-12-11 06:49:06  fsm  14:49:05Z [IDLE] sleep, wake at 1797022145

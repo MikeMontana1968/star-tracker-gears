@@ -25,6 +25,7 @@ namespace esp {
 class EspCamera : public app::ICamera {
  public:
   void begin();                                   // load the profile, start the task
+  void clock(app::IClock *c) { clk_ = c; }        // for the camera-clock step
   void power(bool on) override;
   void begin(app::CamStep s) override;
   app::Op poll() override { return (app::Op)result_; }
@@ -41,11 +42,16 @@ class EspCamera : public app::ICamera {
 
   // the task side (public for the Io adapter)
   volatile bool cancel_ = false;
+  // UTC snapshot taken on core 1 when a step begins (the RTC's I2C bus is not the
+  // camera task's to touch); the task adds its own elapsed millis
+  volatile int64_t utc_at_begin_ = 0;
+  volatile uint32_t ms_at_begin_ = 0;
 
  private:
   static void taskMain(void *arg);
   void run();
   void applyProfile();
+  app::IClock *clk_ = nullptr;
   cam::Profile prof_;
   cam::GoPro *gp_ = nullptr;
   TaskHandle_t task_ = nullptr;

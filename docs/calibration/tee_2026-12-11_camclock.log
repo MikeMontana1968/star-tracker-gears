@@ -1,0 +1,84 @@
+2026-12-11 17:43:36  fsm  01:43:18Z [BOOT] site from the GPS fix kept: 33.2543, -116.2953
+2026-12-11 17:43:39  ser  camera profile stored: HERO6 Black, ssid 'HERO6 Black'
+2026-12-11 17:43:53  ser  1797039831 [LOCATE] HALT: halted from the web UI
+2026-12-11 17:43:53  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-11 17:43:56  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-11 17:43:56  ser  1797039834 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-11 17:44:02  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:44:06  fsm  01:43:51Z [LOCATE] HALT: halted from the web UI
+2026-12-11 17:44:06  fsm  01:43:54Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-11 17:44:08  ser  ble: camera AP on try 1 failed: camera not reachable over BLE
+2026-12-11 17:44:17  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:44:23  ser  ble: camera AP on try 2 failed: camera not reachable over BLE
+2026-12-11 17:44:32  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:44:38  ser  ble: camera AP on try 3 failed: camera not reachable over BLE
+2026-12-11 17:44:40  ser  [ 80868][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:41  ser  [ 82595][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:43  ser  [ 84325][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:45  ser  [ 86049][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:46  ser  [ 87776][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:48  ser  [ 89505][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:50  ser  [ 91231][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:52  ser  [ 92958][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:54  ser  [ 94683][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:55  ser  [ 96417][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:57  ser  [ 98142][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:44:59  ser  [ 99868][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:45:00  ser  [101601][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:45:02  ser  [103327][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 201 - NO_AP_FOUND
+2026-12-11 17:45:09  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:45:15  ser  ble: camera AP on try 1 failed: camera not reachable over BLE
+2026-12-11 17:45:24  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:45:30  ser  ble: camera AP on try 2 failed: camera not reachable over BLE
+2026-12-11 17:45:39  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:45:45  ser  ble: camera AP on try 3 failed: camera not reachable over BLE
+2026-12-11 17:45:45  ser  camera discover: FAILED -- could not join the camera AP 'HERO6 Black'
+2026-12-11 17:45:45  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-11 17:45:45  ser  1797039945 [CONFIG_AP] camera discover failed
+2026-12-11 17:45:53  fsm  01:45:45Z [CONFIG_AP] camera discover failed
+2026-12-11 17:46:54  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-11 17:46:54  ser  1797040013 [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-11 17:46:54  fsm  01:46:53Z [CONFIG_AP] camera discover: joining the camera (the tracker's AP is down meanwhile)
+2026-12-11 17:46:55  ser  E NimBLEClient: Connection failed; status=574 
+2026-12-11 17:47:06  ser  ble: camera AP on (acknowledged) in 12094 ms
+2026-12-11 17:47:12  ser  camera discover: ok
+2026-12-11 17:47:12  ser  [233559][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-11 17:47:12  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-11 17:47:12  ser  1797040032 [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-11 17:47:28  fsm  01:47:12Z [CONFIG_AP] camera discover done: /api/camera/dump
+2026-12-11 17:47:46  ser  1797040065 [CONFIG_AP] night 1797040245..1797040305 from 0.00 deg
+2026-12-11 17:47:46  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-11 17:47:49  ser  [270065][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-11 17:47:55  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:47:58  fsm  01:47:45Z [CONFIG_AP] night 1797040245..1797040305 from 0.00 deg
+2026-12-11 17:48:01  ser  ble: camera AP on try 1 failed: camera not reachable over BLE
+2026-12-11 17:48:10  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:48:16  ser  ble: camera AP on try 2 failed: camera not reachable over BLE
+2026-12-11 17:48:25  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:48:31  ser  ble: camera AP on try 3 failed: camera not reachable over BLE
+2026-12-11 17:48:35  ser  camera wake: ok
+2026-12-11 17:48:39  ser  camera config: ok
+2026-12-11 17:48:39  ser  camera start: ok
+2026-12-11 17:48:39  ser  1797040118 [CAM_START] camera recording
+2026-12-11 17:48:39  ser  [320433][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-11 17:48:39  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-11 17:48:44  fsm  01:48:38Z [CAM_START] camera recording
+2026-12-11 17:50:46  ser  1797040245 [WAIT_START] tracking from -0.000 deg
+2026-12-11 17:50:46  fsm  01:50:45Z [WAIT_START] tracking from -0.000 deg
+2026-12-11 17:51:46  ser  1797040305 [TRACK] stop time reached, 0.253 deg
+2026-12-11 17:51:46  ser  E (514199) wifi:timeout when WiFi un-init, type=5
+2026-12-11 17:51:46  ser  radio: STA joining camera 'HERO6 Black'
+2026-12-11 17:51:46  ser  [507562][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 203 - ASSOC_FAIL
+2026-12-11 17:51:47  fsm  01:51:45Z [TRACK] stop time reached, 0.253 deg
+2026-12-11 17:51:52  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:51:58  ser  ble: camera AP on try 1 failed: camera not reachable over BLE
+2026-12-11 17:52:07  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:52:13  ser  ble: camera AP on try 2 failed: camera not reachable over BLE
+2026-12-11 17:52:22  ser  E NimBLEClient: Connection failed; status=13 
+2026-12-11 17:52:29  ser  ble: camera AP on try 3 failed: camera not reachable over BLE
+2026-12-11 17:52:30  ser  camera stop: ok
+2026-12-11 17:52:30  ser  [551843][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 8 - ASSOC_LEAVE
+2026-12-11 17:52:31  ser  radio: AP up 'StarTracker-2E74' on ch 6, http://192.168.4.1/
+2026-12-11 17:52:36  ser  1797040355 [REWIND] parked
+2026-12-11 17:52:36  ser  NIGHT REPORT {"day":0,"plan_start":1797040245,"plan_stop":1797040305,"start_deg":0.000,"outcome":"completed","reason":"","track_start":1797040245,"track_stop":1797040305,"max_div_deg":0.065,"min_battery_v":12.19,"camera":"ok","gps":"not_tried","rtc_drift_s":0,"warnings":0,"resumes":0,"fallback":0,"test":true}
+2026-12-11 17:52:48  fsm  01:52:35Z [REWIND] parked

@@ -37,6 +37,13 @@ struct FakeHero : Io {
   bool ble_ap_revives = true;     // BLE AP-on brings back an AP that went while recording
   int  ble_shutters = 0;
   uint64_t http_dead_until = 0;   // joined, but HTTP times out until then (Dec 5 07:01)
+  // the camera clock (Dec 11): local seconds at cam_clock_t, running with t
+  int64_t  utc0 = 0;              // the tracker's UTC at t = 0; 0 = unknown
+  int64_t  cam_clock = 1500000000; uint64_t cam_clock_t = 0;
+  bool     refuse_clock = false;
+  int      clock_sets = 0;
+  std::string last_set;
+  int64_t utc() override { return utc0 ? utc0 + (int64_t)(t / 1000) : 0; }
   bool apUp() {
     return powered && (awake || ap_in_sleep || ble_ap) && !(drop_ap_recording && recording && !(ble_ap && ble_ap_revives));
   }
@@ -81,8 +88,10 @@ struct FakeHero : Io {
       char b[512];
       std::string sets;
       for (auto &kv : settings) { char e[24]; snprintf(e, sizeof e, ",\"%d\":%d", kv.first, kv.second); sets += e; }
-      snprintf(b, sizeof b, "{\"status\":{\"10\":%d,\"70\":87,\"54\":31000000,\"43\":%d,\"44\":%d},\"settings\":{\"0\":0%s}}",
-               recording ? 1 : 0, mode, submode, sets.c_str());
+      char clk[24];
+      formatGpDateTime(cam_clock + (int64_t)((t - cam_clock_t) / 1000), clk, sizeof clk);
+      snprintf(b, sizeof b, "{\"status\":{\"10\":%d,\"70\":87,\"54\":31000000,\"43\":%d,\"44\":%d,\"40\":\"%s\"},\"settings\":{\"0\":0%s}}",
+               recording ? 1 : 0, mode, submode, clk, sets.c_str());
       *body = b;
       return 200;
     }
@@ -99,6 +108,13 @@ struct FakeHero : Io {
     }
     if (p == "/gp/gpControl/command/shutter?p=1") { if (recording) return 403; recording = true; return 200; }   // the HERO5 refuses it mid-record
     if (p == "/gp/gpControl/command/shutter?p=0") { if (finish_ms) off_at = t + finish_ms; else recording = false; return 200; }
+    if (p.rfind("/gp/gpControl/command/setup/date_time?p=", 0) == 0) {
+      if (refuse_clock) return 403;
+      int64_t v;
+      if (!parseGpDateTime(path + 40, &v)) return 400;
+      cam_clock = v; cam_clock_t = t; clock_sets++; last_set = path + 40;
+      return 200;
+    }
     if (p == "/gp/gpControl/command/system/sleep") { awake = false; sleeps++; return 200; }
     if (p.rfind("/gp/gpControl/command/wireless/pair/complete?success=1", 0) == 0) { pair_completes++; return 200; }
     return 404;
@@ -136,6 +152,104 @@ static Profile prof() {
   Profile p; app::Messages e;
   TEST_ASSERT_TRUE_MESSAGE(parseProfile(PROFILE, strlen(PROFILE), &p, &e), e.n ? e.msg[0] : "?");
   return p;
+}
+
+// ---- the camera clock (Dec 11) ------------------------------------------------
+#include "CivilTime.h"
+static const char *CLOCKED =
+  "{\"model\":\"HERO6\",\"wifi\":{\"ssid\":\"GP-test\",\"password\":\"goprohero\"},"
+  "\"commands\":{\"mode\":\"/gp/gpControl/command/sub_mode?mode=2&sub_mode=2\","
+  "\"shutter_on\":\"/gp/gpControl/command/shutter?p=1\",\"shutter_off\":\"/gp/gpControl/command/shutter?p=0\","
+  "\"set_time\":\"/gp/gpControl/command/setup/date_time?p={datetime}\"},"
+  "\"clock\":{\"utc_offset_min\":-480,\"dst\":\"us\"},"
+  "\"status_keys\":{\"recording\":10,\"battery_pct\":70,\"sd_free_kb\":54,\"clock\":40}}";
+
+static Profile clocked() {
+  Profile p; app::Messages e;
+  TEST_ASSERT_TRUE_MESSAGE(parseProfile(CLOCKED, strlen(CLOCKED), &p, &e), e.n ? e.msg[0] : "?");
+  return p;
+}
+
+void test_us_dst_rule(void) {
+  // 2026: DST from Sun Mar 8 02:00 PST (10:00Z) to Sun Nov 1 02:00 PDT (09:00Z)
+  int64_t on = toUnix(Civil{2026, 3, 8, 10, 0, 0}), off = toUnix(Civil{2026, 11, 1, 9, 0, 0});
+  TEST_ASSERT_FALSE(usDstActive(on - 1, -480));
+  TEST_ASSERT_TRUE(usDstActive(on, -480));
+  TEST_ASSERT_TRUE(usDstActive(off - 1, -480));
+  TEST_ASSERT_FALSE(usDstActive(off, -480));
+  // 2027: Mar 14 and Nov 7
+  TEST_ASSERT_TRUE(usDstActive(toUnix(Civil{2027, 3, 14, 10, 0, 0}), -480));
+  TEST_ASSERT_FALSE(usDstActive(toUnix(Civil{2027, 3, 14, 9, 59, 59}), -480));
+  TEST_ASSERT_FALSE(usDstActive(toUnix(Civil{2027, 11, 7, 9, 0, 0}), -480));
+  int64_t dec = toUnix(Civil{2026, 12, 11, 22, 0, 0});              // 14:00 PST
+  TEST_ASSERT_EQUAL_INT64(dec - 8 * 3600, localUnix(dec, -480, true));
+  int64_t jul = toUnix(Civil{2026, 7, 4, 22, 0, 0});                // 15:00 PDT
+  TEST_ASSERT_EQUAL_INT64(jul - 7 * 3600, localUnix(jul, -480, true));
+  TEST_ASSERT_EQUAL_INT64(jul - 8 * 3600, localUnix(jul, -480, false));
+}
+
+void test_gp_datetime_encoding(void) {
+  char b[24];
+  int64_t t = toUnix(Civil{2026, 12, 11, 14, 5, 9});
+  formatGpDateTime(t, b, sizeof b);
+  TEST_ASSERT_EQUAL_STRING("%1a%0c%0b%0e%05%09", b);
+  int64_t back = 0;
+  TEST_ASSERT_TRUE(parseGpDateTime("%1A%0C%0B%0E%05%09", &back));    // the camera's upper case
+  TEST_ASSERT_EQUAL_INT64(t, back);
+  TEST_ASSERT_FALSE(parseGpDateTime("%1a%0d%0b%0e%05%09", &back));   // month 13
+  TEST_ASSERT_FALSE(parseGpDateTime("%1a%0c", &back));
+}
+
+void test_configure_sets_the_camera_clock_to_local_time(void) {
+  Profile p = clocked();
+  FakeHero h; h.utc0 = toUnix(Civil{2026, 12, 11, 5, 50, 0});      // 21:50 PST on the 10th
+  GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.configure());
+  TEST_ASSERT_EQUAL(1, h.clock_sets);
+  TEST_ASSERT_EQUAL_STRING("%1a%0c%0a%15%32%00", h.last_set.c_str());
+  TEST_ASSERT_EQUAL_STRING("ok 2026-12-10 21:50:00 local", g.state().clock);
+}
+
+void test_camera_clock_follows_daylight_saving(void) {
+  Profile p = clocked();
+  FakeHero h; h.utc0 = toUnix(Civil{2027, 7, 1, 4, 0, 0});         // 21:00 PDT on Jun 30
+  GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.configure());
+  TEST_ASSERT_EQUAL_STRING("ok 2027-06-30 21:00:00 local", g.state().clock);
+}
+
+void test_camera_clock_trouble_never_fails_the_configure(void) {
+  Profile p = clocked();
+  FakeHero h; h.utc0 = toUnix(Civil{2026, 12, 11, 5, 50, 0}); h.refuse_clock = true;
+  GoPro g(h, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g.configure());
+  TEST_ASSERT_EQUAL_STRING("refused (2026-12-10 21:50:00)", g.state().clock);
+  FakeHero h2;                                                      // no tracker time
+  GoPro g2(h2, p);
+  TEST_ASSERT_EQUAL(Op::Ok, g2.configure());
+  TEST_ASSERT_EQUAL(0, h2.clock_sets);
+  TEST_ASSERT_EQUAL_STRING("skipped: tracker time unknown", g2.state().clock);
+  Profile q = prof();                                               // a profile without set_time
+  FakeHero h3; h3.utc0 = h.utc0;
+  GoPro g3(h3, q);
+  TEST_ASSERT_EQUAL(Op::Ok, g3.configure());
+  TEST_ASSERT_EQUAL(0, h3.clock_sets);
+  TEST_ASSERT_EQUAL_STRING("not configured", g3.state().clock);
+}
+
+void test_profile_set_time_needs_a_clock_and_placeholder(void) {
+  std::string a = CLOCKED;
+  std::string noclk = a; noclk.replace(noclk.find(",\"clock\":{"), strlen(",\"clock\":{\"utc_offset_min\":-480,\"dst\":\"us\"}"), "");
+  Profile p; app::Messages e;
+  TEST_ASSERT_FALSE(parseProfile(noclk.c_str(), noclk.size(), &p, &e));
+  TEST_ASSERT_TRUE(std::string(e.msg[0]).find("clock: missing") != std::string::npos);
+  std::string noph = a; noph.replace(noph.find("{datetime}"), 10, "1");
+  app::Messages e2;
+  TEST_ASSERT_FALSE(parseProfile(noph.c_str(), noph.size(), &p, &e2));
+  TEST_ASSERT_TRUE(std::string(e2.msg[0]).find("{datetime}") != std::string::npos);
+  std::string baddst = a; baddst.replace(baddst.find("\"us\""), 4, "\"eu\"");
+  app::Messages e3;
+  TEST_ASSERT_FALSE(parseProfile(baddst.c_str(), baddst.size(), &p, &e3));
 }
 
 // ------------------------------------------------------------------------------
@@ -448,5 +562,11 @@ int main(int, char **) {
   RUN_TEST(test_stop_still_recording_uses_the_ble_shutter);
   RUN_TEST(test_cancel_stops_a_wake);
   RUN_TEST(test_discover_saves_three_files);
+  RUN_TEST(test_us_dst_rule);
+  RUN_TEST(test_gp_datetime_encoding);
+  RUN_TEST(test_configure_sets_the_camera_clock_to_local_time);
+  RUN_TEST(test_camera_clock_follows_daylight_saving);
+  RUN_TEST(test_camera_clock_trouble_never_fails_the_configure);
+  RUN_TEST(test_profile_set_time_needs_a_clock_and_placeholder);
   return UNITY_END();
 }
