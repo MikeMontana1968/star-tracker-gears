@@ -12,8 +12,8 @@ to its flat in a scan (2026-12-07), ~61 deg if the scan's height is scaled to th
 
   - plug 0.2 mm smaller than the recess all round, bottom on the recess floor
   - top 1.5 mm proud of the rim: the tracker base clears the lever by 1.5 mm
-  - both ends a full-height END_ANGLE slope (60 deg: bottom 34.4 long, top 22.6): the cam
-    bites on whichever is uphill
+  - both ends a full-height END_ANGLE slope (60 deg: bottom 36.4 long, top 24.6, since
+    2026-12-11 LEN_ADD; first print was 34.4 / 22.6): the cam bites on whichever is uphill
   - 1/4-20 hex-head bolt captive in a pocket on the underside, standing up through the
     middle into the tracker base's nut. A 1/2" bolt stands 6.8 mm proud of the top
     (through the base's 2.2 mm floor and ~4.6 mm into its 5.56 mm nut); 5/8" also fits.
@@ -33,9 +33,11 @@ SIDE_C = 0.6            # small chamfer on the long top edges
 HEX_AF = 11.11 + 0.35   # 1/4-20 hex head, 7/16" across flats, press/glue fit
 HEX_D  = 4.3            # head 5/32" (~4.0) + 0.3
 BOLT_D = 6.7            # 1/4" clearance
+LEN_ADD = 2.0           # 2026-12-11: the user asked for the sloped ends 2 mm further apart
+                        # (each 1 mm out, same angle): bottom 34.4 -> 36.4, top 22.6 -> 24.6
 
 W = REC_W - 2 * CLR
-L = REC_L - 2 * CLR
+L = REC_L - 2 * CLR + LEN_ADD
 H = REC_D + PROUD
 
 # side profile in (x along the length, z up), extruded across the width

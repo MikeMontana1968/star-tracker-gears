@@ -1295,7 +1295,7 @@ module motor_stand_tripod_base() {
 // at the plate's 60 deg end slope, 0.25 play. The bolt engages ~4.6 of the
 // nut. Printed top face down: the recess floor the plate bears on comes out
 // as a flat top surface, not a bridge.
-ms_tc_key = [22.6, 35.3, 60, 1.2, 0.25];   // snap plate top: length, width, end slope (deg); recess depth, play
+ms_tc_key = [24.6, 35.3, 60, 1.2, 0.25];   // snap plate top: length, width, end slope (deg); recess depth, play
 ms_tc_t   = ms_tb_ndep + ms_tb_floor + ms_tc_key[3];   // 9.26
 
 module ms_tc_keyway() {
