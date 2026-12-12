@@ -73,7 +73,10 @@ constexpr double SLIP_DEG_MAP  = 2.0;
 // was found by driving the output until the arm's Home arrow met shaft 3, and the map re-swept.
 // Only the no-map fallback line uses this. (The sweep from here crosses raw 4095 -> 0;
 // the map and the line both unwrap.)
-constexpr int ENC_RAW_START = 2368;
+// 2380 on 2026-12-12: a broken Dupont crimp on the encoder cable was fixed, and the encoder
+// board came off its grub-screw mount and went back slightly rotated; the arm did not move
+// (Home arrow still on shaft 3), so its reading there is the new zero and the map re-swept.
+constexpr int ENC_RAW_START = 2380;
 
 // ---- radio / web UI (FIRMWARE.md s7, slice 5) -------------------------------
 // softAP "StarTracker-XXXX" (last MAC bytes). WPA2 needs >= 8 characters.

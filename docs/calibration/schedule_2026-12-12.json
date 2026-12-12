@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "site": {
+    "lat": 33.2543,
+    "lon": -116.2953,
+    "tz_offset_min": -480
+  },
+  "defaults": {
+    "start": {
+      "event": "dusk_astronomical",
+      "offset_min": 40
+    },
+    "stop": {
+      "event": "sunrise",
+      "offset_min": 0
+    },
+    "start_angle_deg": 0.0,
+    "camera": "night_timelapse",
+    "camera_policy": "best_effort",
+    "gps_policy": "none"
+  },
+  "nights": [
+    {
+      "date": "2026-12-11",
+      "start": {
+        "utc": "2026-12-12T19:00:00Z"
+      },
+      "stop": {
+        "utc": "2026-12-13T02:07:00Z"
+      },
+      "camera": "daylapse_auto_1m"
+    },
+    {
+      "date": "2026-12-12",
+      "camera": "night_timelapse"
+    },
+    {
+      "date": "2026-12-13",
+      "start": {
+        "event": "dusk_astronomical",
+        "offset_min": 0
+      },
+      "stop": {
+        "event": "dawn_astronomical",
+        "offset_min": 0
+      },
+      "camera": "night_timelapse"
+    },
+    {
+      "date": "2026-12-14",
+      "start": {
+        "event": "dusk_astronomical",
+        "offset_min": 0
+      },
+      "stop": {
+        "event": "dawn_astronomical",
+        "offset_min": 0
+      },
+      "camera": "night_timelapse"
+    }
+  ],
+  "repeat_after_list": false
+}
