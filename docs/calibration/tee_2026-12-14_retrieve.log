@@ -1,0 +1,4 @@
+2026-12-14 18:48:48  fsm  02:42:32Z [BOOT] site from the GPS fix kept: (field site, redacted)
+2026-12-14 18:48:48  fsm  02:42:32Z [BOOT] position moved while asleep: saved -0.000, encoder 0.833 deg
+2026-12-14 18:48:48  fsm  02:42:37Z [HOME] FAULT: home move stopped short
+2026-12-14 18:48:48  fsm  02:42:37Z [FAULT] sleep, wake on button only 0

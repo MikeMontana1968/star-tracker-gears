@@ -2661,3 +2661,5 @@
 2026-12-12 10:19:05  ser  state CONFIG_AP  fault encoder at boot  utc 12-12 18:19Z  STAY-AWAKE
 2026-12-12 10:19:05  ser  pos -0.2273 deg  enc -0.2273 (map)  1/8  guard ''  vbat 13.38 V  schedule /schedule.json
 2026-12-12 10:19:06  ser  1797099546 [CONFIG_AP] fault cleared from the web UI
+2026-12-12 10:19:21  fsm  18:19:05Z [BOOT] site from the GPS fix kept: 33.2543, -116.2953
+2026-12-12 10:19:21  fsm  18:19:06Z [CONFIG_AP] fault cleared from the web UI
